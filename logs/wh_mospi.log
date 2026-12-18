@@ -1,0 +1,79 @@
+nas Annually 1 1675
+nas Annually 2 70
+nas Annually 3 37
+nas Annually 4 37
+nas Annually 5 70
+nas Annually 6 296
+nas Annually 7 70
+nas Annually 8 925
+nas Annually 9 292
+nas Annually 10 70
+nas Annually 11 70
+nas Annually 12 70
+nas Annually 13 70
+nas Annually 14 70
+nas Annually 15 70
+nas Annually 16 37
+nas Annually 17 70
+nas Annually 18 37
+nas Annually 19 71
+nas Annually 20 296
+nas Annually 21 1323
+nas Annually 22 67
+nas Quarterly 1 684
+nas Quarterly 2 76
+nas Quarterly 3 0
+nas Quarterly 4 0
+nas Quarterly 5 76
+nas Quarterly 6 0
+nas Quarterly 7 0
+nas Quarterly 8 0
+nas Quarterly 9 76
+nas Quarterly 10 76
+nas Quarterly 11 76
+nas Quarterly 12 76
+nas Quarterly 13 76
+nas Quarterly 14 76
+nas Quarterly 15 76
+nas Quarterly 16 0
+nas Quarterly 17 0
+nas Quarterly 18 0
+nas Quarterly 19 0
+nas Quarterly 20 0
+nas Quarterly 21 648
+nas Quarterly 22 72
+mospi_nas 7881
+DONE nas
+plfs 1 1 21996
+plfs 1 2 9315
+plfs 1 3 540
+plfs 2 1 21996
+plfs 2 2 3726
+plfs 2 3 540
+plfs 3 1 21996
+plfs 3 2 3726
+plfs 3 3 540
+plfs 4 1 96650
+plfs 4 2 4968
+plfs 4 3 0
+plfs 5 1 9360
+plfs 5 2 0
+plfs 5 3 0
+plfs 6 1 1326
+plfs 6 2 0
+plfs 6 3 0
+plfs 7 1 1326
+plfs 7 2 0
+plfs 7 3 0
+plfs 8 1 1326
+plfs 8 2 0
+plfs 8 3 0
+mospi_plfs 199331
+DONE plfs
+asi 2020-21 44856
+asi 2021-22 45136
+asi 2022-23 45640
+asi 2023-24 45640
+asi 2024-25 45360
+mospi_asi 226632
+DONE asi

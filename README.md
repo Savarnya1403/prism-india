@@ -41,10 +41,14 @@ About 86.7M rows / 615M values in 22 Parquet tables, queryable with DuckDB. `scr
 - `nfhs_wh.py`: NFHS-6 state fact sheets. `alt_wh.py`: Wikidata-verified Wikipedia attention, App Store India charts.
 
 ## Setup
-    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/playwright install chromium
+    git clone https://github.com/Savarnya1403/prism-india && cd prism-india
+    ./setup.sh       # Python environment (the only thing not committed)
+    ./serve.sh       # http://localhost:8790
 
-The raw downloads (~2 GB) and the warehouse (~0.6 GB) are rebuilt by `./refresh.sh`; only derived site data is committed.
-Set `DATA_GOV_IN_KEY` to use your own data.gov.in key (the default is data.gov.in's public sample key).
+Everything else is committed: the site and its data, the DuckDB/Parquet warehouse (`warehouse/`, ~0.6 GB, e.g.
+`duckdb -c "select * from 'warehouse/nse_fo/*.parquet' limit 5"`), intermediate databases (`data/db/`), every raw
+source document as downloaded (`data/sources/`, ~2 GB, for audit) and build logs. The clone is about 2.7 GB.
+`./refresh.sh` fetches only what is new. Set `DATA_GOV_IN_KEY` to use your own data.gov.in key.
 
 ## Disclaimer
 All data comes from public official, exchange or institutional sources linked on each page. Not investment advice.

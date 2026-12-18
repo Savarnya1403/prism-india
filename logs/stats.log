@@ -1,0 +1,56 @@
+iip 2022 396
+iip 2023 792
+iip 2024 1188
+iip 2025 1584
+iip 2026 1683
+cpi groups 2014 336
+cpi groups 2015 672
+cpi groups 2016 1008
+cpi groups 2017 1344
+ERR cpi float() argument must be a string or a real number, not 'NoneType'
+comtrade X 2021
+comtrade X 2022
+comtrade X 2023
+comtrade X 2024
+comtrade X 2025
+comtrade M 2021
+comtrade M 2022
+comtrade M 2023
+comtrade M 2024
+comtrade M 2025
+wb NY.GDP.MKTP.CD 66
+wb NY.GDP.MKTP.KD.ZG 65
+wb NY.GDP.PCAP.CD 66
+wb NY.GDP.PCAP.PP.CD 36
+wb NE.GDI.TOTL.ZS 66
+wb NE.CON.PRVT.ZS 66
+wb NE.EXP.GNFS.ZS 66
+wb NE.IMP.GNFS.ZS 66
+wb BN.CAB.XOKA.GD.ZS 51
+wb BX.KLT.DINV.CD.WD 56
+wb BX.TRF.PWKR.CD.DT 51
+wb FI.RES.TOTL.CD 66
+wb FP.CPI.TOTL.ZG 66
+wb FR.INR.LEND 45
+wb GC.DOD.TOTL.GD.ZS 29
+wb NV.AGR.TOTL.ZS 66
+wb NV.IND.MANF.ZS 66
+wb NV.SRV.TOTL.ZS 66
+wb SP.POP.TOTL 66
+wb SP.URB.TOTL.IN.ZS 66
+wb SP.POP.1564.TO.ZS 66
+wb SP.DYN.LE00.IN 65
+wb SP.DYN.TFRT.IN 65
+wb SL.TLF.CACT.FE.ZS 36
+wb SL.UEM.TOTL.ZS 35
+wb SE.TER.ENRR 45
+wb IT.NET.USER.ZS 35
+wb IT.CEL.SETS.P2 54
+wb EG.ELC.ACCS.ZS 32
+wb EG.USE.PCAP.KG.OE 35
+wb EN.GHG.CO2.PC.CE.AR5 55
+wb SH.XPD.CHEX.GD.ZS 24
+wb SI.POV.DDAY 9
+wb TX.VAL.TECH.MF.ZS 17
+wb GB.XPD.RSDV.GD.ZS 27
+{'gva': 126, 'iip': 1683, 'trade_hs': 582, 'worldbank': 35} ["cpi: float() argument must be a string or a real number, not 'NoneType'"]

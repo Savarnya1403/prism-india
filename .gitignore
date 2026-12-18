@@ -1,9 +1,6 @@
+# Python environment is machine-specific; run ./setup.sh instead
 .venv/
 __pycache__/
 *.pyc
 .DS_Store
-logs/
-warehouse/
-data/sources/
-data/db/
 .env
