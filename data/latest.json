@@ -1,0 +1,1013 @@
+{
+ "generated_at": "2026-12-18T16:22:18Z",
+ "snapshots": [
+  {
+   "asset": "Wholesale Price Index",
+   "title": "WPI inflation (base 2022-23)",
+   "period": "November 2026",
+   "headline": [
+    {
+     "label": "WPI inflation, y/y",
+     "value": 11.92,
+     "unit": "%",
+     "fmt": null,
+     "delta": "12.29% in October 2026"
+    },
+    {
+     "label": "WPI index, all commodities",
+     "value": 113.6,
+     "unit": "index",
+     "fmt": null,
+     "delta": null
+    },
+    {
+     "label": "Fuel & power inflation",
+     "value": 31.22,
+     "unit": "%",
+     "fmt": null,
+     "delta": null
+    },
+    {
+     "label": "Food index inflation",
+     "value": 8.55,
+     "unit": "%",
+     "fmt": null,
+     "delta": null
+    }
+   ],
+   "table": {
+    "cols": [
+     "Major group",
+     "YoY inflation, %"
+    ],
+    "rows": [
+     [
+      "Primary articles",
+      9.35
+     ],
+     [
+      "Fuel and power",
+      31.22
+     ],
+     [
+      "Manufactured products",
+      9.05
+     ],
+     [
+      "WPI food index",
+      8.55
+     ]
+    ]
+   },
+   "note": null,
+   "source_url": "https://eaindustry.nic.in/",
+   "doc_url": "https://eaindustry.nic.in/press_release/press_release_202611.pdf",
+   "method": "PDF press release parsed (page 1)",
+   "kind": "scraped",
+   "retrieved_at": "2026-12-18T16:22:18Z"
+  },
+  {
+   "asset": "Index of Eight Core Industries",
+   "title": "Core industries growth (base 2022-23)",
+   "period": "October 2026",
+   "headline": [
+    {
+     "label": "Core index growth, y/y",
+     "value": 10.9,
+     "unit": "%",
+     "fmt": null,
+     "delta": "8.2% in September 2026"
+    },
+    {
+     "label": "Cumulative, April-October 2026",
+     "value": 6.0,
+     "unit": "%",
+     "fmt": null,
+     "delta": null
+    }
+   ],
+   "table": {
+    "cols": [
+     "Industry (growing)",
+     "YoY growth, %"
+    ],
+    "rows": [
+     [
+      "Iron Ore",
+      26.4
+     ],
+     [
+      "Coal",
+      23.1
+     ],
+     [
+      "Electricity",
+      21.6
+     ],
+     [
+      "Cement",
+      15.4
+     ],
+     [
+      "Steel",
+      7.3
+     ],
+     [
+      "Refinery Products",
+      3.4
+     ]
+    ]
+   },
+   "note": null,
+   "source_url": "https://eaindustry.nic.in/",
+   "doc_url": "https://eaindustry.nic.in/eight_core_infra/Press_Release_ICI_20261120.pdf",
+   "method": "PDF press release parsed (page 1)",
+   "kind": "scraped",
+   "retrieved_at": "2026-12-18T16:22:18Z"
+  },
+  {
+   "asset": "Telecom Subscription Data",
+   "title": "Telecom & broadband subscribers",
+   "period": "October 2026",
+   "headline": [
+    {
+     "label": "Broadband subscribers",
+     "value": 1114.01,
+     "unit": "million",
+     "fmt": null,
+     "delta": null
+    },
+    {
+     "label": "Total telephone subscribers",
+     "value": 1374.69,
+     "unit": "million",
+     "fmt": null,
+     "delta": null
+    },
+    {
+     "label": "Active mobile subscribers (peak VLR)",
+     "value": 1217.3,
+     "unit": "million",
+     "fmt": null,
+     "delta": null
+    },
+    {
+     "label": "Overall tele-density",
+     "value": 95.93,
+     "unit": "%",
+     "fmt": null,
+     "delta": null
+    }
+   ],
+   "table": {
+    "cols": [
+     "Top broadband providers",
+     "Subscribers, million"
+    ],
+    "rows": [
+     [
+      "Reliance Jio Infocomm Ltd.",
+      544.15
+     ],
+     [
+      "Bharti Airtel Ltd.",
+      391.34
+     ],
+     [
+      "Vodafone Idea Ltd.",
+      131.83
+     ],
+     [
+      "Bharat Sanchar Nigam Ltd.",
+      28.56
+     ],
+     [
+      "Atria Convergence Technologies Ltd.",
+      2.51
+     ]
+    ]
+   },
+   "note": "Rural telephone subscribers: 560.75 million.",
+   "source_url": "https://www.trai.gov.in/release-publication/reports/telecom-subscriptions-reports",
+   "doc_url": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026_0.pdf",
+   "method": "PDF press release parsed (pages 1-2)",
+   "kind": "scraped",
+   "retrieved_at": "2026-12-18T16:22:18Z"
+  },
+  {
+   "asset": "PPAC Petroleum Statistics",
+   "title": "Petroleum product consumption",
+   "period": "November 2026",
+   "headline": [
+    {
+     "label": "Petrol consumption",
+     "value": 3858.7,
+     "unit": "'000 tonnes",
+     "fmt": null,
+     "delta": "+9.71% y/y"
+    },
+    {
+     "label": "Diesel consumption",
+     "value": 8281.4,
+     "unit": "'000 tonnes",
+     "fmt": null,
+     "delta": "-3.21% y/y"
+    },
+    {
+     "label": "ATF consumption",
+     "value": 770.5,
+     "unit": "'000 tonnes",
+     "fmt": null,
+     "delta": "-2.24% y/y"
+    }
+   ],
+   "table": {
+    "cols": [
+     "Product",
+     "Month, TMT",
+     "y/y %",
+     "FYTD, TMT",
+     "FYTD y/y %"
+    ],
+    "rows": [
+     [
+      "Petrol",
+      3858.7,
+      9.71,
+      30352.2,
+      6.98
+     ],
+     [
+      "Diesel",
+      8281.4,
+      -3.21,
+      64753.6,
+      4.69
+     ],
+     [
+      "ATF",
+      770.5,
+      -2.24,
+      5989.5,
+      0.18
+     ],
+     [
+      "LPG",
+      2467.2,
+      -13.21,
+      18679.2,
+      -14.83
+     ]
+    ]
+   },
+   "note": "TMT = thousand metric tonnes. Provisional. LPG excludes propane and butane streams.",
+   "source_url": "https://ppac.gov.in/",
+   "doc_url": "https://ppac.gov.in/download.php?file=menu/1796124665_WEB_UPLOAD_FLASH_REPORT_NOV26.pdf",
+   "method": "PDF flash report parsed",
+   "kind": "scraped",
+   "retrieved_at": "2026-12-18T16:22:18Z"
+  },
+  {
+   "asset": "PPAC Petroleum Statistics",
+   "title": "Retail fuel prices, metros",
+   "period": "18 Dec 2026",
+   "headline": [
+    {
+     "label": "Petrol, Delhi",
+     "value": 102.12,
+     "unit": "₹/litre",
+     "fmt": null,
+     "delta": null
+    },
+    {
+     "label": "Diesel, Delhi",
+     "value": 95.2,
+     "unit": "₹/litre",
+     "fmt": null,
+     "delta": null
+    },
+    {
+     "label": "Petrol, Mumbai",
+     "value": 111.21,
+     "unit": "₹/litre",
+     "fmt": null,
+     "delta": null
+    },
+    {
+     "label": "Diesel, Mumbai",
+     "value": 97.83,
+     "unit": "₹/litre",
+     "fmt": null,
+     "delta": null
+    }
+   ],
+   "table": {
+    "cols": [
+     "City",
+     "Petrol, ₹/L",
+     "Diesel, ₹/L"
+    ],
+    "rows": [
+     [
+      "Delhi",
+      102.12,
+      95.2
+     ],
+     [
+      "Mumbai",
+      111.21,
+      97.83
+     ],
+     [
+      "Chennai",
+      107.77,
+      99.55
+     ],
+     [
+      "Kolkata",
+      113.51,
+      99.82
+     ]
+    ]
+   },
+   "note": null,
+   "source_url": "https://ppac.gov.in/",
+   "doc_url": "https://ppac.gov.in/download.php?file=importantnews/1797574402_PP_9_a_DailyPriceMSHSD_Metro_18.12.2026.pdf",
+   "method": "PDF price table parsed (latest row)",
+   "kind": "scraped",
+   "retrieved_at": "2026-12-18T16:22:18Z"
+  },
+  {
+   "asset": "Central Electricity Authority Reports",
+   "title": "Power sector performance",
+   "period": "October 2026",
+   "headline": [
+    {
+     "label": "Peak demand met",
+     "value": 260.73,
+     "unit": "GW",
+     "fmt": null,
+     "delta": null
+    },
+    {
+     "label": "Energy supplied",
+     "value": 160.18,
+     "unit": "BU",
+     "fmt": null,
+     "delta": null
+    },
+    {
+     "label": "All-India thermal PLF",
+     "value": 70.94,
+     "unit": "%",
+     "fmt": null,
+     "delta": null
+    },
+    {
+     "label": "Renewable capacity added",
+     "value": 3966.95,
+     "unit": "MW",
+     "fmt": null,
+     "delta": null
+    },
+    {
+     "label": "Installed capacity (sum of states)",
+     "value": 562.9,
+     "unit": "GW",
+     "fmt": null,
+     "delta": null
+    }
+   ],
+   "table": {
+    "cols": [
+     "State",
+     "Installed capacity, GW"
+    ],
+    "rows": [
+     [
+      "Gujarat",
+      80.3
+     ],
+     [
+      "Rajasthan",
+      65.5
+     ],
+     [
+      "Maharashtra",
+      61.1
+     ],
+     [
+      "Tamil Nadu",
+      49.5
+     ],
+     [
+      "Uttar Pradesh",
+      42.1
+     ],
+     [
+      "Karnataka",
+      39.3
+     ],
+     [
+      "Madhya Pradesh",
+      34.2
+     ],
+     [
+      "Andhra Pradesh",
+      33.1
+     ],
+     [
+      "Chhatisgarh",
+      26.9
+     ],
+     [
+      "Telangana",
+      20.6
+     ]
+    ]
+   },
+   "note": "Installed capacity is the sum of state-wise figures on CEA's dashboard for Oct 2026; central/unallocated capacity may sit outside state totals. Units as labelled on the CEA dashboard.",
+   "source_url": "https://cea.nic.in/",
+   "doc_url": "https://cea.nic.in/api/power-sector-performance",
+   "method": "CEA dashboard JSON",
+   "kind": "scraped",
+   "retrieved_at": "2026-12-18T16:22:18Z"
+  },
+  {
+   "asset": "National Family Health Survey (NFHS)",
+   "title": "NFHS-6 India key indicators",
+   "period": "2023-24 (released May 2026)",
+   "headline": [
+    {
+     "label": "Children under 5 stunted",
+     "value": 29.3,
+     "unit": "%",
+     "fmt": null,
+     "delta": "35.5% in NFHS-5"
+    },
+    {
+     "label": "Institutional births",
+     "value": 90.6,
+     "unit": "%",
+     "fmt": null,
+     "delta": "88.6% in NFHS-5"
+    },
+    {
+     "label": "Total fertility rate",
+     "value": 2.0,
+     "unit": "children per woman",
+     "fmt": null,
+     "delta": "2.0 in NFHS-5"
+    },
+    {
+     "label": "Women who have used the internet",
+     "value": 64.3,
+     "unit": "%",
+     "fmt": null,
+     "delta": "33.3% in NFHS-5"
+    }
+   ],
+   "table": {
+    "cols": [
+     "Indicator",
+     "Urban",
+     "Rural",
+     "NFHS-6 total",
+     "NFHS-5 total",
+     "Unit"
+    ],
+    "rows": [
+     [
+      "Total fertility rate",
+      1.6,
+      2.1,
+      2.0,
+      2.0,
+      "children per woman"
+     ],
+     [
+      "Institutional births",
+      95.2,
+      89.0,
+      90.6,
+      88.6,
+      "%"
+     ],
+     [
+      "Children 12-23 months fully vaccinated",
+      81.0,
+      83.1,
+      82.6,
+      76.6,
+      "%"
+     ],
+     [
+      "Children under 5 stunted",
+      23.9,
+      30.9,
+      29.3,
+      35.5,
+      "%"
+     ],
+     [
+      "Children under 5 wasted",
+      16.5,
+      19.8,
+      19.0,
+      19.3,
+      "%"
+     ],
+     [
+      "Children under 5 underweight",
+      25.3,
+      33.8,
+      31.8,
+      32.1,
+      "%"
+     ],
+     [
+      "Women overweight or obese",
+      42.8,
+      25.5,
+      30.7,
+      24.0,
+      "%"
+     ],
+     [
+      "Women who have ever used the internet",
+      77.3,
+      58.6,
+      64.3,
+      33.3,
+      "%"
+     ],
+     [
+      "Men who have ever used the internet",
+      87.1,
+      77.1,
+      80.5,
+      51.2,
+      "%"
+     ],
+     [
+      "Households with health insurance cover",
+      56.4,
+      62.0,
+      60.2,
+      41.0,
+      "%"
+     ]
+    ]
+   },
+   "note": null,
+   "source_url": "https://www.nfhsiips.in/nfhsuser/index.php",
+   "doc_url": "https://www.nfhsiips.in/nfhsuser/assets/National%20Family%20Health%20Survey%20(NFHS-6)%202023-2024%20Fact%20Sheets.pdf",
+   "method": "PDF fact sheet parsed (India key indicators, pp. 26-28)",
+   "kind": "scraped",
+   "retrieved_at": "2026-12-18T16:22:18Z"
+  },
+  {
+   "asset": "GitHub Innovation Graph – India",
+   "title": "Developers on GitHub, India",
+   "period": "Q2 2026",
+   "headline": [
+    {
+     "label": "Developers in India",
+     "value": 29.01,
+     "unit": "million",
+     "fmt": null,
+     "delta": "+41.3% y/y"
+    },
+    {
+     "label": "Developers in the US, same quarter",
+     "value": 35.06,
+     "unit": "million",
+     "fmt": null,
+     "delta": null
+    }
+   ],
+   "table": {
+    "cols": [
+     "Language",
+     "Developers pushing code"
+    ],
+    "rows": [
+     [
+      "HTML",
+      1424465
+     ],
+     [
+      "JavaScript",
+      1221906
+     ],
+     [
+      "CSS",
+      1190987
+     ],
+     [
+      "Python",
+      908338
+     ],
+     [
+      "TypeScript",
+      529046
+     ],
+     [
+      "Dockerfile",
+      295850
+     ],
+     [
+      "Shell",
+      271943
+     ],
+     [
+      "Java",
+      251372
+     ]
+    ]
+   },
+   "note": "Series history (India): Q3 2024: 17.1M; Q4 2024: 18.1M; Q1 2025: 19.3M; Q2 2025: 20.5M; Q3 2025: 22.7M; Q4 2025: 24.6M; Q1 2026: 26.7M; Q2 2026: 29.0M",
+   "source_url": "https://innovationgraph.github.com/economies/in",
+   "doc_url": "https://raw.githubusercontent.com/github/innovationgraph/main/data/developers.csv",
+   "method": "CSV parsed (cumulative developer accounts by economy)",
+   "kind": "scraped",
+   "retrieved_at": "2026-12-18T16:22:18Z"
+  },
+  {
+   "asset": "AMFI Mutual Fund NAVs & AUM",
+   "title": "Mutual fund NAV file",
+   "period": "17-Dec-2026",
+   "headline": [
+    {
+     "label": "Scheme plans with a NAV",
+     "value": 14532,
+     "unit": "plans",
+     "fmt": null,
+     "delta": null
+    },
+    {
+     "label": "Plans priced on that date",
+     "value": 8459,
+     "unit": "plans",
+     "fmt": null,
+     "delta": null
+    },
+    {
+     "label": "Fund houses (AMCs) in file",
+     "value": 54,
+     "unit": "AMCs",
+     "fmt": null,
+     "delta": null
+    }
+   ],
+   "table": null,
+   "note": null,
+   "source_url": "https://www.amfiindia.com/net-asset-value",
+   "doc_url": "https://www.amfiindia.com/spages/NAVAll.txt",
+   "method": "Text file parsed",
+   "kind": "scraped",
+   "retrieved_at": "2026-12-18T16:22:18Z"
+  },
+  {
+   "asset": "RBI Notifications & Circulars",
+   "title": "Latest RBI notifications",
+   "period": "Dec 15, 2026",
+   "headline": [
+    {
+     "label": "Notifications listed (latest page)",
+     "value": 10,
+     "unit": "items",
+     "fmt": null,
+     "delta": null
+    }
+   ],
+   "table": {
+    "cols": [
+     "Date",
+     "Notification"
+    ],
+    "rows": [
+     [
+      "Dec 15, 2026",
+      "Reserve Bank of India (Rural Co-operative Banks - Branch Authorisation) Amendment Directions, 2026"
+     ],
+     [
+      "Dec 15, 2026",
+      "Reserve Bank of India (Urban Co-operative Banks - Branch Authorisation) Amendment Directions, 2026"
+     ],
+     [
+      "Dec 15, 2026",
+      "Reserve Bank of India (Regional Rural Banks - Branch Authorisation) Amendment Directions, 2026"
+     ],
+     [
+      "Dec 15, 2026",
+      "Reserve Bank of India (Local Area Banks - Branch Authorisation) Amendment Directions, 2026"
+     ],
+     [
+      "Dec 15, 2026",
+      "Reserve Bank of India (Payments Banks - Branch Authorisation) Amendment Directions, 2026"
+     ],
+     [
+      "Dec 15, 2026",
+      "Reserve Bank of India (Small Finance Banks - Branch Authorisation) Amendment Directions, 2026"
+     ],
+     [
+      "Dec 15, 2026",
+      "Reserve Bank of India (Commercial Banks - Branch Authorisation) Amendment Directions, 2026"
+     ],
+     [
+      "Dec 15, 2026",
+      "Swap Facility for FCNR (B) Deposits"
+     ],
+     [
+      "Dec 10, 2026",
+      "Reserve Bank of India (Rural Co-operative Banks – Concentration Risk Management) Repeal Directions, 2026"
+     ],
+     [
+      "Dec 10, 2026",
+      "Reserve Bank of India (Rural Co-operative Banks – Credit Facilities) – Amendment Directions, 2026"
+     ]
+    ]
+   },
+   "note": null,
+   "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx",
+   "doc_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx",
+   "method": "HTML list parsed",
+   "kind": "scraped",
+   "retrieved_at": "2026-12-18T16:22:18Z"
+  },
+  {
+   "asset": "UPI Product Statistics",
+   "title": "UPI volume and value",
+   "period": "November 2026",
+   "headline": [
+    {
+     "label": "UPI transactions",
+     "value": 24.72,
+     "unit": "billion",
+     "fmt": null,
+     "delta": "+21% y/y; -2.9% m/m"
+    },
+    {
+     "label": "UPI value",
+     "value": 31.13,
+     "unit": "₹ lakh crore",
+     "fmt": null,
+     "delta": "+18% y/y"
+    },
+    {
+     "label": "Average transactions per day",
+     "value": 824,
+     "unit": "million",
+     "fmt": null,
+     "delta": null
+    }
+   ],
+   "table": {
+    "cols": [
+     "Report",
+     "Outlet"
+    ],
+    "rows": [
+     [
+      "UPI transactions fall 2.9% MoM to 24.72 bn in November",
+      "Inc42"
+     ],
+     [
+      "UPI transactions surge 21% to 24.72 billion in November",
+      "Free Press Journal"
+     ],
+     [
+      "UPI hits record 824 million daily transactions",
+      "Free Press Journal"
+     ],
+     [
+      "UPI in November: about 9,500 payments every second",
+      "Business Today"
+     ]
+    ]
+   },
+   "note": "Cross-checked across Inc42, Free Press Journal, Punekar News and Business Today (1 Dec 2026), all citing NPCI.",
+   "source_url": "https://www.npci.org.in/what-we-do/upi/product-statistics",
+   "doc_url": "https://inc42.com/buzz/upi-transactions-fall-2-9-mom-to-24-72-bn-in-november/",
+   "method": "NPCI figures as reported by the press (NPCI blocks automated access)",
+   "kind": "press",
+   "retrieved_at": "2026-12-18T16:22:18Z"
+  }
+ ],
+ "series": {
+  "github_india": [
+   {
+    "t": "2020 Q1",
+    "v": 4194257
+   },
+   {
+    "t": "2020 Q2",
+    "v": 4684375
+   },
+   {
+    "t": "2020 Q3",
+    "v": 5206926
+   },
+   {
+    "t": "2020 Q4",
+    "v": 5653924
+   },
+   {
+    "t": "2021 Q1",
+    "v": 6083067
+   },
+   {
+    "t": "2021 Q2",
+    "v": 6652622
+   },
+   {
+    "t": "2021 Q3",
+    "v": 7243683
+   },
+   {
+    "t": "2021 Q4",
+    "v": 7790683
+   },
+   {
+    "t": "2022 Q1",
+    "v": 8463763
+   },
+   {
+    "t": "2022 Q2",
+    "v": 9071304
+   },
+   {
+    "t": "2022 Q3",
+    "v": 9796437
+   },
+   {
+    "t": "2022 Q4",
+    "v": 10567593
+   },
+   {
+    "t": "2023 Q1",
+    "v": 11443487
+   },
+   {
+    "t": "2023 Q2",
+    "v": 12258702
+   },
+   {
+    "t": "2023 Q3",
+    "v": 13326416
+   },
+   {
+    "t": "2023 Q4",
+    "v": 14211676
+   },
+   {
+    "t": "2024 Q1",
+    "v": 15209709
+   },
+   {
+    "t": "2024 Q2",
+    "v": 16049909
+   },
+   {
+    "t": "2024 Q3",
+    "v": 17114921
+   },
+   {
+    "t": "2024 Q4",
+    "v": 18062761
+   },
+   {
+    "t": "2025 Q1",
+    "v": 19257589
+   },
+   {
+    "t": "2025 Q2",
+    "v": 20532032
+   },
+   {
+    "t": "2025 Q3",
+    "v": 22682855
+   },
+   {
+    "t": "2025 Q4",
+    "v": 24576236
+   },
+   {
+    "t": "2026 Q1",
+    "v": 26727004
+   },
+   {
+    "t": "2026 Q2",
+    "v": 29013416
+   }
+  ],
+  "github_us": [
+   {
+    "t": "2020 Q1",
+    "v": 9763122
+   },
+   {
+    "t": "2020 Q2",
+    "v": 10434232
+   },
+   {
+    "t": "2020 Q3",
+    "v": 11086139
+   },
+   {
+    "t": "2020 Q4",
+    "v": 11660333
+   },
+   {
+    "t": "2021 Q1",
+    "v": 12307169
+   },
+   {
+    "t": "2021 Q2",
+    "v": 12895305
+   },
+   {
+    "t": "2021 Q3",
+    "v": 13515151
+   },
+   {
+    "t": "2021 Q4",
+    "v": 14190290
+   },
+   {
+    "t": "2022 Q1",
+    "v": 15137065
+   },
+   {
+    "t": "2022 Q2",
+    "v": 15941648
+   },
+   {
+    "t": "2022 Q3",
+    "v": 16686238
+   },
+   {
+    "t": "2022 Q4",
+    "v": 17416689
+   },
+   {
+    "t": "2023 Q1",
+    "v": 18326730
+   },
+   {
+    "t": "2023 Q2",
+    "v": 19338656
+   },
+   {
+    "t": "2023 Q3",
+    "v": 20226711
+   },
+   {
+    "t": "2023 Q4",
+    "v": 21077020
+   },
+   {
+    "t": "2024 Q1",
+    "v": 22233197
+   },
+   {
+    "t": "2024 Q2",
+    "v": 23027788
+   },
+   {
+    "t": "2024 Q3",
+    "v": 23845773
+   },
+   {
+    "t": "2024 Q4",
+    "v": 24759357
+   },
+   {
+    "t": "2025 Q1",
+    "v": 25853769
+   },
+   {
+    "t": "2025 Q2",
+    "v": 27113067
+   },
+   {
+    "t": "2025 Q3",
+    "v": 28629080
+   },
+   {
+    "t": "2025 Q4",
+    "v": 30298253
+   },
+   {
+    "t": "2026 Q1",
+    "v": 32410529
+   },
+   {
+    "t": "2026 Q2",
+    "v": 35064239
+   }
+  ]
+ },
+ "errors": []
+}

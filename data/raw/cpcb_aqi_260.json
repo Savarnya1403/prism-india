@@ -1,0 +1,226 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 571,
+    "count": 10,
+    "limit": "10",
+    "offset": "260",
+    "records": [
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Vasai-Virar",
+            "station": "Mulgaon, Vasai-Virar - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "19.348465",
+            "longitude": "72.811098",
+            "pollutant_id": "PM2.5",
+            "min_value": "41",
+            "max_value": "226",
+            "avg_value": "97"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Pune",
+            "station": "Katraj Dairy, Pune - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "18.45445",
+            "longitude": "73.854155",
+            "pollutant_id": "PM2.5",
+            "min_value": "51",
+            "max_value": "134",
+            "avg_value": "88"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Solapur",
+            "station": "Railway Lines, Solapur - MPCB (Formerly know as Solapur, Solapur - MPCB)",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.668924",
+            "longitude": "75.901173",
+            "pollutant_id": "PM2.5",
+            "min_value": "32",
+            "max_value": "120",
+            "avg_value": "70"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Solapur",
+            "station": "Ratandeep Housing Society, Solapur - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.65439",
+            "longitude": "75.90649",
+            "pollutant_id": "PM2.5",
+            "min_value": "53",
+            "max_value": "250",
+            "avg_value": "104"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Thane",
+            "station": "Kasarvadavali, Thane - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "19.26777",
+            "longitude": "72.97182",
+            "pollutant_id": "PM2.5",
+            "min_value": "33",
+            "max_value": "81",
+            "avg_value": "62"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Bhiwandi",
+            "station": "Gokul Nagar, Bhiwandi - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "19.309073",
+            "longitude": "73.057223",
+            "pollutant_id": "PM2.5",
+            "min_value": "72",
+            "max_value": "364",
+            "avg_value": "143"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Boisar",
+            "station": "Khaira, Boisar - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "19.786089",
+            "longitude": "72.757971",
+            "pollutant_id": "PM2.5",
+            "min_value": "5",
+            "max_value": "336",
+            "avg_value": "172"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Dhule",
+            "station": "Deopur, Dhule - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "20.918946",
+            "longitude": "74.776388",
+            "pollutant_id": "PM2.5",
+            "min_value": "75",
+            "max_value": "131",
+            "avg_value": "91"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Dombivli",
+            "station": "Kalu Nagar, Dombivli - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "19.2268427",
+            "longitude": "73.0788456",
+            "pollutant_id": "PM2.5",
+            "min_value": "25",
+            "max_value": "167",
+            "avg_value": "98"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Jalna",
+            "station": "Old MIDC, Jalna - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "19.854616",
+            "longitude": "75.905894",
+            "pollutant_id": "PM2.5",
+            "min_value": "44",
+            "max_value": "173",
+            "avg_value": "75"
+        }
+    ]
+}

@@ -1,0 +1,226 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 571,
+    "count": 10,
+    "limit": "10",
+    "offset": "270",
+    "records": [
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Mumbai",
+            "station": "Mazgaon, Mumbai - IITM",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "18.96702",
+            "longitude": "72.84214",
+            "pollutant_id": "PM2.5",
+            "min_value": "66",
+            "max_value": "157",
+            "avg_value": "100"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Navi Mumbai",
+            "station": "Mahape, Navi Mumbai - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "19.1135051",
+            "longitude": "73.008978",
+            "pollutant_id": "PM2.5",
+            "min_value": "33",
+            "max_value": "194",
+            "avg_value": "77"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Parbhani",
+            "station": "Masoom Colony, Parbhani - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "19.265594",
+            "longitude": "76.761463",
+            "pollutant_id": "PM2.5",
+            "min_value": "55",
+            "max_value": "104",
+            "avg_value": "71"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Pimpri-Chinchwad",
+            "station": "Gavalinagar, Pimpri Chinchwad - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "18.63673",
+            "longitude": "73.82487",
+            "pollutant_id": "PM2.5",
+            "min_value": "58",
+            "max_value": "306",
+            "avg_value": "197"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Mumbai",
+            "station": "Deonar, Mumbai - IITM",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "19.04946",
+            "longitude": "72.923",
+            "pollutant_id": "PM2.5",
+            "min_value": "NA",
+            "max_value": "NA",
+            "avg_value": "NA"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Kolhapur",
+            "station": "Shivaji University, Kolhapur - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "16.6870449",
+            "longitude": "74.2505872",
+            "pollutant_id": "PM2.5",
+            "min_value": "34",
+            "max_value": "60",
+            "avg_value": "44"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Mira-Bhayandar",
+            "station": "Bhayandar East, Mira-Bhayandar-MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "19.316194",
+            "longitude": "72.857997",
+            "pollutant_id": "PM2.5",
+            "min_value": "45",
+            "max_value": "212",
+            "avg_value": "119"
+        },
+        {
+            "country": "India",
+            "state": "Rajasthan",
+            "city": "Khairthal",
+            "station": "New Anaj Mandi, Khairthal - RSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "27.8015617",
+            "longitude": "76.6365217",
+            "pollutant_id": "PM2.5",
+            "min_value": "12",
+            "max_value": "377",
+            "avg_value": "163"
+        },
+        {
+            "country": "India",
+            "state": "Rajasthan",
+            "city": "Nagaur",
+            "station": "Karni Colony, Nagaur - RSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "27.213494",
+            "longitude": "73.734444",
+            "pollutant_id": "PM2.5",
+            "min_value": "45",
+            "max_value": "361",
+            "avg_value": "136"
+        },
+        {
+            "country": "India",
+            "state": "Rajasthan",
+            "city": "Dholpur",
+            "station": "Raja Ganj, Dholpur - RSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.699557",
+            "longitude": "77.898881",
+            "pollutant_id": "PM2.5",
+            "min_value": "72",
+            "max_value": "362",
+            "avg_value": "169"
+        }
+    ]
+}

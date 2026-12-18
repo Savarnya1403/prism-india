@@ -1,0 +1,226 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 59,
+    "count": 10,
+    "limit": "10",
+    "offset": "40",
+    "records": [
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Jharoda Kalan, Delhi-DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.645274",
+            "longitude": "76.956375",
+            "pollutant_id": "PM2.5",
+            "min_value": "150",
+            "max_value": "329",
+            "avg_value": "267"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Sirifort, Delhi - CPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.5504249",
+            "longitude": "77.2159377",
+            "pollutant_id": "PM2.5",
+            "min_value": "97",
+            "max_value": "357",
+            "avg_value": "282"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Karala, Delhi-DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.7313303",
+            "longitude": "77.0402585",
+            "pollutant_id": "PM2.5",
+            "min_value": "57",
+            "max_value": "340",
+            "avg_value": "179"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Vivek Vihar, Delhi - DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.672342",
+            "longitude": "77.31526",
+            "pollutant_id": "PM2.5",
+            "min_value": "82",
+            "max_value": "373",
+            "avg_value": "267"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Jawaharlal Nehru Stadium, Delhi - DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.58028",
+            "longitude": "77.233829",
+            "pollutant_id": "PM2.5",
+            "min_value": "95",
+            "max_value": "390",
+            "avg_value": "288"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Jahangirpuri, Delhi - DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.73282",
+            "longitude": "77.170633",
+            "pollutant_id": "PM2.5",
+            "min_value": "77",
+            "max_value": "414",
+            "avg_value": "284"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Nehru Nagar, Delhi - DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.56789",
+            "longitude": "77.250515",
+            "pollutant_id": "PM2.5",
+            "min_value": "120",
+            "max_value": "493",
+            "avg_value": "316"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "IGI Airport (T3), Delhi - IITM",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.5627763",
+            "longitude": "77.1180053",
+            "pollutant_id": "PM2.5",
+            "min_value": "50",
+            "max_value": "323",
+            "avg_value": "186"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Burari, Delhi-DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.769667",
+            "longitude": "77.206805",
+            "pollutant_id": "PM2.5",
+            "min_value": "NA",
+            "max_value": "NA",
+            "avg_value": "NA"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Chhawla, Delhi-DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.553573",
+            "longitude": "76.993845",
+            "pollutant_id": "PM2.5",
+            "min_value": "89",
+            "max_value": "296",
+            "avg_value": "191"
+        }
+    ]
+}

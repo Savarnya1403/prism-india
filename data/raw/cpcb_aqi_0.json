@@ -1,0 +1,226 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 571,
+    "count": 10,
+    "limit": "10",
+    "offset": "0",
+    "records": [
+        {
+            "country": "India",
+            "state": "Andhra Pradesh",
+            "city": "Tirumala",
+            "station": "Toll Gate, Tirumala - APPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "13.67",
+            "longitude": "79.35",
+            "pollutant_id": "PM2.5",
+            "min_value": "37",
+            "max_value": "90",
+            "avg_value": "58"
+        },
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Sheohar",
+            "station": "Collectorate Building, Sheohar-BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.5092218",
+            "longitude": "85.3019818",
+            "pollutant_id": "PM2.5",
+            "min_value": "85",
+            "max_value": "220",
+            "avg_value": "140"
+        },
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Sitamarhi",
+            "station": "Dumra, Sitamardhi - BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.568547",
+            "longitude": "85.517364",
+            "pollutant_id": "PM2.5",
+            "min_value": "52",
+            "max_value": "266",
+            "avg_value": "151"
+        },
+        {
+            "country": "India",
+            "state": "Chandigarh",
+            "city": "Chandigarh",
+            "station": "Sector-25, Chandigarh - CPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "30.751462",
+            "longitude": "76.762879",
+            "pollutant_id": "PM2.5",
+            "min_value": "43",
+            "max_value": "90",
+            "avg_value": "61"
+        },
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Kishanganj",
+            "station": "SDM Office_Khagra, Kishanganj - BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.0881305",
+            "longitude": "87.93840336",
+            "pollutant_id": "PM2.5",
+            "min_value": "90",
+            "max_value": "197",
+            "avg_value": "150"
+        },
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Kiul",
+            "station": "Forest Office , Kiul - BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "25.149489",
+            "longitude": "86.092345",
+            "pollutant_id": "PM2.5",
+            "min_value": "48",
+            "max_value": "334",
+            "avg_value": "147"
+        },
+        {
+            "country": "India",
+            "state": "Andhra Pradesh",
+            "city": "Vijayawada",
+            "station": "HB Colony, Vijayawada - APPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "16.536107",
+            "longitude": "80.594233",
+            "pollutant_id": "PM2.5",
+            "min_value": "63",
+            "max_value": "89",
+            "avg_value": "75"
+        },
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Jamui",
+            "station": "DFO Office Campus , Jamui - BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "24.929349",
+            "longitude": "86.230977",
+            "pollutant_id": "PM2.5",
+            "min_value": "87",
+            "max_value": "320",
+            "avg_value": "159"
+        },
+        {
+            "country": "India",
+            "state": "Assam",
+            "city": "Guwahati",
+            "station": "IITG, Guwahati - PCBA",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.2028636",
+            "longitude": "91.70046436",
+            "pollutant_id": "PM2.5",
+            "min_value": "9",
+            "max_value": "25",
+            "avg_value": "16"
+        },
+        {
+            "country": "India",
+            "state": "Assam",
+            "city": "Guwahati",
+            "station": "LGBI Airport, Guwahati - PCBA",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.10887",
+            "longitude": "91.589544",
+            "pollutant_id": "PM2.5",
+            "min_value": "25",
+            "max_value": "105",
+            "avg_value": "62"
+        }
+    ]
+}

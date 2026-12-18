@@ -1,0 +1,226 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 571,
+    "count": 10,
+    "limit": "10",
+    "offset": "150",
+    "records": [
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Jalgaon",
+            "station": "Prabhat Colony, Jalgaon - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "21.001264",
+            "longitude": "75.565602",
+            "pollutant_id": "PM2.5",
+            "min_value": "3",
+            "max_value": "138",
+            "avg_value": "60"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Kalyan",
+            "station": "Khadakpada, Kalyan - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "19.25292",
+            "longitude": "73.142019",
+            "pollutant_id": "PM2.5",
+            "min_value": "72",
+            "max_value": "183",
+            "avg_value": "106"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Kolhapur",
+            "station": "Sinchan Bhavan, Kolhapur - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "16.7143745",
+            "longitude": "74.2426398",
+            "pollutant_id": "PM2.5",
+            "min_value": "46",
+            "max_value": "62",
+            "avg_value": "52"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Latur",
+            "station": "Sawe Wadi, Latur - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "18.39963",
+            "longitude": "76.57452",
+            "pollutant_id": "PM2.5",
+            "min_value": "89",
+            "max_value": "127",
+            "avg_value": "101"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Mahad",
+            "station": "Kamble Tarf Birwadi, Mahad - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "18.1023399",
+            "longitude": "73.4783687",
+            "pollutant_id": "PM2.5",
+            "min_value": "38",
+            "max_value": "145",
+            "avg_value": "68"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Mira-Bhayandar",
+            "station": "Bhayandar West, Mira-Bhayandar - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "19.296481",
+            "longitude": "72.840923",
+            "pollutant_id": "PM2.5",
+            "min_value": "55",
+            "max_value": "177",
+            "avg_value": "109"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Mumbai",
+            "station": "Chembur, Mumbai - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "19.0364585",
+            "longitude": "72.8954371",
+            "pollutant_id": "PM2.5",
+            "min_value": "48",
+            "max_value": "98",
+            "avg_value": "76"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Pimpri-Chinchwad",
+            "station": "Bhosari, Pimpri-Chinchwad - IITM",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "18.640051",
+            "longitude": "73.848956",
+            "pollutant_id": "PM2.5",
+            "min_value": "83",
+            "max_value": "352",
+            "avg_value": "223"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Pune",
+            "station": "Savitribai Phule Pune University, Pune - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "18.547056",
+            "longitude": "73.826908",
+            "pollutant_id": "PM2.5",
+            "min_value": "40",
+            "max_value": "99",
+            "avg_value": "75"
+        },
+        {
+            "country": "India",
+            "state": "Rajasthan",
+            "city": "Bharatpur",
+            "station": "Krishna Nagar, Bharatpur - RSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "27.215415",
+            "longitude": "77.50873",
+            "pollutant_id": "PM2.5",
+            "min_value": "28",
+            "max_value": "313",
+            "avg_value": "131"
+        }
+    ]
+}

@@ -1,0 +1,226 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 571,
+    "count": 10,
+    "limit": "10",
+    "offset": "100",
+    "records": [
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Gopalganj",
+            "station": "Samrat Ashok Nagar, Gopalganj-BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.4690863",
+            "longitude": "84.4480745",
+            "pollutant_id": "PM2.5",
+            "min_value": "66",
+            "max_value": "205",
+            "avg_value": "109"
+        },
+        {
+            "country": "India",
+            "state": "Andhra Pradesh",
+            "city": "Kurnool",
+            "station": "Sita Rama Nagar, Kurnool - APPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "15.83411",
+            "longitude": "78.028546",
+            "pollutant_id": "PM2.5",
+            "min_value": "36",
+            "max_value": "63",
+            "avg_value": "48"
+        },
+        {
+            "country": "India",
+            "state": "Andhra Pradesh",
+            "city": "Machilipatnam",
+            "station": "Srinivas Nagar Colony, Machilipatnam - APPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "16.186555",
+            "longitude": "81.13219",
+            "pollutant_id": "PM2.5",
+            "min_value": "58",
+            "max_value": "85",
+            "avg_value": "72"
+        },
+        {
+            "country": "India",
+            "state": "Andhra Pradesh",
+            "city": "Rajamahendravaram",
+            "station": "Anand Kala Kshetram, Rajamahendravaram - APPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "16.9872867",
+            "longitude": "81.7363176",
+            "pollutant_id": "PM2.5",
+            "min_value": "72",
+            "max_value": "205",
+            "avg_value": "107"
+        },
+        {
+            "country": "India",
+            "state": "Assam",
+            "city": "Nagaon",
+            "station": "Christianpatty, Nagaon - PCBA",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.349082",
+            "longitude": "92.68449",
+            "pollutant_id": "PM2.5",
+            "min_value": "43",
+            "max_value": "101",
+            "avg_value": "75"
+        },
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Saharsa",
+            "station": "Police Line, Saharsa - BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "25.892357",
+            "longitude": "86.590325",
+            "pollutant_id": "PM2.5",
+            "min_value": "37",
+            "max_value": "158",
+            "avg_value": "86"
+        },
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Supaul",
+            "station": "Civil Lines, Supaul-BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.139288",
+            "longitude": "86.633438",
+            "pollutant_id": "PM2.5",
+            "min_value": "123",
+            "max_value": "446",
+            "avg_value": "321"
+        },
+        {
+            "country": "India",
+            "state": "Chandigarh",
+            "city": "Chandigarh",
+            "station": "Sector-53, Chandigarh - CPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "30.719859",
+            "longitude": "76.738637",
+            "pollutant_id": "PM2.5",
+            "min_value": "38",
+            "max_value": "130",
+            "avg_value": "63"
+        },
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Muzaffarpur",
+            "station": "Muzaffarpur Collectorate, Muzaffarpur - BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.1209",
+            "longitude": "85.3647",
+            "pollutant_id": "PM2.5",
+            "min_value": "102",
+            "max_value": "137",
+            "avg_value": "110"
+        },
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Patna",
+            "station": "Rajbansi Nagar, Patna - BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "25.599486",
+            "longitude": "85.113666",
+            "pollutant_id": "PM2.5",
+            "min_value": "35",
+            "max_value": "82",
+            "avg_value": "59"
+        }
+    ]
+}

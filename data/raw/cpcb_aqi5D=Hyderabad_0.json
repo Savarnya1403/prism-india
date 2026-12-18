@@ -1,0 +1,226 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 14,
+    "count": 10,
+    "limit": "10",
+    "offset": "0",
+    "records": [
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "Zoo Park, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.349694",
+            "longitude": "78.451437",
+            "pollutant_id": "PM2.5",
+            "min_value": "40",
+            "max_value": "138",
+            "avg_value": "76"
+        },
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "IITH Kandi, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.585705",
+            "longitude": "78.126199",
+            "pollutant_id": "PM2.5",
+            "min_value": "45",
+            "max_value": "73",
+            "avg_value": "55"
+        },
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "Nacharam_TSIIC IALA, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.429398",
+            "longitude": "78.569354",
+            "pollutant_id": "PM2.5",
+            "min_value": "31",
+            "max_value": "58",
+            "avg_value": "49"
+        },
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "New Malakpet, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.37206",
+            "longitude": "78.50864",
+            "pollutant_id": "PM2.5",
+            "min_value": "41",
+            "max_value": "70",
+            "avg_value": "53"
+        },
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "Sanathnagar, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.4559458",
+            "longitude": "78.4332152",
+            "pollutant_id": "PM2.5",
+            "min_value": "63",
+            "max_value": "143",
+            "avg_value": "96"
+        },
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "Kompally Municipal Office, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.544899",
+            "longitude": "78.486949",
+            "pollutant_id": "PM2.5",
+            "min_value": "29",
+            "max_value": "45",
+            "avg_value": "33"
+        },
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "Ramachandrapuram, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.528544",
+            "longitude": "78.286195",
+            "pollutant_id": "PM2.5",
+            "min_value": "35",
+            "max_value": "52",
+            "avg_value": "41"
+        },
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "Somajiguda, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.417094",
+            "longitude": "78.457437",
+            "pollutant_id": "PM2.5",
+            "min_value": "29",
+            "max_value": "81",
+            "avg_value": "46"
+        },
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "Kokapet, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.393559",
+            "longitude": "78.339194",
+            "pollutant_id": "PM2.5",
+            "min_value": "43",
+            "max_value": "94",
+            "avg_value": "61"
+        },
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "Bollaram Industrial Area, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.518",
+            "longitude": "78.383",
+            "pollutant_id": "PM2.5",
+            "min_value": "35",
+            "max_value": "81",
+            "avg_value": "61"
+        }
+    ]
+}

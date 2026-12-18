@@ -1,0 +1,135 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 3,
+    "count": 3,
+    "limit": "10",
+    "offset": "0",
+    "records": [
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Kanpur",
+            "station": "Nehru Nagar, Kanpur - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.4703136",
+            "longitude": "80.3229863",
+            "pollutant_id": "PM2.5",
+            "min_value": "28",
+            "max_value": "248",
+            "avg_value": "126"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Kanpur",
+            "station": "FTI Kidwai Nagar, Kanpur - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.428282",
+            "longitude": "80.327067",
+            "pollutant_id": "PM2.5",
+            "min_value": "2",
+            "max_value": "271",
+            "avg_value": "100"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Kanpur",
+            "station": "NSI Kalyanpur, Kanpur - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.509954",
+            "longitude": "80.249612",
+            "pollutant_id": "PM2.5",
+            "min_value": "8",
+            "max_value": "163",
+            "avg_value": "90"
+        }
+    ]
+}

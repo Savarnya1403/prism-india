@@ -1,0 +1,174 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 6,
+    "count": 6,
+    "limit": "10",
+    "offset": "0",
+    "records": [
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Lucknow",
+            "station": "Talkatora District Industries Center, Lucknow - CPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.83399722",
+            "longitude": "80.8917361",
+            "pollutant_id": "PM2.5",
+            "min_value": "80",
+            "max_value": "277",
+            "avg_value": "171"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Lucknow",
+            "station": "B R Ambedkar University, Lucknow - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.766433",
+            "longitude": "80.927299",
+            "pollutant_id": "PM2.5",
+            "min_value": "18",
+            "max_value": "112",
+            "avg_value": "71"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Lucknow",
+            "station": "Gomti Nagar, Lucknow - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.86812",
+            "longitude": "81.005119",
+            "pollutant_id": "PM2.5",
+            "min_value": "54",
+            "max_value": "133",
+            "avg_value": "94"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Lucknow",
+            "station": "Lalbagh, Lucknow - CPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.8458805",
+            "longitude": "80.9365541",
+            "pollutant_id": "PM2.5",
+            "min_value": "105",
+            "max_value": "353",
+            "avg_value": "183"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Lucknow",
+            "station": "Kukrail Picnic Spot-1, Lucknow - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.90723",
+            "longitude": "80.98579",
+            "pollutant_id": "PM2.5",
+            "min_value": "19",
+            "max_value": "71",
+            "avg_value": "50"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Lucknow",
+            "station": "Kendriya Vidyalaya, Lucknow - CPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.906111",
+            "longitude": "80.948222",
+            "pollutant_id": "PM2.5",
+            "min_value": "97",
+            "max_value": "300",
+            "avg_value": "177"
+        }
+    ]
+}

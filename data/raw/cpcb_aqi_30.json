@@ -1,0 +1,226 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 571,
+    "count": 10,
+    "limit": "10",
+    "offset": "30",
+    "records": [
+        {
+            "country": "India",
+            "state": "Gujarat",
+            "city": "Surat",
+            "station": "Science Center, Surat - SMC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "21.170046",
+            "longitude": "72.795405",
+            "pollutant_id": "PM2.5",
+            "min_value": "54",
+            "max_value": "372",
+            "avg_value": "225"
+        },
+        {
+            "country": "India",
+            "state": "Gujarat",
+            "city": "Ahmedabad",
+            "station": "SAC ISRO Satellite, Ahmedabad - IITM",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "23.023389",
+            "longitude": "72.515201",
+            "pollutant_id": "PM2.5",
+            "min_value": "51",
+            "max_value": "100",
+            "avg_value": "70"
+        },
+        {
+            "country": "India",
+            "state": "Gujarat",
+            "city": "Vadodara",
+            "station": "Bapunagar, Vadodara - Nexteng Enviro",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "22.320153",
+            "longitude": "73.216285",
+            "pollutant_id": "PM2.5",
+            "min_value": "31",
+            "max_value": "172",
+            "avg_value": "93"
+        },
+        {
+            "country": "India",
+            "state": "Haryana",
+            "city": "Charkhi Dadri",
+            "station": "Mini Secretariat, Charkhi Dadri - HSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.593883",
+            "longitude": "76.270653",
+            "pollutant_id": "PM2.5",
+            "min_value": "192",
+            "max_value": "295",
+            "avg_value": "245"
+        },
+        {
+            "country": "India",
+            "state": "Haryana",
+            "city": "Faridabad",
+            "station": "Sector 11, Faridabad - HSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.376058",
+            "longitude": "77.315741",
+            "pollutant_id": "PM2.5",
+            "min_value": "59",
+            "max_value": "500",
+            "avg_value": "135"
+        },
+        {
+            "country": "India",
+            "state": "Karnataka",
+            "city": "Shivamogga",
+            "station": "Vinoba Nagara, Shivamogga - KSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "13.94",
+            "longitude": "75.555917",
+            "pollutant_id": "PM2.5",
+            "min_value": "33",
+            "max_value": "47",
+            "avg_value": "42"
+        },
+        {
+            "country": "India",
+            "state": "Madhya Pradesh",
+            "city": "Dewas",
+            "station": "Bhopal Chauraha, Dewas - MPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "22.9682591",
+            "longitude": "76.064118",
+            "pollutant_id": "PM2.5",
+            "min_value": "36",
+            "max_value": "302",
+            "avg_value": "102"
+        },
+        {
+            "country": "India",
+            "state": "Madhya Pradesh",
+            "city": "Gwalior",
+            "station": "Maharaj Bada, Gwalior - MPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.200388",
+            "longitude": "78.147714",
+            "pollutant_id": "PM2.5",
+            "min_value": "60",
+            "max_value": "388",
+            "avg_value": "196"
+        },
+        {
+            "country": "India",
+            "state": "Madhya Pradesh",
+            "city": "Indore",
+            "station": "Chhoti Gwaltoli, Indore - MPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "22.431",
+            "longitude": "75.5213",
+            "pollutant_id": "PM2.5",
+            "min_value": "22",
+            "max_value": "82",
+            "avg_value": "48"
+        },
+        {
+            "country": "India",
+            "state": "Madhya Pradesh",
+            "city": "Indore",
+            "station": "Airport Area, Indore - IMC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "22.7289",
+            "longitude": "75.8076",
+            "pollutant_id": "PM2.5",
+            "min_value": "6",
+            "max_value": "64",
+            "avg_value": "38"
+        }
+    ]
+}

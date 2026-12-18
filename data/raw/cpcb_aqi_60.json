@@ -1,0 +1,226 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 571,
+    "count": 10,
+    "limit": "10",
+    "offset": "60",
+    "records": [
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Pimpri-Chinchwad",
+            "station": "Savta Mali Nagar, Pimpri-Chinchwad - IITM",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "18.614767",
+            "longitude": "73.799516",
+            "pollutant_id": "PM2.5",
+            "min_value": "40",
+            "max_value": "233",
+            "avg_value": "132"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Pimpri-Chinchwad",
+            "station": "Transport Nagar-Nigdi, Pimpri-Chinchwad - IITM",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "18.664282",
+            "longitude": "73.763966",
+            "pollutant_id": "PM2.5",
+            "min_value": "74",
+            "max_value": "344",
+            "avg_value": "162"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Pimpri-Chinchwad",
+            "station": "Bhumkar Nagar, Pimpri-Chinchwad - IITM",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "18.60577",
+            "longitude": "73.749976",
+            "pollutant_id": "PM2.5",
+            "min_value": "93",
+            "max_value": "465",
+            "avg_value": "225"
+        },
+        {
+            "country": "India",
+            "state": "Rajasthan",
+            "city": "Bhilwara",
+            "station": "Pratap Nagar, Bhilwara - RSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "25.339605",
+            "longitude": "74.618883",
+            "pollutant_id": "PM2.5",
+            "min_value": "42",
+            "max_value": "183",
+            "avg_value": "87"
+        },
+        {
+            "country": "India",
+            "state": "Rajasthan",
+            "city": "Bhiwadi",
+            "station": "RIICO Ind. Area III, Bhiwadi - RSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.194909",
+            "longitude": "76.862296",
+            "pollutant_id": "PM2.5",
+            "min_value": "64",
+            "max_value": "328",
+            "avg_value": "212"
+        },
+        {
+            "country": "India",
+            "state": "Rajasthan",
+            "city": "Dausa",
+            "station": "Khatikan Mohalla, Dausa - RSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.895552",
+            "longitude": "76.334753",
+            "pollutant_id": "PM2.5",
+            "min_value": "30",
+            "max_value": "253",
+            "avg_value": "96"
+        },
+        {
+            "country": "India",
+            "state": "Tamil Nadu",
+            "city": "Thoothukudi",
+            "station": "Meelavittan, Thoothukudi - TNPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "8.816428",
+            "longitude": "78.099039",
+            "pollutant_id": "PM2.5",
+            "min_value": "NA",
+            "max_value": "NA",
+            "avg_value": "NA"
+        },
+        {
+            "country": "India",
+            "state": "Odisha",
+            "city": "Angul",
+            "station": "Hakimapada, Angul - OSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "20.832874",
+            "longitude": "85.104082",
+            "pollutant_id": "PM2.5",
+            "min_value": "117",
+            "max_value": "324",
+            "avg_value": "206"
+        },
+        {
+            "country": "India",
+            "state": "Odisha",
+            "city": "Barbil",
+            "station": "Forest Office, Barbil - OSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "22.1166054",
+            "longitude": "85.3945546",
+            "pollutant_id": "PM2.5",
+            "min_value": "40",
+            "max_value": "173",
+            "avg_value": "86"
+        },
+        {
+            "country": "India",
+            "state": "Odisha",
+            "city": "Brajrajnagar",
+            "station": "GM Office, Brajrajnagar - OSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "21.8004996",
+            "longitude": "83.8396977",
+            "pollutant_id": "PM2.5",
+            "min_value": "26",
+            "max_value": "158",
+            "avg_value": "71"
+        }
+    ]
+}

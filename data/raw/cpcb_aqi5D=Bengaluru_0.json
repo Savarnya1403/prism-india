@@ -1,0 +1,213 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 9,
+    "count": 9,
+    "limit": "10",
+    "offset": "0",
+    "records": [
+        {
+            "country": "India",
+            "state": "Karnataka",
+            "city": "Bengaluru",
+            "station": "Jigani, Bengaluru - KSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "12.7816279",
+            "longitude": "77.6299145",
+            "pollutant_id": "PM2.5",
+            "min_value": "NA",
+            "max_value": "NA",
+            "avg_value": "NA"
+        },
+        {
+            "country": "India",
+            "state": "Karnataka",
+            "city": "Bengaluru",
+            "station": "Sanegurava Halli, Bengaluru - KSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "12.990328",
+            "longitude": "77.5431385",
+            "pollutant_id": "PM2.5",
+            "min_value": "NA",
+            "max_value": "NA",
+            "avg_value": "NA"
+        },
+        {
+            "country": "India",
+            "state": "Karnataka",
+            "city": "Bengaluru",
+            "station": "Silk Board, Bengaluru - KSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "12.917348",
+            "longitude": "77.622813",
+            "pollutant_id": "PM2.5",
+            "min_value": "45",
+            "max_value": "288",
+            "avg_value": "97"
+        },
+        {
+            "country": "India",
+            "state": "Karnataka",
+            "city": "Bengaluru",
+            "station": "BTM Layout, Bengaluru - CPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "12.9135218",
+            "longitude": "77.5950804",
+            "pollutant_id": "PM2.5",
+            "min_value": "54",
+            "max_value": "83",
+            "avg_value": "67"
+        },
+        {
+            "country": "India",
+            "state": "Karnataka",
+            "city": "Bengaluru",
+            "station": "Hebbal, Bengaluru - KSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "13.029152",
+            "longitude": "77.585901",
+            "pollutant_id": "PM2.5",
+            "min_value": "43",
+            "max_value": "118",
+            "avg_value": "69"
+        },
+        {
+            "country": "India",
+            "state": "Karnataka",
+            "city": "Bengaluru",
+            "station": "Jayanagar 5th Block, Bengaluru - KSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "12.920984",
+            "longitude": "77.584908",
+            "pollutant_id": "PM2.5",
+            "min_value": "66",
+            "max_value": "180",
+            "avg_value": "120"
+        },
+        {
+            "country": "India",
+            "state": "Karnataka",
+            "city": "Bengaluru",
+            "station": "Hombegowda Nagar, Bengaluru - KSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "12.938539",
+            "longitude": "77.5901",
+            "pollutant_id": "PM2.5",
+            "min_value": "56",
+            "max_value": "211",
+            "avg_value": "125"
+        },
+        {
+            "country": "India",
+            "state": "Karnataka",
+            "city": "Bengaluru",
+            "station": "Shivapura_Peenya, Bengaluru - KSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "13.0246342",
+            "longitude": "77.5080115",
+            "pollutant_id": "PM2.5",
+            "min_value": "16",
+            "max_value": "262",
+            "avg_value": "76"
+        },
+        {
+            "country": "India",
+            "state": "Karnataka",
+            "city": "Bengaluru",
+            "station": "Bapuji Nagar, Bengaluru - KSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "12.951913",
+            "longitude": "77.539784",
+            "pollutant_id": "PM2.5",
+            "min_value": "43",
+            "max_value": "94",
+            "avg_value": "62"
+        }
+    ]
+}

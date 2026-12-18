@@ -1,0 +1,213 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 59,
+    "count": 9,
+    "limit": "10",
+    "offset": "50",
+    "records": [
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Lodhi Road, Delhi - IITM",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.588333",
+            "longitude": "77.221667",
+            "pollutant_id": "PM2.5",
+            "min_value": "49",
+            "max_value": "253",
+            "avg_value": "142"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Chhawla, Delhi-DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.553573",
+            "longitude": "76.993845",
+            "pollutant_id": "PM2.5",
+            "min_value": "89",
+            "max_value": "296",
+            "avg_value": "191"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Vasundhara Enclave, Delhi - DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.603699",
+            "longitude": "77.321644",
+            "pollutant_id": "PM2.5",
+            "min_value": "NA",
+            "max_value": "NA",
+            "avg_value": "NA"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "ITO, Delhi - CPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.628624",
+            "longitude": "77.24106",
+            "pollutant_id": "PM2.5",
+            "min_value": "67",
+            "max_value": "381",
+            "avg_value": "254"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Najafgarh, Delhi - DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.570173",
+            "longitude": "76.933762",
+            "pollutant_id": "PM2.5",
+            "min_value": "78",
+            "max_value": "340",
+            "avg_value": "254"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Ghoga, Delhi-DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.818435",
+            "longitude": "77.057932",
+            "pollutant_id": "PM2.5",
+            "min_value": "59",
+            "max_value": "239",
+            "avg_value": "167"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Burari, Delhi-DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.769667",
+            "longitude": "77.206805",
+            "pollutant_id": "PM2.5",
+            "min_value": "NA",
+            "max_value": "NA",
+            "avg_value": "NA"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "IGNOU_Maidan Garhi, Delhi - DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.493624",
+            "longitude": "77.201159",
+            "pollutant_id": "PM2.5",
+            "min_value": "40",
+            "max_value": "320",
+            "avg_value": "205"
+        },
+        {
+            "country": "India",
+            "state": "Delhi",
+            "city": "Delhi",
+            "station": "Mundka, Delhi - DPCC",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.684678",
+            "longitude": "77.076574",
+            "pollutant_id": "PM2.5",
+            "min_value": "83",
+            "max_value": "437",
+            "avg_value": "319"
+        }
+    ]
+}

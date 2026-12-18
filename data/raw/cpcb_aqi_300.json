@@ -1,0 +1,226 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 571,
+    "count": 10,
+    "limit": "10",
+    "offset": "300",
+    "records": [
+        {
+            "country": "India",
+            "state": "Odisha",
+            "city": "Talcher",
+            "station": "Talcher Coalfields,Talcher - OSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "20.9360711",
+            "longitude": "85.1707021",
+            "pollutant_id": "PM2.5",
+            "min_value": "76",
+            "max_value": "338",
+            "avg_value": "252"
+        },
+        {
+            "country": "India",
+            "state": "Odisha",
+            "city": "Tensa",
+            "station": "Barsua Iron Ore Mines, Tensa - OSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "21.869985",
+            "longitude": "85.167016",
+            "pollutant_id": "PM2.5",
+            "min_value": "NA",
+            "max_value": "NA",
+            "avg_value": "NA"
+        },
+        {
+            "country": "India",
+            "state": "West Bengal",
+            "city": "Durgapur",
+            "station": "Womens College_City Center, Durgapur - WBPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "23.549395",
+            "longitude": "87.300496",
+            "pollutant_id": "PM2.5",
+            "min_value": "57",
+            "max_value": "149",
+            "avg_value": "107"
+        },
+        {
+            "country": "India",
+            "state": "West Bengal",
+            "city": "Durgapur",
+            "station": "PCBL Residential Complex, Durgapur - WBPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "23.508764",
+            "longitude": "87.35444",
+            "pollutant_id": "PM2.5",
+            "min_value": "70",
+            "max_value": "206",
+            "avg_value": "140"
+        },
+        {
+            "country": "India",
+            "state": "West Bengal",
+            "city": "Haldia",
+            "station": "Priyambada Housing Estate, Haldia - WBPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "22.06047",
+            "longitude": "88.109737",
+            "pollutant_id": "PM2.5",
+            "min_value": "136",
+            "max_value": "258",
+            "avg_value": "204"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Varanasi",
+            "station": "Bhelupur, Varanasi - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "25.301778",
+            "longitude": "82.996789",
+            "pollutant_id": "PM2.5",
+            "min_value": "29",
+            "max_value": "207",
+            "avg_value": "71"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Vrindavan",
+            "station": " Chhatikara, Vrindavan - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "27.57194",
+            "longitude": "77.62346",
+            "pollutant_id": "PM2.5",
+            "min_value": "61",
+            "max_value": "119",
+            "avg_value": "92"
+        },
+        {
+            "country": "India",
+            "state": "Uttarakhand",
+            "city": "Dehradun",
+            "station": "Doon University, Dehradun - UKPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "30.269444",
+            "longitude": "78.044167",
+            "pollutant_id": "PM2.5",
+            "min_value": "60",
+            "max_value": "334",
+            "avg_value": "198"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Moradabad",
+            "station": "Buddhi Vihar, Moradabad - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.83526",
+            "longitude": "78.7446",
+            "pollutant_id": "PM2.5",
+            "min_value": "47",
+            "max_value": "179",
+            "avg_value": "77"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Moradabad",
+            "station": "Employment Office, Moradabad - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.88528",
+            "longitude": "78.7388",
+            "pollutant_id": "PM2.5",
+            "min_value": "49",
+            "max_value": "196",
+            "avg_value": "78"
+        }
+    ]
+}

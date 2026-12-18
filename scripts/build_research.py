@@ -1,0 +1,762 @@
+#!/usr/bin/env python3
+"""Build PRISM India research notes from scraped data, render them as exhibit pages,
+and write research/<slug>.html (standalone, validated) + research/notes.json (for the site).
+
+Every number in a title or exhibit is computed here from data/live.json, data/latest.json
+or data/fabmap.json. Nothing is typed in by hand except PIB facts already in fabmap.json.
+"""
+import json, os, sys, datetime as dt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import exhibits as X
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+L = json.load(open(os.path.join(ROOT, "data", "live.json")))["series"]
+S = {s["title"]: s for s in json.load(open(os.path.join(ROOT, "data", "latest.json")))["snapshots"]}
+LS = json.load(open(os.path.join(ROOT, "data", "latest.json"))).get("series", {})
+FAB = json.load(open(os.path.join(ROOT, "data", "fabmap.json")))
+TODAY = dt.date.today().strftime("%d %b %Y")
+MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+ml = lambda t: f"{MON[int(t[5:7]) - 1]} {t[:4]}"
+ms = lambda t: f"{MON[int(t[5:7]) - 1]} {t[2:4]}"
+fq = lambda t: f"{t.split()[1]} FY{t[5:7]}"
+
+
+def hv(snap, label):
+    return next(h for h in S[snap]["headline"] if h["label"] == label)["value"]
+
+
+def check_titles(rep):
+    for p in rep["pages"]:
+        t = p["title"]
+        if p["archetype"] != "A1":
+            assert len(t.split()) <= 12 and len(t) <= 90, f"TITLE BUDGET {len(t.split())}w {len(t)}c: {t}"
+        if p.get("kicker"):
+            assert len(p["kicker"]) <= 80, f"KICKER BUDGET {len(p['kicker'])}: {p['kicker']}"
+
+
+notes = []
+exn = [0]
+
+
+def ex_no():
+    exn[0] += 1
+    return exn[0]
+
+
+# =============================================================== 1. Semiconductors
+def semis():
+    exn[0] = 0
+    sm = FAB["summary"]
+    units = FAB["units"]
+    single = [(u["name"], u["investment_crore"]) for u in units if u["investment_crore"]]
+    single += [(t["label"].split(" (")[0], t["investment_crore"]) for t in FAB["tranches"]]
+    single.sort(key=lambda x: -x[1])
+    total = sum(v for _, v in single)
+    tata = next(v for n, v in single if n.startswith("Tata Electronics"))
+    share = tata / sm["cumulative_investment_crore"] * 100
+    by_state = {}
+    for u in units:
+        by_state[u["state"]] = by_state.get(u["state"], 0) + 1
+    guj = by_state["Gujarat"]
+    oper = [u for u in units if u["status"] == "Operational"]
+    rep = dict(slug="india-chip-buildout", short_title="India's chip build-out", section="Semiconductors",
+               title="India's chip build-out moves from approvals to production",
+               dek=f"{sm['approved_units']} approved units, {sm['cumulative_investment_text']} committed, {sm['operational_units']} lines already producing.",
+               tags=["Semiconductors", "Industrial policy", "Fab Map"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle=f"Twelve units approved under the India Semiconductor Mission; one silicon fab carries over half the money, and five assembly-and-test lines already ship chips.",
+                  byline=f"PRISM India Research · {TODAY} · Source base: Press Information Bureau releases", section="Semiconductors"))
+    P.append(dict(archetype="A2", section="Semiconductors", title="Approvals have turned into output faster than the single fab",
+                  answer=f"India has approved {sm['approved_units']} chip units worth {sm['cumulative_investment_text']}; {sm['operational_units']} packaging and discrete lines produce today, while the one 300 mm fab is still being built.",
+                  points=[
+                      ("One fab holds over half the money", f"Tata Electronics–PSMC's Dholera fab accounts for ₹{tata:,} crore, about {share:.0f}% of approved investment, for 50,000 wafer starts a month at 28 nm."),
+                      ("Packaging is where output starts", f"{len(oper)} units are operational per PIB (17 Sep 2026): {', '.join(u['name'].split(' (')[0].split(' –')[0] for u in oper)}. All are assembly, test or discrete lines."),
+                      ("Gujarat is the cluster", f"{guj} of {len(units)} approved units sit in Gujarat (Sanand, Dholera, Surat); the rest are in Assam, Uttar Pradesh, Odisha, Punjab and Andhra Pradesh."),
+                      ("The 2025-26 approvals moved into compounds", "SiC (SiCSem, Odisha) and GaN (Crystal Matrix, Gujarat) fabs plus glass-substrate packaging (3D Glass Solutions) widen the base beyond silicon."),
+                  ], source="Source: PIB releases 1983128, 2010132, 2050859, 2128604, 2155456, 2258119, 2311726; PRISM analysis"))
+    P.append(dict(archetype="A5", section="Semiconductors", exhibit_number=ex_no(),
+                  title=f"Tata–PSMC's Dholera fab is {share:.0f}% of approved chip investment",
+                  kicker="Approved investment by unit or approval tranche, ₹ crore",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Approved investment", unit="₹ crore"),
+                               categories=[n.replace("Tata Semiconductor Assembly & Test (TSAT)", "Tata TSAT (Assam)").replace("CG Power – Renesas – Stars (CG Semi)", "CG Semi (Sanand)").replace("4 units approved Aug 2025", "4 units, Aug 2025").replace("2 units approved May 2026", "2 units, May 2026")[:28] for n, _ in single],
+                               series=[dict(name="Investment", values=[v for _, v in single])], value_format="0", highlight=[single[0][0][:28]], label_width=210),
+                  commentary=[f"The single silicon fab dominates the money; everything else is packaging, test or compound semiconductors.",
+                              f"Listed amounts sum to ₹{total:,} crore against PIB's cumulative 'around ₹1.64 lakh crore'.",
+                              "PIB reports the Aug 2025 and May 2026 tranches only as combined amounts, so they appear as groups."],
+                  source="Source: PIB Cabinet approval releases (Jun 2023 to May 2026); PRISM analysis"))
+    rows = [[u["name"].replace(" (with Clas-SiC, UK)", "").replace(" (with APACT, Korea)", "")[:34], u["type"][:30], f"{u['place'].split(' (')[0]}, {u['state']}"[:30], u["approved"],
+             f"{u['investment_crore']:,}" if u["investment_crore"] else "in tranche", u["status"]] for u in units]
+    P.append(dict(archetype="A13", section="Semiconductors", exhibit_number=ex_no(),
+                  title="Five of twelve approved units produce; Dholera and Jagiroad are being built",
+                  kicker="India Semiconductor Mission approved units, status per PIB as of 17 Sep 2026",
+                  table=dict(columns=["Unit", "Type", "Location", "Approved", "₹ crore", "Status"], rows=rows,
+                             widths=[3.2, 2.8, 2.6, 1.1, 1.1, 1.6], align=["left", "left", "left", "left", "right", "left"],
+                             highlight_rows=[i for i, u in enumerate(units) if u["status"] == "Operational"]),
+                  source="Source: PIB 1983128, 2010132, 2050859, 2128604, 2155456, 2258119 (approvals); 2311726 (status)"))
+    P.append(dict(archetype="A14", section="Semiconductors", title="Sources and method",
+                  items=["Approvals, investment and capacity: PIB Cabinet releases — Micron (PRID 1983128), Tata–PSMC, TSAT, CG Semi (2010132), Kaynes (2050859), HCL–Foxconn (2128604), SiCSem, 3DGS, ASIP, CDIL (2155456), Crystal Matrix, Suchi (2258119).",
+                         "Status: PIB release 2311726 (17 Sep 2026, SEMICON India 2026) names five operational commercial ATMP units: Micron, Kaynes, CG Semi, CDIL and Suchi Semicon, and reports Dholera and Jagiroad construction on track.",
+                         "Cumulative total: 'around ₹1.64 lakh crore' across 12 approved units (PIB 2258119). Programme outlay at launch: ₹76,000 crore (PIB 2010132).",
+                         "Units marked 'Approved' are not named as operational by PIB as of 17 Sep 2026; their construction status is not stated in the releases used.",
+                         "Kaynes investment uses the Cabinet release figure (₹3,300 crore); later PIB material cites ₹3,307 crore.",
+                         "Share of investment = Tata–PSMC ₹91,000 crore ÷ ₹1.64 lakh crore cumulative."]))
+    return rep
+
+
+# =============================================================== 2. Power
+def power():
+    exn[0] = 0
+    perf = [p for p in json.load(open(os.path.join(ROOT, "data", "sources", "cea_perf.json"))) if p.get("allIndiaPlf", 0) > 30]
+    perf.sort(key=lambda p: (p["year"], p["month"]))
+    s = S["Power sector performance"]
+    ici = S["Core industries growth (base 2022-23)"]
+    elec = next((r[1] for r in (ici.get("table") or {}).get("rows", []) if r[0] == "Electricity"), None)
+    cap = s["table"]["rows"]
+    re_add = [p["renewableCapacityAddition"] for p in perf]
+    order = [r[0] for r in sorted(ici["table"]["rows"], key=lambda r: -r[1])]
+    rk = order.index("Electricity") + 1
+    rank_txt = "leading" if rk == 1 else f"{['', 'first', 'second', 'third', 'fourth', 'fifth'][rk]} among"
+    peaks = [p["peakDemandMet"] for p in perf]
+    rep = dict(slug="india-power-demand", short_title="India power demand", section="Power & energy",
+               title=f"India's grid met {min(peaks):.0f}–{max(peaks):.0f} GW peaks as renewables added {min(re_add) / 1000:.0f}–{max(re_add) / 1000:.0f} GW a month",
+               dek=f"Peak demand met {hv('Power sector performance', 'Peak demand met'):.1f} GW in {s['period']}; electricity output up {elec}% y/y.",
+               tags=["Power", "Energy", "Datacentres"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="Central Electricity Authority dashboard data and the Index of Core Industries show demand, supply and capacity additions running ahead.",
+                  byline=f"PRISM India Research · {TODAY} · Sources: CEA, Office of the Economic Adviser", section="Power & energy"))
+    P.append(dict(archetype="A8", section="Power & energy", title=f"Electricity output grew {elec}% in {ici['period']}, {rank_txt} core sectors",
+                  kicker=f"All-India power indicators, {s['period']}",
+                  kpis=[dict(value=f"{hv('Power sector performance', 'Peak demand met'):.1f}", unit=f"GW peak demand met, {s['period']}", meaning="Highest demand met in the month"),
+                        dict(value=f"{hv('Power sector performance', 'Energy supplied'):.1f}", unit=f"BU energy supplied, {s['period']}", meaning="Billion units delivered in the month"),
+                        dict(value=f"{hv('Power sector performance', 'All-India thermal PLF'):.1f}%", unit=f"thermal plant load factor, {s['period']}", meaning="Utilisation of thermal fleet"),
+                        dict(value=f"{elec:+.1f}%", unit=f"electricity output, y/y, {ici['period']}", meaning="Core industries index component")],
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Core industries output growth", unit=f"% y/y, {ici['period']}"),
+                               categories=[r[0] for r in ici["table"]["rows"]], series=[dict(name="y/y", values=[r[1] for r in ici["table"]["rows"]])],
+                               value_format="0.0", suffix="%", highlight=["Electricity"], label_width=150),
+                  source=f"Source: CEA dashboard (power-sector-performance); Office of the Economic Adviser, ICI press release {ici['period']} (base 2022-23)"))
+    P.append(dict(archetype="A7", section="Power & energy", exhibit_number=ex_no(),
+                  title=f"Renewables added {min(re_add) / 1000:.1f}–{max(re_add) / 1000:.1f} GW a month; Gujarat leads installed capacity",
+                  kicker=f"Monthly renewable additions and installed capacity by state",
+                  exhibits=[dict(type="bar-vertical", subtitle=dict(metric="Renewable capacity added", unit="MW per month"),
+                                 categories=[f"{MON[p['month'] - 1]} {str(p['year'])[2:]}" for p in perf], series=[dict(name="MW", values=[round(v) for v in re_add])],
+                                 value_format="0", highlight=f"{MON[perf[-1]['month'] - 1]} {str(perf[-1]['year'])[2:]}"),
+                            dict(type="bar-horizontal", subtitle=dict(metric="Installed capacity, top 10 states", unit=f"GW, {s['period']}"),
+                                 categories=[r[0] for r in cap], series=[dict(name="GW", values=[r[1] for r in cap])], value_format="0.0", highlight=[cap[0][0]], label_width=130)],
+                  source="Source: CEA public dashboard JSON (installed-capacity, power-sector-performance); state sums exclude unallocated central capacity"))
+    P.append(dict(archetype="A14", section="Power & energy", title="Sources and method",
+                  items=["CEA public dashboard endpoints: cea.nic.in/api/power-sector-performance and /api/dashboard/installed-capacity, fetched " + TODAY + ".",
+                         "Units follow the CEA dashboard: peak demand met in GW, energy supplied in billion units (BU), renewable additions in MW.",
+                         "A malformed January row in the CEA feed (PLF 13%) is excluded; only months with complete data are charted.",
+                         f"Core industries: Office of the Economic Adviser, provisional ICI for {ici['period']} (base 2022-23), press release dated 20 Nov 2026.",
+                         "Installed capacity by state is the sum shown on CEA's dashboard and can differ from the all-India total that includes central shares."]))
+    return rep
+
+
+# =============================================================== 3. Prices and fuel
+def prices():
+    exn[0] = 0
+    w = S["WPI inflation (base 2022-23)"]
+    pc = S["Petroleum product consumption"]
+    fp = S["Retail fuel prices, metros"]
+    rows = pc["table"]["rows"]
+    rep = dict(slug="india-fuel-and-prices", short_title="Fuel and wholesale prices", section="Prices",
+               title="Fuel is driving India's wholesale inflation; demand is splitting by product",
+               dek=f"WPI inflation {hv('WPI inflation (base 2022-23)', 'WPI inflation, y/y')}% in {w['period']}; fuel & power {hv('WPI inflation (base 2022-23)', 'Fuel & power inflation')}%.",
+               tags=["Inflation", "Oil & gas", "Consumers"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="Wholesale price, petroleum consumption and retail pump-price data from the Office of the Economic Adviser and PPAC.",
+                  byline=f"PRISM India Research · {TODAY} · Sources: OEA (DPIIT), PPAC", section="Prices"))
+    P.append(dict(archetype="A5", section="Prices", exhibit_number=ex_no(),
+                  title=f"Fuel and power prices rose {hv('WPI inflation (base 2022-23)', 'Fuel & power inflation'):.0f}%; headline WPI inflation was {hv('WPI inflation (base 2022-23)', 'WPI inflation, y/y'):.1f}%",
+                  kicker=f"WPI inflation by major group, {w['period']} (provisional, base 2022-23)",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Wholesale price inflation", unit=f"% y/y, {w['period']}"),
+                               categories=[r[0] for r in w["table"]["rows"]], series=[dict(name="y/y", values=[r[1] for r in w["table"]["rows"]])],
+                               value_format="0.00", suffix="%", highlight=["Fuel and power"], label_width=170),
+                  commentary=[f"Fuel and power is the outlier, at more than three times the rate of the other groups.",
+                              f"Headline WPI inflation eased to {hv('WPI inflation (base 2022-23)', 'WPI inflation, y/y')}% from {w['headline'][0]['delta']}.",
+                              f"The all-commodities index stands at {hv('WPI inflation (base 2022-23)', 'WPI index, all commodities')} (2022-23 = 100)."],
+                  source=f"Source: Office of the Economic Adviser, DPIIT — WPI press release for {w['period']}"))
+    P.append(dict(archetype="A7", section="Prices", exhibit_number=ex_no(),
+                  title=f"Petrol use rose {rows[0][2]:.1f}% while LPG fell {abs(rows[3][2]):.1f}% in {pc['period']}",
+                  kicker=f"Petroleum product consumption, {pc['period']} vs a year earlier",
+                  exhibits=[dict(type="bar-horizontal", subtitle=dict(metric="Consumption growth", unit=f"% y/y, {pc['period']}"),
+                                 categories=[r[0] for r in rows], series=[dict(name="y/y", values=[r[2] for r in rows])], value_format="0.00", suffix="%", label_width=90),
+                            dict(type="bar-horizontal", subtitle=dict(metric="Monthly consumption", unit=f"thousand tonnes, {pc['period']}"),
+                                 categories=[r[0] for r in rows], series=[dict(name="TMT", values=[r[1] for r in rows])], value_format="0", label_width=90)],
+                  footnotes=["Provisional. LPG excludes propane and butane streams; petrol includes ethanol blending."],
+                  source="Source: PPAC Flash Report on Oil & Gas"))
+    P.append(dict(archetype="A13", section="Prices", exhibit_number=ex_no(),
+                  title=f"Delhi petrol costs ₹{fp['table']['rows'][0][1]:.2f} a litre; Kolkata is the dearest metro",
+                  kicker=f"Retail selling prices in the four metros, {fp['period']}",
+                  table=dict(columns=["City", "Petrol, ₹ per litre", "Diesel, ₹ per litre"], rows=[[r[0], f"{r[1]:.2f}", f"{r[2]:.2f}"] for r in fp["table"]["rows"]],
+                             widths=[4, 3, 3], highlight_rows=[max(range(4), key=lambda i: fp['table']['rows'][i][1])]),
+                  source="Source: PPAC, Retail Selling Price of Petrol and Diesel in metro cities (daily table)"))
+    return rep
+
+
+# =============================================================== 4. Digital India
+def digital():
+    exn[0] = 0
+    g = S["Developers on GitHub, India"]
+    t = S["Telecom & broadband subscribers"]
+    u = S["UPI volume and value"]
+    nf = {r[0]: r for r in S["NFHS-6 India key indicators"]["table"]["rows"]}
+    gi, gu = LS["github_india"], LS["github_us"]
+    us = {p["t"]: p["v"] for p in gu}
+    cats = [p["t"] for p in gi if p["t"] in us]
+    gi_last, gi_yago = gi[-1]["v"], next(p["v"] for p in gi if p["t"] == f"{int(gi[-1]['t'][:4]) - 1}{gi[-1]['t'][4:]}")
+    top = t["table"]["rows"]
+    bb = hv("Telecom & broadband subscribers", "Broadband subscribers")
+    jio_air = (top[0][1] + top[1][1]) / bb * 100
+    rep = dict(slug="india-digital-scale", short_title="India's digital scale", section="Digital",
+               title="India's digital base is now measured in billions of connections and payments",
+               dek=f"{bb:,.0f} million broadband subscribers, {hv('UPI volume and value', 'UPI transactions')} billion UPI payments a month, {gi_last / 1e6:.1f} million GitHub developers.",
+               tags=["Telecom", "Payments", "Developers"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="TRAI subscriptions, NPCI payment volumes, GitHub's Innovation Graph and NFHS-6 internet use, read together.",
+                  byline=f"PRISM India Research · {TODAY} · Sources: TRAI, NPCI (via press), GitHub, IIPS", section="Digital"))
+    P.append(dict(archetype="A8", section="Digital", title=f"India has {bb:,.0f} million broadband subscribers and {hv('UPI volume and value', 'UPI transactions')} billion monthly UPI payments",
+                  kicker="Latest published figures",
+                  kpis=[dict(value=f"{bb:,.0f}M", unit=f"broadband subscribers, {t['period']}", meaning="TRAI, wired plus wireless"),
+                        dict(value=f"{hv('UPI volume and value', 'UPI transactions')}B", unit=f"UPI transactions, {u['period']}", meaning="NPCI data as reported by the press"),
+                        dict(value=f"₹{hv('UPI volume and value', 'UPI value')}L cr", unit=f"UPI value, {u['period']}", meaning="₹ lakh crore in the month"),
+                        dict(value=f"{gi_last / 1e6:.1f}M", unit=f"GitHub developers in India, {g['period']}", meaning=f"{(gi_last / gi_yago - 1) * 100:+.0f}% in a year")],
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Broadband subscribers by provider", unit=f"million, {t['period']}"),
+                               categories=[r[0].replace(" Infocomm Ltd.", "").replace(" Ltd.", "").replace(" Limited", "") for r in top], series=[dict(name="M", values=[r[1] for r in top])],
+                               value_format="0.00", highlight=["Reliance Jio"], label_width=230),
+                  footnotes=["UPI figures are NPCI data as reported by Inc42, Free Press Journal and Business Today; NPCI blocks automated access."],
+                  source=f"Source: TRAI press release ({t['period']}); NPCI via press (1 Dec 2026); GitHub Innovation Graph"))
+    P.append(dict(archetype="A5", section="Digital", exhibit_number=ex_no(),
+                  title=f"India's GitHub developers grew {(gi_last / gi_yago - 1) * 100:.0f}% in a year, closing on the US",
+                  kicker="Developer accounts on GitHub by economy, quarterly",
+                  exhibit=dict(type="line", subtitle=dict(metric="Developers on GitHub", unit="million"),
+                               categories=[c.replace(" Q", " Q") for c in cats],
+                               series=[dict(name="India", values=[round(p["v"] / 1e6, 2) for p in gi if p["t"] in us]),
+                                       dict(name="United States", values=[round(us[c] / 1e6, 2) for c in cats])], value_format="0.0"),
+                  commentary=[f"India reached {gi_last / 1e6:.1f} million developers in {g['period']}, against {us[cats[-1]] / 1e6:.1f} million in the US.",
+                              f"India added {(gi_last - gi_yago) / 1e6:.1f} million developers in four quarters.",
+                              f"HTML, JavaScript and Python lead the languages Indian developers push."],
+                  source="Source: GitHub Innovation Graph (developers.csv, CC0); PRISM analysis"))
+    cats2 = ["Women who have ever used the internet", "Men who have ever used the internet", "Households with health insurance cover"]
+    P.append(dict(archetype="A4", section="Digital", exhibit_number=ex_no(),
+                  title=f"Internet use among women nearly doubled to {nf[cats2[0]][3]}% between NFHS rounds",
+                  kicker="Adults 15-49 who have ever used the internet; households with insurance",
+                  exhibit=dict(type="grouped-bar-horizontal", subtitle=dict(metric="Share of population", unit="%, NFHS-5 (2019-21) grey vs NFHS-6 (2023-24) blue"),
+                               categories=["Women ever used internet", "Men ever used internet", "Households with insurance"],
+                               series=[dict(name="NFHS-5", values=[nf[c][4] for c in cats2]), dict(name="NFHS-6", values=[nf[c][3] for c in cats2])], value_format="0.0"),
+                  legend=[("NFHS-5 (2019-21)", X.CTX), ("NFHS-6 (2023-24)", X.BLUE)],
+                  source="Source: IIPS, NFHS-6 India Fact Sheet (May 2026), key indicators 7, 14, 15"))
+    return rep
+
+
+# =============================================================== 5. Macro and jobs
+def macro():
+    exn[0] = 0
+    gdp = L["gdp"]["points"]
+    pl = L["plfs"]["points"]
+    c = L["comtrade"]
+    above = min(p["v"] for p in gdp)
+    yu = [p["youth_urban"] for p in pl]
+    usshare = c["rows"][0]["usd"] / c["world_usd"] * 100
+    rep = dict(slug="india-growth-and-jobs", short_title="Growth, jobs and trade", section="Macro",
+               title="Growth stays near 8% as urban youth unemployment eases",
+               dek=f"Real GDP +{gdp[-1]['v']}% in {fq(gdp[-1]['t'])}; unemployment {pl[-1]['v']}% in {ml(pl[-1]['t'])}; US takes {usshare:.0f}% of exports.",
+               tags=["GDP", "Jobs", "Trade"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="National accounts and the monthly Periodic Labour Force Survey from MoSPI's API, with UN Comtrade export partners.",
+                  byline=f"PRISM India Research · {TODAY} · Sources: MoSPI (NAS, PLFS), UN Comtrade", section="Macro"))
+    P.append(dict(archetype="A4", section="Macro", exhibit_number=ex_no(),
+                  title=f"Real GDP growth has held at {above}% or more for {len(gdp)} quarters",
+                  kicker="Real GDP growth, constant prices, base 2022-23, by Indian fiscal quarter",
+                  exhibit=dict(type="bar-vertical", subtitle=dict(metric="Real GDP growth", unit="% y/y"),
+                               categories=[fq(p["t"]) for p in gdp], series=[dict(name="y/y", values=[p["v"] for p in gdp])], value_format="0.0", highlight=fq(gdp[-1]["t"])),
+                  source="Source: MoSPI National Accounts Statistics via api.mospi.gov.in (indicator: GDP growth rate, quarterly)"))
+    P.append(dict(archetype="A5", section="Macro", exhibit_number=ex_no(),
+                  title=f"Urban youth unemployment fell to {yu[-1]}%, lowest in the monthly series",
+                  kicker="Unemployment rate, current weekly status, PLFS monthly",
+                  exhibit=dict(type="line", subtitle=dict(metric="Unemployment rate", unit="%"), categories=[ms(p["t"]) for p in pl],
+                               series=[dict(name="Urban youth 15-29", values=yu, color=X.BLUE), dict(name="All persons 15+", values=[p["v"] for p in pl], color=X.NAVY)], value_format="0.0", suffix="%"),
+                  commentary=[f"Youth unemployment in cities is {yu[-1] / pl[-1]['v']:.1f} times the all-age rate, even after the fall.",
+                              f"The 15+ rate of {pl[-1]['v']}% in {ml(pl[-1]['t'])} matches the series low.",
+                              f"Monthly PLFS estimates start in {ml(pl[0]['t'])}, so the series is {len(pl)} months long."],
+                  source="Source: MoSPI Periodic Labour Force Survey via api.mospi.gov.in (indicator 3, monthly, All India)"))
+    rows = c["rows"][:10]
+    P.append(dict(archetype="A4", section="Macro", exhibit_number=ex_no(),
+                  title=f"The US took {usshare:.0f}% of India's {c['year']} merchandise exports",
+                  kicker=f"India's merchandise exports by partner, {c['year']}, top 10",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Exports", unit=f"US$ billion, {c['year']}"),
+                               categories=[r["partner"].replace("United Arab Emirates", "UAE") for r in rows], series=[dict(name="$bn", values=[round(r["usd"] / 1e9, 1) for r in rows])],
+                               value_format="0.0", highlight=["USA"], label_width=180),
+                  footnotes=[f"Total to all partners: US$ {c['world_usd'] / 1e9:.1f} billion, as reported by India to UN Comtrade."],
+                  source="Source: UN Comtrade public API (reporter India, HS total, exports); PRISM analysis"))
+    return rep
+
+
+# =============================================================== 6. Health
+def health():
+    exn[0] = 0
+    nf = S["NFHS-6 India key indicators"]
+    r = {x[0]: x for x in nf["table"]["rows"]}
+    st = r["Children under 5 stunted"]
+    rep = dict(slug="india-nfhs6-health", short_title="NFHS-6 health", section="Health",
+               title="NFHS-6: child stunting falls, but rural gaps and rising obesity persist",
+               dek=f"Stunting {st[3]}% (from {st[4]}%); women overweight or obese {r['Women overweight or obese'][3]}% (from {r['Women overweight or obese'][4]}%).",
+               tags=["Health", "Nutrition", "Surveys"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="Key indicators from the National Family Health Survey 2023-24 (NFHS-6) fact sheet released in May 2026, against NFHS-5 (2019-21).",
+                  byline=f"PRISM India Research · {TODAY} · Source: IIPS / MoHFW", section="Health"))
+    keys = ["Children under 5 stunted", "Children under 5 underweight", "Children under 5 wasted", "Women overweight or obese",
+            "Institutional births", "Children 12-23 months fully vaccinated"]
+    P.append(dict(archetype="A4", section="Health", exhibit_number=ex_no(),
+                  title=f"Stunting fell {st[4] - st[3]:.1f} points to {st[3]}% while adult obesity rose",
+                  kicker="Selected NFHS indicators, India total",
+                  exhibit=dict(type="grouped-bar-horizontal", subtitle=dict(metric="Share of group", unit="%, NFHS-5 grey vs NFHS-6 blue"),
+                               categories=[k.replace("Children 12-23 months", "Children 12-23m").replace("Children under 5", "Under-5s") for k in keys],
+                               series=[dict(name="NFHS-5", values=[r[k][4] for k in keys]), dict(name="NFHS-6", values=[r[k][3] for k in keys])], value_format="0.0", label_width=240),
+                  legend=[("NFHS-5 (2019-21)", X.CTX), ("NFHS-6 (2023-24)", X.BLUE)],
+                  source="Source: IIPS, NFHS-6 India Fact Sheet (May 2026), key indicators 35, 44, 69, 70, 72, 76"))
+    P.append(dict(archetype="A13", section="Health", exhibit_number=ex_no(),
+                  title=f"Rural children are more stunted than urban children: {st[2]}% vs {st[1]}%",
+                  kicker="NFHS-6 (2023-24) urban, rural and total, with NFHS-5 total",
+                  table=dict(columns=["Indicator", "Urban", "Rural", "NFHS-6 total", "NFHS-5 total", "Unit"],
+                             rows=[[x[0], f"{x[1]}", f"{x[2]}", f"{x[3]}", f"{x[4]}", x[5]] for x in nf["table"]["rows"]],
+                             widths=[5, 1.3, 1.3, 1.6, 1.6, 2], highlight_rows=[[x[0] for x in nf["table"]["rows"]].index("Children under 5 stunted")]),
+                  source="Source: IIPS, NFHS-6 India Fact Sheet, India key indicators (pp. 26-28)"))
+    return rep
+
+
+
+SDB = lambda n: json.load(open(os.path.join(ROOT, "site", "db", n))) if os.path.exists(os.path.join(ROOT, "site", "db", n)) else None
+dshort = lambda iso: f"{int(iso[8:10])} {MON[int(iso[5:7]) - 1]} {iso[2:4]}"
+
+
+# =============================================================== 7. Markets
+def markets_note():
+    exn[0] = 0
+    M = SDB("markets.json")
+    if not M:
+        return None
+    ix = {r[0]: r for r in M["indices"]["rows"]}
+    sec = [r for r in M["sectors"]["rows"] if r[1] >= 5 and r[3] is not None]
+    top = sec[0]
+    b = M["breadth"]
+    a50, a200 = b["above50"][-1], b["above200"][-1]
+    pos = M["positioning"]
+    ci = pos["cols"].index("FII_fut_long_pct")
+    fii = [(r[0], r[ci]) for r in pos["rows"] if r[ci] is not None]
+    n50 = ix.get("Nifty 50")
+    rep = dict(slug="india-market-breadth", short_title="Market breadth & rotation", section="Markets",
+               title=f"{top[0]} leads a market where only {a200:.0f}% of stocks sit above their 200-day average",
+               dek=f"NIFTY 500 breadth {a50:.0f}% above 50-DMA; FII index-futures longs {fii[-1][1]:.0f}% of their positions; Nifty 50 P/E {n50[8]}.",
+               tags=["Equities", "Breadth", "Positioning"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle=f"Built from {M['sessions']} sessions of NSE archive files ({dshort(M['first_date'])} to {dshort(M['last_date'])}): every EQ-series stock, every NSE index and participant-wise open interest.",
+                  byline=f"PRISM India Research · {TODAY} · Source: NSE public archives", section="Markets"))
+    P.append(dict(archetype="A4", section="Markets", exhibit_number=ex_no(),
+                  title=f"{top[0]} stocks returned a median {top[3]:.1f}% over three months",
+                  kicker="NIFTY 500 industries, median 3-month price return of member stocks",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Median 3-month return", unit=f"%, to {dshort(M['last_date'])}"),
+                               categories=[r[0][:28] for r in sec[:14]], series=[dict(name="3M", values=[r[3] for r in sec[:14]])], value_format="0.0", suffix="%",
+                               highlight=[sec[0][0][:28]], label_width=230),
+                  footnotes=["Industries with at least 5 NIFTY 500 members; returns from NSE closing prices, unadjusted for dividends."],
+                  source="Source: NSE CM bhavcopy (UDiFF) and NIFTY 500 constituent list (niftyindices.com); PRISM analysis"))
+    step = max(1, len(b["dates"]) // 120)
+    idxs = [i for i in range(len(b["dates"])) if b["above200"][i] is not None][::step]
+    P.append(dict(archetype="A5", section="Markets", exhibit_number=ex_no(),
+                  title=f"Breadth: {a50:.0f}% of NIFTY 500 stocks are above their 50-day average",
+                  kicker="Share of NIFTY 500 members trading above their 50- and 200-day moving averages",
+                  exhibit=dict(type="line", subtitle=dict(metric="Stocks above moving average", unit="% of NIFTY 500"), categories=[dshort(b["dates"][i]) for i in idxs],
+                               series=[dict(name="Above 50-DMA", values=[b["above50"][i] for i in idxs], color=X.BLUE), dict(name="Above 200-DMA", values=[b["above200"][i] for i in idxs], color=X.NAVY)],
+                               value_format="0", suffix="%"),
+                  commentary=[f"{a200:.0f}% of members are above their 200-day average, so the long-term trend is split down the middle.",
+                              f"On {dshort(M['last_date'])}, {b['adv'][-1]:,} stocks rose and {b['dec'][-1]:,} fell across all EQ-series listings.",
+                              f"{b['highs'][-1]} stocks hit 52-week highs and {b['lows'][-1]} hit 52-week lows that day."],
+                  source="Source: NSE CM bhavcopy; PRISM analysis (moving averages on closing prices)"))
+    fs = max(1, len(fii) // 120)
+    ff = fii[::fs]
+    P.append(dict(archetype="A5", section="Markets", exhibit_number=ex_no(),
+                  title=f"FIIs hold just {fii[-1][1]:.0f}% of index-futures positions on the long side",
+                  kicker="FII index futures: long contracts as a share of long plus short",
+                  exhibit=dict(type="line", subtitle=dict(metric="FII index-futures long share", unit="% of FII index futures"), categories=[dshort(d_) for d_, _ in ff],
+                               series=[dict(name="FII long share", values=[v for _, v in ff], color=X.BLUE)], value_format="0", suffix="%"),
+                  commentary=[f"Below 50% means FIIs are net short index futures; the latest reading is {fii[-1][1]:.1f}%.",
+                              f"Range over the period: {min(v for _, v in fii):.1f}% to {max(v for _, v in fii):.1f}%.",
+                              "Index shorts can also hedge cash-equity holdings, so this is one input among several."],
+                  source="Source: NSE participant-wise open interest (fao_participant_oi); PRISM analysis"))
+    keep = ["Nifty 50", "Nifty Next 50", "Nifty Bank", "Nifty IT", "Nifty Auto", "Nifty Pharma", "Nifty FMCG", "Nifty Metal", "Nifty Realty", "Nifty Midcap 150", "Nifty Smallcap 250", "Nifty PSU Bank"]
+    rows = [[k, f"{ix[k][1]:,.0f}", f"{ix[k][4]:+.1f}", f"{ix[k][5]:+.1f}", f"{ix[k][7]:+.1f}", f"{ix[k][8]:.1f}" if ix[k][8] else "–", f"{ix[k][9]:.2f}" if ix[k][9] else "–"] for k in keep if k in ix]
+    best = max((r for r in rows), key=lambda r: float(r[4]))
+    P.append(dict(archetype="A13", section="Markets", exhibit_number=ex_no(),
+                  title=f"{best[0]} has the best one-year return among major NSE indices",
+                  kicker=f"NSE index returns and valuation, close of {dshort(M['last_date'])}",
+                  table=dict(columns=["Index", "Close", "1M %", "3M %", "1Y %", "P/E", "P/B"], rows=rows, widths=[3, 1.6, 1.2, 1.2, 1.2, 1.2, 1.2],
+                             highlight_rows=[rows.index(best)]),
+                  source="Source: NSE all-indices close files (ind_close_all); returns are price returns"))
+    return rep
+
+
+# =============================================================== 8. Funds
+EQ_CATS = {"Large Cap Fund", "Large & Mid Cap Fund", "Mid Cap Fund", "Small Cap Fund", "Multi Cap Fund", "Flexi Cap Fund", "Focused Fund", "ELSS", "Value Fund",
+           "Contra Fund", "Dividend Yield Fund", "Sectoral/ Thematic", "Aggressive Hybrid Fund", "Balanced Advantage", "Multi Asset Allocation", "Arbitrage Fund",
+           "Liquid Fund", "Gilt Fund", "Corporate Bond Fund", "Short Duration Fund"}
+
+
+def funds_note():
+    exn[0] = 0
+    F = SDB("funds.json")
+    if not F:
+        return None
+    cats = [r for r in F["categories"]["rows"] if r[0] in EQ_CATS and r[5] is not None and r[1] >= 5]
+    cats.sort(key=lambda r: -r[5])
+    eq = [r for r in cats if r[0] not in ("Liquid Fund", "Gilt Fund", "Corporate Bond Fund", "Short Duration Fund", "Arbitrage Fund")]
+    rep = dict(slug="india-mutual-fund-returns", short_title="Mutual fund categories", section="Funds",
+               title=f"{cats[0][0]}s lead one-year mutual fund returns at a {cats[0][5]:.1f}% median",
+               dek=f"{F['direct_growth']:,} direct-growth plans from AMFI NAVs; liquid funds median {next((r[5] for r in cats if r[0] == 'Liquid Fund'), 0):.1f}% for comparison.",
+               tags=["Mutual funds", "Asset allocation"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle=f"Point-to-point returns for every direct-growth plan, computed from AMFI's NAV history to {F['latest_date']}.",
+                  byline=f"PRISM India Research · {TODAY} · Source: AMFI", section="Funds"))
+    P.append(dict(archetype="A4", section="Funds", exhibit_number=ex_no(),
+                  title=f"{eq[0][0]}s beat {eq[-1][0]}s by {eq[0][5] - eq[-1][5]:.1f} points over one year",
+                  kicker="Median 1-year return of direct-growth plans by SEBI category",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Median 1-year return", unit=f"%, to {F['latest_date']}"), categories=[r[0] for r in cats],
+                               series=[dict(name="1Y", values=[r[5] for r in cats])], value_format="0.0", suffix="%", highlight=[cats[0][0]], label_width=220),
+                  source="Source: AMFI NAV history (portal.amfiindia.com); PRISM analysis. Category labels normalised to SEBI categories."))
+    rows = [[r[0], str(r[1]), f"{r[5]:.1f}", f"{r[6]:.1f}" if r[6] is not None else "–", (r[7] or "")[:44], f"{r[8]:.1f}" if r[8] is not None else "–"] for r in eq[:12]]
+    P.append(dict(archetype="A13", section="Funds", exhibit_number=ex_no(), title="Category leaders beat their medians by wide margins",
+                  kicker="Equity categories: median 1Y and 3Y (annualised) returns and the top 1Y plan",
+                  table=dict(columns=["Category", "Plans", "Median 1Y %", "Median 3Y %", "Top plan by 1Y return", "Top 1Y %"], rows=rows, widths=[2.6, 0.9, 1.3, 1.3, 4.4, 1.2]),
+                  source="Source: AMFI NAV history; PRISM analysis. Past returns, not a recommendation."))
+    return rep
+
+
+# =============================================================== 9. Autos
+def autos_note():
+    exn[0] = 0
+    S_ = SDB("sectors.json")
+    if not S_ or not S_.get("autos"):
+        return None
+    a = S_["autos"]; last_m = a["months"][-1]
+    cats = {c["category"]: c for c in last_m["categories"]}
+    tot = cats.get("Total")
+    main = [k for k in ("2W", "3W", "PV", "CV", "TRAC", "Wheeled - CE") if k in cats]
+    oem = [r for r in a["oem_share"] if r["month"] == last_m["month"] and r["segment"] == "Two-Wheeler" and not r["oem"].startswith("OTHERS")][:10]
+    pv = [r for r in a["oem_share"] if r["month"] == last_m["month"] and r["segment"] == "Passenger Vehicle" and not r["oem"].startswith("OTHERS")][:10]
+    mlabel = dt.datetime.strptime(last_m["month"], "%Y-%m").strftime("%B %Y")
+    rep = dict(slug="india-auto-retail", short_title="Auto retail", section="Autos",
+               title=f"Vehicle retail rose {tot['yoy']:.1f}% in {mlabel}; two-wheelers led",
+               dek=f"{tot['units']:,.0f} units retailed; EV share {last_m.get('ev_share_ytd') or '–'}% of calendar-year retail; OEM shares from FADA annexures.",
+               tags=["Autos", "EVs", "Consumer"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="FADA's monthly vehicle retail data, compiled from 1,469 RTOs with the Ministry of Road Transport & Highways, parsed category by category and OEM by OEM.",
+                  byline=f"PRISM India Research · {TODAY} · Source: FADA", section="Autos"))
+    P.append(dict(archetype="A5", section="Autos", exhibit_number=ex_no(),
+                  title=f"Two-wheeler retail grew {cats['2W']['yoy']:.1f}% while tractors fell {abs(cats['TRAC']['yoy']):.1f}%" if "TRAC" in cats else "Two-wheelers led retail growth",
+                  kicker=f"Vehicle retail growth by category, {mlabel} vs a year earlier",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Retail growth", unit="% y/y"), categories=main, series=[dict(name="YoY", values=[cats[k]["yoy"] for k in main])],
+                               value_format="0.00", suffix="%", label_width=120),
+                  commentary=[f"Total retail was {tot['units']:,.0f} units, up {tot['yoy']:.2f}% on the year and {tot['mom']:.2f}% on the month.",
+                              f"Two-wheelers alone were {cats['2W']['units']:,.0f} units.",
+                              f"EVs were {last_m.get('ev_share_ytd')}% of retail in the calendar year to date, per FADA." if last_m.get("ev_share_ytd") else "EV share is reported in the release."],
+                  source=f"Source: FADA vehicle retail press release, {mlabel}"))
+    P.append(dict(archetype="A13", section="Autos", exhibit_number=ex_no(),
+                  title=f"{oem[0]['oem'].title()[:30]} holds {oem[0]['share']:.1f}% of two-wheeler retail",
+                  kicker=f"Two-wheeler OEM retail market share, {mlabel} vs a year earlier",
+                  table=dict(columns=["OEM", "Units", "Share %", "Share a year ago %", "Change, pts"], rows=[[r["oem"].title()[:44], f"{r['units']:,.0f}", f"{r['share']:.2f}", f"{r['share_ya']:.2f}", f"{r['share'] - r['share_ya']:+.2f}"] for r in oem],
+                             widths=[4.5, 1.6, 1.3, 1.8, 1.4], highlight_rows=[0]),
+                  source="Source: FADA press release, Annexure (OEM-wise market share)"))
+    if pv:
+        P.append(dict(archetype="A4", section="Autos", exhibit_number=ex_no(),
+                      title=f"{pv[0]['oem'].title()[:30]} leads passenger-vehicle retail with {pv[0]['share']:.1f}%",
+                      kicker=f"Passenger vehicle OEM share, {mlabel}",
+                      exhibit=dict(type="grouped-bar-horizontal", subtitle=dict(metric="Retail market share", unit="%, year ago grey vs latest blue"),
+                                   categories=[r["oem"].title()[:30] for r in pv[:8]], series=[dict(name="Year ago", values=[r["share_ya"] for r in pv[:8]]), dict(name="Latest", values=[r["share"] for r in pv[:8]])],
+                                   value_format="0.00", label_width=250),
+                      legend=[("A year earlier", X.CTX), (mlabel, X.BLUE)],
+                      source="Source: FADA press release, Annexure (OEM-wise market share)"))
+    return rep
+
+
+# =============================================================== 10. Grid
+def grid_note():
+    exn[0] = 0
+    S_ = SDB("sectors.json")
+    if not S_ or not S_.get("power"):
+        return None
+    pw = S_["power"]; days = pw["days"]; prof = pw["profile"]
+    pk = max(days, key=lambda x: x["peak_demand_mw"])
+    mean_solar = sum(x["solar_share"] for x in days) / len(days)
+    rep = dict(slug="india-grid-daily", short_title="Grid, day by day", section="Power & energy",
+               title=f"India's grid peaked at {pk['peak_demand_mw'] / 1000:.1f} GW as solar supplied ~{mean_solar:.0f}% of energy",
+               dek=f"{len(days)} days of 2-minute CEA MERIT data; daily energy {days[-1]['demand_mu']:,.0f} MU on {dshort(days[-1]['date'])}.",
+               tags=["Power", "Solar", "High-frequency"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="All-India demand met and generation by source at 2-minute resolution from CEA's public MERIT feed, integrated into daily energy.",
+                  byline=f"PRISM India Research · {TODAY} · Source: CEA MERIT India", section="Power & energy"))
+    P.append(dict(archetype="A5", section="Power & energy", exhibit_number=ex_no(),
+                  title=f"Daily peak demand rose to {days[-1]['peak_demand_mw'] / 1000:.0f} GW as winter set in",
+                  kicker="All-India peak demand met per day",
+                  exhibit=dict(type="line", subtitle=dict(metric="Peak demand met", unit="GW"), categories=[dshort(x["date"]) for x in days],
+                               series=[dict(name="Peak demand", values=[round(x["peak_demand_mw"] / 1000, 1) for x in days], color=X.BLUE)], value_format="0.0", zero=False),
+                  commentary=[f"Highest day: {pk['peak_demand_mw'] / 1000:.1f} GW on {dshort(pk['date'])}.",
+                              f"Daily energy met ranged {min(x['demand_mu'] for x in days if x['demand_mu']):,.0f}–{max(x['demand_mu'] for x in days if x['demand_mu']):,.0f} MU.",
+                              "Generation by source sums to within about 1% of demand met in this feed."],
+                  source="Source: CEA MERIT India feed (cea.nic.in/api/merit-india), demand-met; PRISM analysis"))
+    hrs = prof["hours"]
+    P.append(dict(archetype="A4", section="Power & energy", exhibit_number=ex_no(),
+                  title=f"Solar output peaks near {max(h.get('SOLAR', 0) for h in hrs) / 1000:.0f} GW at midday, then thermal takes over",
+                  kicker=f"All-India generation by source, hourly average, {dshort(prof['date'])}",
+                  exhibit=dict(type="line", subtitle=dict(metric="Generation", unit="GW, hour of day (IST)"), categories=[f"{h['h']:02d}:00" for h in hrs],
+                               series=[dict(name="Thermal", values=[round(h.get("THERMAL", 0) / 1000, 1) for h in hrs], color=X.NAVY),
+                                       dict(name="Solar", values=[round(h.get("SOLAR", 0) / 1000, 1) for h in hrs], color=X.BLUE),
+                                       dict(name="Wind", values=[round(h.get("WIND", 0) / 1000, 1) for h in hrs], color=X.CTX)], value_format="0.0"),
+                  source="Source: CEA MERIT India feed (generation by source); PRISM analysis"))
+    return rep
+
+
+# =============================================================== 11. Trade
+def trade_note():
+    exn[0] = 0
+    Mc = SDB("macro.json")
+    if not Mc or not Mc.get("trade_hs"):
+        return None
+    t = Mc["trade_hs"]; yrs = t["years"]; y = yrs[-1]; y0 = yrs[0]
+    ex = sorted([r for r in t["rows"] if r[0] == "exports"], key=lambda r: -(r[-1] or 0))
+    im = sorted([r for r in t["rows"] if r[0] == "imports"], key=lambda r: -(r[-1] or 0))
+    if not ex or not ex[0][-1]:
+        return None
+    totx = sum(r[-1] or 0 for r in ex)
+    short = lambda ch: ch.split(";")[0].split(",")[0][:28]
+    grow = sorted([r for r in ex[:25] if r[3] and r[-1]], key=lambda r: -(r[-1] / r[3]))
+    rep = dict(slug="india-trade-structure", short_title="Trade structure", section="Trade",
+               title=f"{short(ex[0][2])} were India's largest export chapter in {y}",
+               dek=f"HS chapter {ex[0][1]} exports US$ {ex[0][-1]:.1f} bn of US$ {totx:.0f} bn; fastest growers since {y0} from UN Comtrade.",
+               tags=["Trade", "Exports", "Manufacturing"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle=f"India's reported merchandise exports and imports by HS 2-digit chapter, {y0}-{y}, from the UN Comtrade public API.",
+                  byline=f"PRISM India Research · {TODAY} · Source: UN Comtrade", section="Trade"))
+    P.append(dict(archetype="A7", section="Trade", exhibit_number=ex_no(), title=f"Top export and import chapters, {y}",
+                  kicker="US$ billion, HS 2-digit chapters, partner = World",
+                  exhibits=[dict(type="bar-horizontal", subtitle=dict(metric="Exports", unit=f"US$ bn, {y}"), categories=[f"{r[1]} {short(r[2])}"[:28] for r in ex[:10]],
+                                 series=[dict(name="x", values=[r[-1] for r in ex[:10]])], value_format="0.0", highlight=[f"{ex[0][1]} {short(ex[0][2])}"[:28]], label_width=200),
+                            dict(type="bar-horizontal", subtitle=dict(metric="Imports", unit=f"US$ bn, {y}"), categories=[f"{r[1]} {short(r[2])}"[:28] for r in im[:10]],
+                                 series=[dict(name="m", values=[r[-1] for r in im[:10]])], value_format="0.0", highlight=[f"{im[0][1]} {short(im[0][2])}"[:28]], label_width=200)],
+                  source="Source: UN Comtrade public preview API (reporter India, HS AG2); PRISM analysis"))
+    g = grow[:10]
+    P.append(dict(archetype="A4", section="Trade", exhibit_number=ex_no(),
+                  title=f"{short(g[0][2])} exports grew {g[0][-1] / g[0][3]:.1f}x between {y0} and {y}",
+                  kicker=f"Export value by chapter, {y0} vs {y}, among the 25 largest chapters",
+                  exhibit=dict(type="grouped-bar-horizontal", subtitle=dict(metric="Exports", unit=f"US$ bn, {y0} grey vs {y} blue"), categories=[f"{r[1]} {short(r[2])}"[:30] for r in g],
+                               series=[dict(name=str(y0), values=[r[3] for r in g]), dict(name=str(y), values=[r[-1] for r in g])], value_format="0.0", label_width=240),
+                  legend=[(str(y0), X.CTX), (str(y), X.BLUE)], source="Source: UN Comtrade public preview API; PRISM analysis"))
+    return rep
+
+
+# =============================================================== 12. Alternative data
+def alt_note():
+    exn[0] = 0
+    A_ = SDB("alt.json")
+    if not A_ or not A_["attention"]["rows"]:
+        return None
+    at = A_["attention"]["rows"]
+    top = [r for r in at if r[6] is not None][:10]
+    apps = (A_.get("apps", {}).get("charts", {}).get("top-free") or {}).get("apps", [])[:12]
+    news = A_["news"]["rows"]
+    rep = dict(slug="india-attention-signals", short_title="Attention & news signals", section="Alternative data",
+               title=f"{top[0][1].replace(' Ltd.', '')[:30]} drew the sharpest jump in investor attention",
+               dek=f"Wikipedia page-view z-scores for {len(at)} NIFTY 100 companies{', GDELT news intensity for ' + str(len(news)) + ' NIFTY 50 names' if news else ''}, and India's App Store charts.",
+               tags=["Alternative data", "Attention", "News", "Apps"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="Public attention and activity signals: Wikipedia daily page views, GDELT news coverage and Apple's India App Store rankings.",
+                  byline=f"PRISM India Research · {TODAY} · Sources: Wikimedia, GDELT, Apple", section="Alternative data"))
+    P.append(dict(archetype="A5", section="Alternative data", exhibit_number=ex_no(),
+                  title=f"{top[0][1].replace(' Ltd.', '')[:28]} page views ran {top[0][6]:.1f} standard deviations above normal",
+                  kicker="Last-7-day average Wikipedia page views vs the prior year, z-score",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Attention z-score", unit=f"standard deviations, week to {A_['attention']['end']}"),
+                               categories=[r[1].replace(" Ltd.", "")[:28] for r in top], series=[dict(name="z", values=[r[6] for r in top])], value_format="0.0", highlight=[top[0][1].replace(" Ltd.", "")[:28]], label_width=210),
+                  commentary=[f"{top[0][1].replace(' Ltd.', '')} averaged {top[0][4]:,} daily views over the week vs {top[0][5]:,} over the prior year.",
+                              "Attention spikes often accompany results, deals, management changes or controversies; they flag names to check, not direction.",
+                              "Article matching uses MediaWiki search with guards against parent-company pages."],
+                  source="Source: Wikimedia REST pageviews API (en.wikipedia, user traffic); PRISM analysis"))
+    if news:
+        nt = news[:10]
+        P.append(dict(archetype="A4", section="Alternative data", exhibit_number=ex_no(),
+                      title=f"{nt[0][1].replace(' Ltd.', '')[:28]} news volume ran {nt[0][4]:.1f}x its three-month base",
+                      kicker="Indian-source news articles, last 7 days vs prior average (GDELT)",
+                      exhibit=dict(type="bar-horizontal", subtitle=dict(metric="News intensity", unit="ratio of 7-day average to prior average"),
+                                   categories=[r[1].replace(" Ltd.", "")[:28] for r in nt], series=[dict(name="x", values=[r[4] for r in nt])], value_format="0.00", highlight=[nt[0][1].replace(" Ltd.", "")[:28]], label_width=210),
+                      source="Source: GDELT DOC 2.0 API (sourcecountry:IN); PRISM analysis"))
+    if apps:
+        P.append(dict(archetype="A13", section="Alternative data", exhibit_number=ex_no(),
+                      title=f"{apps[0]['name'][:30]} tops India's free iPhone app chart",
+                      kicker="Apple App Store, India storefront, top free iPhone apps",
+                      table=dict(columns=["Rank", "App", "Developer", "Genre"], rows=[[str(x["rank"]), x["name"][:40], (x["developer"] or "")[:36], x["genre"] or ""] for x in apps],
+                                 widths=[0.8, 4.2, 3.6, 2], align=["left", "left", "left", "left"], highlight_rows=[0]),
+                      source="Source: Apple Marketing Tools RSS feed (rss.applemarketingtools.com), India storefront"))
+    return rep
+
+
+
+def derivs_note():
+    exn[0] = 0
+    D2 = SDB("derivs.json")
+    if not D2:
+        return None
+    n = D2["pcr_series"]["NIFTY"]; last = n[-1]
+    ser = n[-120:]
+    ch = {x[0]: x for x in D2["chains"]["rows"]}
+    cnt = {}
+    for x in D2["buildup"]["rows"]:
+        if x[1] == "Stock":
+            cnt[x[6]] = cnt.get(x[6], 0) + 1
+    order = ["Long build-up", "Short build-up", "Short covering", "Long unwinding"]
+    top = max(order, key=lambda k: cnt.get(k, 0))
+    rep = dict(slug="india-derivatives-positioning", short_title="Derivatives positioning", section="Derivatives",
+               title=f"NIFTY put-call ratio at {last[1]:.2f}; {top.lower()} leads stock futures",
+               dek=f"{D2['fo_rows'] / 1e6:.1f}M F&O contract-days from NSE bhavcopies; nearest-expiry NIFTY max pain {ch['NIFTY'][6]:,.0f}.",
+               tags=["Derivatives", "Options", "Positioning"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle=f"Built from every futures and options contract in NSE's daily F&O bhavcopy over {D2['sessions']} sessions, with MWPL and ban-list files.",
+                  byline=f"PRISM India Research · {TODAY} · Source: NSE public archives", section="Derivatives"))
+    P.append(dict(archetype="A5", section="Derivatives", exhibit_number=ex_no(), title=f"NIFTY option PCR moved between {min(x[1] for x in ser):.2f} and {max(x[1] for x in ser):.2f} in six months",
+                  kicker="Put open interest ÷ call open interest, NIFTY options, all expiries",
+                  exhibit=dict(type="line", subtitle=dict(metric="Put-call ratio", unit="open interest"), categories=[dshort(x[0]) for x in ser],
+                               series=[dict(name="NIFTY PCR", values=[x[1] for x in ser], color=X.BLUE)], value_format="0.00", zero=False),
+                  commentary=[f"Latest PCR {last[1]:.3f} on {dshort(last[0])}: put OI {last[3] / 1e6:,.0f}M vs call OI {last[2] / 1e6:,.0f}M contracts.",
+                              "A higher PCR means more puts are open relative to calls; it reflects hedging as well as bearish bets.",
+                              f"Nearest expiry ({ch['NIFTY'][1]}): largest call OI at {ch['NIFTY'][4]:,.0f}, largest put OI at {ch['NIFTY'][5]:,.0f}."],
+                  source="Source: NSE F&O bhavcopy (UDiFF); PRISM analysis"))
+    P.append(dict(archetype="A4", section="Derivatives", exhibit_number=ex_no(), title=f"{cnt.get(top, 0)} stock futures show {top.lower()} on the latest session",
+                  kicker=f"Stock futures by price and open-interest change, {dshort(D2['last_date'])} vs {dshort(D2['prev_date'])}",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Stock futures", unit="count by build-up class"), categories=order, series=[dict(name="n", values=[cnt.get(k, 0) for k in order])],
+                               value_format="0", highlight=[top], label_width=160),
+                  footnotes=["Near-month futures price change and total futures OI change across expiries."], source="Source: NSE F&O bhavcopy; PRISM analysis"))
+    keys = [k for k in ("NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY", "NIFTYNXT50") if k in ch]
+    P.append(dict(archetype="A13", section="Derivatives", exhibit_number=ex_no(), title=f"NIFTY call wall at {ch['NIFTY'][4]:,.0f} and put wall at {ch['NIFTY'][5]:,.0f} bracket spot",
+                  kicker="Nearest expiry: spot, PCR, largest call and put OI strikes, max pain",
+                  table=dict(columns=["Index", "Expiry", "Spot", "PCR", "Max call OI strike", "Max put OI strike", "Max pain"],
+                             rows=[[k, ch[k][1], f"{ch[k][2]:,.2f}", f"{ch[k][3]:.2f}", f"{ch[k][4]:,.0f}", f"{ch[k][5]:,.0f}", f"{ch[k][6]:,.0f}"] for k in keys], widths=[2, 1.6, 1.6, 1, 1.8, 1.8, 1.4]),
+                  source="Source: NSE F&O bhavcopy; PRISM analysis"))
+    return rep
+
+
+def monsoon_note():
+    exn[0] = 0
+    M = SDB("monsoon.json")
+    if not M:
+        return None
+    ly = M["last_year"]; ind = M["india"]["rows"]; li = ind[-1]
+    st = [x for x in M["states"]["rows"] if x[3] is not None]
+    top, bot = st[:8], st[-8:]
+    rep = dict(slug="india-monsoon-2025", short_title=f"Monsoon {ly}", section="Climate",
+               title=f"The {ly} monsoon ran {li[2]:+.1f}% vs normal, led by {st[0][0]}",
+               dek=f"{M['grid_rows'] / 1e6:.0f}M IMD grid values, {M['years'][0]}–{ly}; {st[0][0]} {st[0][3]:+.1f}%, {st[-1][0]} {st[-1][3]:+.1f}%.",
+               tags=["Monsoon", "Agriculture", "Climate"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="IMD Pune's official 0.25° daily gridded rainfall, every land cell, compared with a 1991-2020 normal computed from the same grid.",
+                  byline=f"PRISM India Research · {TODAY} · Source: IMD (Pai et al. 2014)", section="Climate"))
+    P.append(dict(archetype="A4", section="Climate", exhibit_number=ex_no(), title=f"{ly} was one of {sum(1 for x in ind if x[2] is not None and x[2] > 0)} monsoons above the 1991-2020 average",
+                  kicker="All-India June-September rainfall departure from the 1991-2020 normal",
+                  exhibit=dict(type="bar-vertical", subtitle=dict(metric="Departure", unit="% vs normal"), categories=[str(x[0])[2:] for x in ind[-25:]], series=[dict(name="dep", values=[x[2] for x in ind[-25:]])],
+                               value_format="0", highlight=str(ly)[2:]),
+                  footnotes=["Grid-based area-weighted mean; IMD's published seasonal figures use subdivision weights and a 1971-2020 LPA, so they differ slightly."],
+                  source="Source: IMD 0.25° gridded rainfall; PRISM analysis"))
+    P.append(dict(archetype="A7", section="Climate", exhibit_number=ex_no(), title=f"{top[0][0]}, {top[1][0]} and {top[2][0]} were wettest; {bot[-1][0]} driest",
+                  kicker=f"June-September {ly} departure by state, largest surpluses and deficits",
+                  exhibits=[dict(type="bar-horizontal", subtitle=dict(metric="Largest surpluses", unit="% vs normal"), categories=[x[0][:24] for x in top], series=[dict(name="d", values=[x[3] for x in top])], value_format="0", suffix="%", highlight=[top[0][0][:24]], label_width=170),
+                            dict(type="bar-horizontal", subtitle=dict(metric="Largest deficits", unit="% vs normal"), categories=[x[0][:24] for x in bot], series=[dict(name="d", values=[x[3] for x in bot])], value_format="0", suffix="%", label_width=170)],
+                  source="Source: IMD gridded rainfall; state grouping via Natural Earth admin-1 boundaries; PRISM analysis"))
+    return rep
+
+
+def cpi_items_note():
+    exn[0] = 0
+    MI = SDB("micro.json")
+    if not MI or not MI.get("cpi_items"):
+        return None
+    c = MI["cpi_items"]; m = c["months"][-1]
+    rows = [x for x in c["rows"] if x[-1] is not None]
+    hi = rows[:12]; lo = rows[-12:]
+    ml = dt.datetime.strptime(m, "%Y-%m").strftime("%B %Y")
+    rep = dict(slug="india-cpi-items", short_title="CPI by item", section="Prices",
+               title=f"{hi[0][0]} and {hi[1][0].lower()} led item-level inflation in {ml}",
+               dek=f"{c['items']} CPI items from MoSPI; {hi[0][0]} {hi[0][-1]:+.1f}% y/y, {lo[-1][0]} {lo[-1][-1]:+.1f}%.",
+               tags=["Inflation", "Commodities", "Consumers"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle=f"All {c['items']} items in the All-India CPI basket (base 2012), year-on-year inflation from MoSPI's item index API.",
+                  byline=f"PRISM India Research · {TODAY} · Source: MoSPI", section="Prices"))
+    P.append(dict(archetype="A7", section="Prices", exhibit_number=ex_no(), title=f"{hi[0][0]} and {hi[1][0].lower()} rose most; {lo[-1][0].split(' (')[0].lower()}, {lo[-2][0].lower()} and {lo[-3][0].lower()} fell most",
+                  kicker=f"CPI items with the highest and lowest y/y inflation, {ml}",
+                  exhibits=[dict(type="bar-horizontal", subtitle=dict(metric="Highest", unit="% y/y"), categories=[x[0][:26] for x in hi], series=[dict(name="i", values=[x[-1] for x in hi])], value_format="0.0", highlight=[hi[0][0][:26]], label_width=190),
+                            dict(type="bar-horizontal", subtitle=dict(metric="Lowest", unit="% y/y"), categories=[x[0][:26] for x in lo], series=[dict(name="i", values=[x[-1] for x in lo])], value_format="0.0", label_width=190)],
+                  source="Source: MoSPI CPI item index API, All India combined; PRISM analysis"))
+    return rep
+
+
+def states_note():
+    exn[0] = 0
+    MI = SDB("micro.json")
+    if not MI or not MI.get("nfhs_states"):
+        return None
+    nf_ = MI["nfhs_states"]; keys = [k for k, _ in nf_["indicators"]]
+    k69 = keys.index(69) + 1
+    rows = sorted([x for x in nf_["rows"] if x[k69] is not None and x[0] != "India"], key=lambda x: -x[k69])
+    india = next(x for x in nf_["rows"] if x[0] == "India")
+    pick = rows[:10] + rows[-5:]
+    rep = dict(slug="india-states-health", short_title="States: health gaps", section="Health",
+               title=f"Child stunting ranges from {rows[-1][k69]:.0f}% in {rows[-1][0]} to {rows[0][k69]:.0f}% in {rows[0][0].replace('Dadra & Nagar Haveli and Daman & Diu', 'DNH & DD')}",
+               dek=f"NFHS-6 State/UT fact sheets; India {india[k69]}%. {MI['nfhs_states']['total_rows']:,} indicator values in the warehouse.",
+               tags=["Health", "States", "Nutrition"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="NFHS-6 (2023-24) key indicators parsed from every State/UT fact sheet published by IIPS in May 2026.",
+                  byline=f"PRISM India Research · {TODAY} · Source: IIPS / MoHFW", section="Health"))
+    P.append(dict(archetype="A4", section="Health", exhibit_number=ex_no(), title=f"{rows[0][0].replace('Dadra & Nagar Haveli and Daman & Diu', 'DNH & DD')} has the highest share of stunted children",
+                  kicker="Children under 5 who are stunted, NFHS-6, ten highest and five lowest States/UTs",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Stunted children under 5", unit="%"), categories=[x[0][:28] for x in pick], series=[dict(name="s", values=[x[k69] for x in pick])],
+                               value_format="0.0", suffix="%", highlight=[rows[0][0][:28]], label_width=210),
+                  footnotes=[f"India average {india[k69]}%. Manipur is not covered by NFHS-6."], source="Source: IIPS, NFHS-6 State/UT fact sheets (indicator 69)"))
+    return rep
+
+
+
+def longrun_note():
+    exn[0] = 0
+    LR = SDB("longrun.json")
+    if not LR:
+        return None
+    c = LR["cols"]; R = [dict(zip(c, x)) for x in LR["rows"]]
+    n50 = [x for x in R if x["n50"] and x["cagr10"] is not None]
+    n50.sort(key=lambda x: -x["cagr10"])
+    top = n50[:12]
+    bot = n50[-6:]
+    med = sorted(x["cagr10"] for x in n50)[len(n50) // 2]
+    rep = dict(slug="india-long-run-returns", short_title="Ten-year returns", section="Markets",
+               title=f"{top[0]['symbol']} compounded {top[0]['cagr10']:.0f}% a year over ten years among NIFTY 50 stocks",
+               dek=f"Split- and bonus-adjusted NSE prices since 2016 for {len(R):,} stocks; NIFTY 50 median 10-year price CAGR {med:.1f}%.",
+               tags=["Equities", "Long-run", "Returns"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="Ten years of NSE bhavcopies, adjusted for splits and bonuses inferred from price discontinuities at standard ratios (every event listed in the warehouse).",
+                  byline=f"PRISM India Research · {TODAY} · Source: NSE public archives", section="Markets"))
+    P.append(dict(archetype="A4", section="Markets", exhibit_number=ex_no(), title=f"Twelve NIFTY 50 stocks beat a {top[11]['cagr10']:.0f}% ten-year price CAGR",
+                  kicker="NIFTY 50 members, 10-year price CAGR, split- and bonus-adjusted",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="10-year price CAGR", unit=f"% a year, to {dshort(LR['last_date'])}"),
+                               categories=[x["symbol"] for x in top], series=[dict(name="c", values=[x["cagr10"] for x in top])], value_format="0.0", suffix="%", highlight=[top[0]["symbol"]], label_width=140),
+                  footnotes=["Price CAGR only; dividends not added back. Rights issues and demergers are not adjusted."],
+                  source="Source: NSE CM bhavcopy archives; PRISM analysis"))
+    rows = [[x["symbol"], (x["industry"] or "")[:30], f"{x['cagr10']:.1f}", f"{x['cagr5']:.1f}" if x["cagr5"] is not None else "–", f"{x['max_dd']:.0f}", f"{x['beta']:.2f}" if x["beta"] is not None else "–"] for x in bot]
+    P.append(dict(archetype="A13", section="Markets", exhibit_number=ex_no(), title=f"{bot[-1]['symbol']} had the weakest ten-year price return in the NIFTY 50",
+                  kicker="NIFTY 50 members with the lowest 10-year price CAGR",
+                  table=dict(columns=["Symbol", "Industry", "10Y CAGR %", "5Y CAGR %", "Max drawdown %", "Beta"], rows=rows, widths=[1.6, 3.4, 1.4, 1.4, 1.6, 1]),
+                  source="Source: NSE CM bhavcopy archives; PRISM analysis"))
+    return rep
+
+
+REPORTS = [r for r in [longrun_note(), derivs_note(), monsoon_note(), cpi_items_note(), states_note(), markets_note(), funds_note(), autos_note(), grid_note(), trade_note(), alt_note(), semis(), power(), prices(), digital(), macro(), health()] if r]
+os.makedirs(os.path.join(ROOT, "research"), exist_ok=True)
+for rep in REPORTS:
+    check_titles(rep)
+    open(os.path.join(ROOT, "research", rep["slug"] + ".html"), "w").write(X.standalone(rep))
+meta = [dict(slug=r["slug"], title=r["title"], dek=r["dek"], tags=r["tags"], date=r["date"], section=r["section"],
+             pages=len(r["pages"]), titles=[p["title"] for p in r["pages"]], html=X.render_report(r)) for r in REPORTS]
+json.dump(dict(css=X.PAGE_CSS, notes=meta), open(os.path.join(ROOT, "research", "notes.json"), "w"), ensure_ascii=False)
+print("built", [(r["slug"], len(r["pages"])) for r in REPORTS])

@@ -1,0 +1,32 @@
+{
+ "as_of": "2026-12-18",
+ "summary": {
+  "approved_units": 12,
+  "cumulative_investment_crore": 164000,
+  "cumulative_investment_text": "around ₹1.64 lakh crore",
+  "operational_units": 5,
+  "operational_names": ["Micron", "Kaynes", "CG Semi", "CDIL", "Suchi Semicon"],
+  "source_total": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2258119",
+  "source_status": "https://pib.gov.in/PressReleasePage.aspx?PRID=2311726",
+  "programme_outlay_crore": 76000,
+  "source_outlay": "https://pib.gov.in/PressReleasePage.aspx?PRID=2010132"
+ },
+ "units": [
+  {"name": "Micron Technology", "type": "ATMP (assembly & test)", "product": "DRAM and NAND assembly & test", "state": "Gujarat", "place": "Sanand", "approved": "Jun 2023", "investment_crore": 22516, "capacity": "–", "status": "Operational", "status_note": "Commercial DRAM and NAND production live (PIB, 17 Sep 2026)", "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1983128"},
+  {"name": "Tata Electronics – PSMC", "type": "Silicon fab (300 mm)", "product": "28 nm logic, power management chips", "state": "Gujarat", "place": "Dholera", "approved": "Feb 2024", "investment_crore": 91000, "capacity": "50,000 wafer starts per month", "status": "Under construction", "status_note": "Construction 'on track' (Tata Electronics CEO at SEMICON India 2026, PIB)", "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2010132"},
+  {"name": "Tata Semiconductor Assembly & Test (TSAT)", "type": "ATMP", "product": "Flip chip, ISIP packaging", "state": "Assam", "place": "Morigaon (Jagiroad)", "approved": "Feb 2024", "investment_crore": 27000, "capacity": "48 million chips per day", "status": "Under construction", "status_note": "Construction 'on track' (PIB, 17 Sep 2026)", "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2010132"},
+  {"name": "CG Power – Renesas – Stars (CG Semi)", "type": "ATMP", "product": "Specialised chips", "state": "Gujarat", "place": "Sanand", "approved": "Feb 2024", "investment_crore": 7600, "capacity": "–", "status": "Operational", "status_note": "Listed among five operational ATMP units (PIB, 17 Sep 2026)", "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2010132"},
+  {"name": "Kaynes Semicon", "type": "OSAT", "product": "Wire-bond and substrate packages", "state": "Gujarat", "place": "Sanand", "approved": "Sep 2024", "investment_crore": 3300, "capacity": "60 lakh chips per day", "status": "Operational", "status_note": "Listed among five operational ATMP units (PIB, 17 Sep 2026)", "source": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2050859"},
+  {"name": "HCL – Foxconn", "type": "Display-driver chip unit", "product": "Display driver chips", "state": "Uttar Pradesh", "place": "Jewar (YEIDA)", "approved": "May 2025", "investment_crore": 3700, "capacity": "20,000 wafers per month; 36 million units per month", "status": "Approved", "status_note": "Not listed among operational units as of 17 Sep 2026", "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2128604"},
+  {"name": "SiCSem (with Clas-SiC, UK)", "type": "Compound (SiC) fab + packaging", "product": "Silicon carbide devices", "state": "Odisha", "place": "Bhubaneswar (Info Valley)", "approved": "Aug 2025", "investment_crore": null, "capacity": "60,000 wafers per year; 96 million packaged units", "status": "Approved", "status_note": "Not listed among operational units as of 17 Sep 2026", "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2155456"},
+  {"name": "3D Glass Solutions", "type": "Advanced packaging, glass substrates", "product": "Glass interposers, 3DHI modules", "state": "Odisha", "place": "Bhubaneswar (Info Valley)", "approved": "Aug 2025", "investment_crore": null, "capacity": "69,600 glass panel substrates; 50 million units; 13,200 3DHI modules per year", "status": "Approved", "status_note": "Not listed among operational units as of 17 Sep 2026", "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2155456"},
+  {"name": "ASIP Technologies (with APACT, Korea)", "type": "OSAT", "product": "System-in-package", "state": "Andhra Pradesh", "place": "Andhra Pradesh", "approved": "Aug 2025", "investment_crore": null, "capacity": "96 million units per year", "status": "Approved", "status_note": "Not listed among operational units as of 17 Sep 2026", "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2155456"},
+  {"name": "Continental Device India (CDIL)", "type": "Discrete devices (brownfield)", "product": "MOSFETs, IGBTs, diodes (Si and SiC)", "state": "Punjab", "place": "Mohali", "approved": "Aug 2025", "investment_crore": null, "capacity": "158.38 million units per year", "status": "Operational", "status_note": "Commercial line inaugurated at SEMICON India 2026 (PIB, 17 Sep 2026)", "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2155456"},
+  {"name": "Crystal Matrix", "type": "Compound (GaN) fab + ATMP", "product": "Mini/Micro-LED display modules; GaN foundry", "state": "Gujarat", "place": "Dholera", "approved": "May 2026", "investment_crore": null, "capacity": "72,000 sq m display panels; 24,000 sets of RGB epi wafers per year", "status": "Approved", "status_note": "Not listed among operational units as of 17 Sep 2026", "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2258119"},
+  {"name": "Suchi Semicon", "type": "OSAT", "product": "Discrete semiconductors", "state": "Gujarat", "place": "Surat", "approved": "May 2026", "investment_crore": null, "capacity": "1,033.2 million chips per year", "status": "Operational", "status_note": "Commercial line inaugurated at SEMICON India 2026 (PIB, 17 Sep 2026)", "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2258119"}
+ ],
+ "tranches": [
+  {"label": "4 units approved Aug 2025 (SiCSem, 3DGS, ASIP, CDIL)", "investment_crore": 4600, "text": "around ₹4,600 crore combined", "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2155456"},
+  {"label": "2 units approved May 2026 (Crystal Matrix, Suchi)", "investment_crore": 3936, "text": "around ₹3,936 crore combined", "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2258119"}
+ ]
+}

@@ -1,0 +1,870 @@
+<meta charset="utf-8">
+<title>PRISM India</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="India research, models and alternative data: research notes, live official data, a semiconductor fab map and a sourced data library.">
+<style>
+/* Layout: 1200px column on a white page; masthead + nav rule; every section opens with an action title; numbers in tabular figures */
+:root{
+  --navy:#051C2C; --navy2:#0A2A43; --blue:#2251FF; --cer:#00A9F4;
+  --body:#1A1A1A; --muted:#6B7280; --muted-p:#5F6672; --ctx:#858C96;
+  --rule:#D9DDE2; --panel:#F4F6F8; --bg:#FFFFFF;
+  --pos:#006F5F; --neg:#E0002A;
+  --font:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--body);font-family:var(--font);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums lining-nums;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2,h3{margin:0;color:var(--navy);font-weight:500;text-wrap:balance;letter-spacing:-.005em}
+.wrap{max-width:1200px;margin:0 auto}
+.muted{color:var(--muted)}
+.eyebrow{font-size:13px;color:var(--blue)}
+.small{font-size:13px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+/* masthead */
+header.mast{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--navy)}
+.mast .wrap{display:flex;align-items:center;gap:28px;padding-block:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;color:var(--navy);text-decoration:none}
+.logo b{font-size:15px;font-weight:700;letter-spacing:.12em}
+.logo span{font-size:15px;color:var(--navy2);font-weight:300}
+.logo:hover{text-decoration:none}
+nav.main{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13.5px}
+nav.main a{color:var(--navy2);padding-block:4px;border-bottom:2px solid transparent}
+nav.main a[aria-current="page"]{border-color:var(--blue);color:var(--navy);text-decoration:none}
+nav.main a:hover{text-decoration:none;color:var(--blue)}
+
+main{padding-block:28px 64px;min-height:70vh}
+.view[hidden]{display:none!important}
+.pagehead{display:flex;flex-direction:column;gap:6px;margin-bottom:24px;max-width:860px}
+.pagehead h1{font-size:clamp(26px,3.4vw,36px);line-height:1.15;font-weight:300}
+.pagehead p{margin:0;color:var(--navy2);font-size:16px}
+.sec{margin-top:40px}
+.sec > h2{font-size:20px;line-height:1.25;padding-bottom:10px;border-bottom:1px solid var(--navy);margin-bottom:16px}
+.rule{height:1px;background:var(--rule);border:0;margin:0}
+
+/* home */
+.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start;padding-bottom:28px;border-bottom:1px solid var(--rule)}
+.lead h1{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:300;margin-block:8px 12px}
+.lead p{margin:0 0 14px;color:var(--navy2);font-size:16px}
+.lead .meta{font-size:13px;color:var(--muted)}
+.btn{display:inline-block;background:var(--navy);color:#FFFFFF;padding:10px 16px;font-size:14px;font-weight:500;text-decoration:none;border:0;cursor:pointer;font-family:var(--font)}
+.btn:hover{background:var(--blue);text-decoration:none}
+.btn.ghost{background:var(--bg);color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.btn.ghost:hover{background:var(--panel)}
+.home-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;margin-top:28px}
+.notes-list{display:flex;flex-direction:column}
+.note-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding-block:16px;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit}
+.note-row:hover{text-decoration:none;background:var(--panel)}
+.note-row .tag{font-size:12px;color:var(--blue)}
+.note-row .date{font-size:12px;color:var(--muted);margin-top:4px}
+.note-row h3{font-size:18px;line-height:1.25;margin-bottom:6px}
+.note-row p{margin:0;font-size:14px;color:var(--navy2)}
+
+/* pulse table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-weight:500;color:var(--navy);border-bottom:1px solid var(--navy);font-size:13px}
+td.r,th.r{text-align:right;white-space:nowrap}
+tbody tr:hover{background:var(--panel)}
+.tablewrap{overflow-x:auto}
+td .sub{display:block;font-size:12px;color:var(--muted)}
+
+/* exhibit pages scaled into the site */
+.pages{display:flex;flex-direction:column;gap:20px}
+.pagebox{width:100%;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+.pagebox > .page{position:absolute;left:0;top:0;transform-origin:0 0}
+.toc{margin:0 0 20px;padding:14px 16px;background:var(--panel);font-size:14px}
+.toc ol{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+
+/* model cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--navy)}
+.mcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:18px 18px 20px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);min-width:0}
+.mcard:nth-child(3n){border-right:0}
+.mcard:hover{background:var(--panel)}
+.mcard:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.mcard .k{font-size:12px;color:var(--blue)}
+.mcard h3{font-size:17px;line-height:1.25}
+.mcard .big{font-size:30px;font-weight:300;color:var(--navy);line-height:1}
+.mcard .unit{font-size:12px;color:var(--muted)}
+.mcard .src{font-size:12px;color:var(--muted);margin-top:auto}
+.press{font-size:11px;color:var(--navy);background:var(--panel);padding:2px 6px;margin-left:6px}
+
+/* model detail */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:6px 20px;border-bottom:1px solid var(--rule);margin-bottom:20px}
+.kpi .v{font-size:34px;font-weight:300;line-height:1.05;color:var(--navy)}
+.kpi:first-child .v{color:var(--blue)}
+.kpi .u{font-size:12px;color:var(--muted);margin-top:4px}
+.kpi .d{font-size:13px;color:var(--navy2);margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:28px}
+.panelbox{background:var(--panel);padding:16px;font-size:14px;color:var(--body)}
+.panelbox .muted{color:var(--muted-p)}
+.panelbox dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+.panelbox dt{color:var(--muted-p);font-size:12px}
+.panelbox dd{margin:0;font-size:13px;overflow-wrap:anywhere}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:var(--font);font-size:12px;fill:var(--muted)}
+.ex-label{font-size:13px;color:var(--blue)}
+.ex-title{font-size:20px;color:var(--navy);font-weight:500;margin:2px 0 4px}
+.ex-sub{font-size:14px;color:var(--body);margin-bottom:8px}
+.ex-sub b{font-weight:500}
+.ex-src{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* fab map */
+.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--navy);margin-bottom:28px}
+.state{padding:14px 16px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.state:nth-child(3n){border-right:0}
+.state h3{font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.state h3 span{font-weight:300;color:var(--blue)}
+.state ul{margin:8px 0 0;padding:0;list-style:none;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.pill{display:inline-block;font-size:12px;padding:1px 7px;white-space:nowrap}
+.pill.op{background:var(--navy);color:#FFFFFF}
+.pill.uc{background:#D3DCFF;color:var(--navy)}
+.pill.ap{background:var(--panel);color:var(--navy);box-shadow:inset 0 0 0 1px var(--rule)}
+
+/* data library */
+.tabs{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--navy)}
+.tab{flex:none;font:14px var(--font);color:var(--navy2);background:var(--bg);border:0;border-bottom:2px solid transparent;padding:10px 14px;cursor:pointer;margin-bottom:-1px}
+.tab .n{color:var(--muted);font-size:12px;margin-left:4px}
+.tab[aria-selected="true"]{border-color:var(--blue);color:var(--navy);font-weight:500}
+.controls{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-block:16px}
+.controls input{font:15px var(--font);color:var(--body);background:var(--bg);border:1px solid var(--rule);padding:10px 12px;width:min(420px,100%)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:12px var(--font);border:1px solid var(--rule);background:var(--bg);color:var(--navy2);padding:6px 9px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);color:#FFFFFF;border-color:var(--navy)}
+.acards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.acard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:16px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);min-height:230px;min-width:0}
+.acard:nth-child(3n){border-right:0}
+.acard:hover{background:var(--panel)}
+.acard:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.acard .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.acard h3{font-size:16px;line-height:1.25}
+.acard .pub{font-size:13px;color:var(--navy2)}
+.acard p{margin:0;font-size:13px;color:var(--body);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.acard .latest{margin-top:auto;font-size:13px;color:var(--navy);border-top:1px solid var(--rule);padding-top:8px}
+.acard .latest b{font-weight:500;color:var(--blue)}
+.acard .nolive{margin-top:auto;font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:8px}
+.pager{display:flex;gap:4px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.pager button{font:13px var(--font);min-width:34px;padding:6px 9px;border:1px solid var(--rule);background:var(--bg);color:var(--navy);cursor:pointer}
+.pager button[aria-current="true"]{background:var(--navy);color:#FFFFFF;border-color:var(--navy)}
+.pager button:disabled{color:var(--muted);cursor:default}
+.empty{padding:32px;text-align:center;color:var(--muted);border:1px solid var(--rule)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--navy2)}
+.status i{width:8px;height:8px;display:inline-block}
+.status i.ok{background:#00A88F} .status i.warn{background:var(--ctx)}
+
+.method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.method h3{font-size:17px;margin-bottom:8px}
+.method p,.method li{font-size:14px;color:var(--body)}
+.method code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--panel);padding:1px 4px;overflow-wrap:anywhere}
+
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.tools input,.tools select{font:14px var(--font);color:var(--body);background:var(--bg);border:1px solid var(--rule);padding:8px 10px;max-width:100%}
+.tools .count{font-size:13px;color:var(--muted)}
+th.sort{cursor:pointer;user-select:none;white-space:nowrap}
+th.sort:hover{color:var(--blue)}
+th.sort[aria-sort="descending"]::after{content:" ▼";font-size:10px;color:var(--blue)}
+th.sort[aria-sort="ascending"]::after{content:" ▲";font-size:10px;color:var(--blue)}
+td.pos{color:var(--pos)} td.neg{color:var(--neg)}
+tr.click{cursor:pointer}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.grid2 > *,.two > *,.lead > *,.home-grid > *,.method > *{min-width:0}
+.heat td{text-align:right;font-size:12px;padding:5px 6px;white-space:nowrap}
+.heat td:first-child{text-align:left;font-size:13px}
+.dbstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--navy);margin-bottom:8px}
+.dbstats div{padding:14px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.dbstats div:nth-child(4n){border-right:0}
+.dbstats b{display:block;font-size:26px;font-weight:300;color:var(--navy)}
+.dbstats span{font-size:12px;color:var(--muted)}
+.loading{padding:28px;color:var(--muted)}
+@media (max-width:960px){#home-dbs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.grid2{grid-template-columns:1fr}.dbstats{grid-template-columns:repeat(2,minmax(0,1fr))}.dbstats div:nth-child(2n){border-right:0}}
+footer{border-top:1px solid var(--navy);padding-block:18px 36px;font-size:12px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .lead,.home-grid,.two,.method{grid-template-columns:1fr}
+  .cards,.acards,.states{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mcard:nth-child(3n),.acard:nth-child(3n),.state:nth-child(3n){border-right:1px solid var(--rule)}
+  .mcard:nth-child(2n),.acard:nth-child(2n),.state:nth-child(2n){border-right:0}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .cards,.acards,.states{grid-template-columns:1fr}
+  .mcard,.acard,.state{border-right:0!important}
+  .note-row{grid-template-columns:1fr;gap:4px}
+  nav.main{gap:14px;font-size:13px}
+}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="PRISM India home">
+      <svg width="27" height="24" viewBox="88 70 719 635" aria-hidden="true"><polygon points="456,70 270,378 450,265" fill="#7BAEBF"/><polygon points="456,70 630,378 450,265" fill="#AEE0F5"/><polygon points="270,378 630,378 450,265" fill="#557886"/><polygon points="270,378 88,705 273,603" fill="#1B2D48"/><polygon points="270,378 447,705 273,603" fill="#243D63"/><polygon points="88,705 447,705 273,603" fill="#161E2B"/><polygon points="630,378 447,705 632,603" fill="#1F6AA5"/><polygon points="630,378 807,705 632,603" fill="#2E88CC"/><polygon points="447,705 807,705 632,603" fill="#134366"/><polygon points="270,378 630,378 456,488" fill="#E8F5FB"/><polygon points="270,378 447,705 456,488" fill="#6B7B7D"/><polygon points="630,378 447,705 456,488" fill="#B8CDD2"/></svg>
+      <b>PRISM</b><span>India</span>
+    </a>
+    <nav class="main" aria-label="Sections">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#research" data-nav="research">Research</a>
+      <a href="#markets" data-nav="markets">Markets</a>
+      <a href="#derivs" data-nav="derivs">Derivatives</a>
+      <a href="#funds" data-nav="funds">Funds</a>
+      <a href="#sectors" data-nav="sectors">Sectors</a>
+      <a href="#macro" data-nav="macro">Macro</a>
+      <a href="#states" data-nav="states">States</a>
+      <a href="#monsoon" data-nav="monsoon">Monsoon</a>
+      <a href="#alt" data-nav="alt">Alt Data</a>
+      <a href="#models" data-nav="models">Models</a>
+      <a href="#fabmap" data-nav="fabmap">Fab Map</a>
+      <a href="#data" data-nav="data">Data Library</a>
+      <a href="#warehouse" data-nav="warehouse">Warehouse</a>
+      <a href="#method" data-nav="method">Method</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-home"></section>
+  <section class="view" id="v-research" hidden></section>
+  <section class="view" id="v-note" hidden></section>
+  <section class="view" id="v-markets" hidden></section>
+  <section class="view" id="v-stock" hidden></section>
+  <section class="view" id="v-funds" hidden></section>
+  <section class="view" id="v-sectors" hidden></section>
+  <section class="view" id="v-macro" hidden></section>
+  <section class="view" id="v-alt" hidden></section>
+  <section class="view" id="v-derivs" hidden></section>
+  <section class="view" id="v-monsoon" hidden></section>
+  <section class="view" id="v-states" hidden></section>
+  <section class="view" id="v-warehouse" hidden></section>
+  <section class="view" id="v-models" hidden></section>
+  <section class="view" id="v-model" hidden></section>
+  <section class="view" id="v-fabmap" hidden></section>
+  <section class="view" id="v-data" hidden></section>
+  <section class="view" id="v-asset" hidden></section>
+  <section class="view" id="v-method" hidden></section>
+</main>
+
+<footer><div class="wrap">
+  <span>PRISM India is independent research built from public data. It is not affiliated with any publisher, Carbon Arc or SemiAnalysis.</span>
+  <span id="foot"></span>
+</div></footer>
+
+<script>
+(async function(){
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const mL = t => { const [y,m] = String(t).split("-"); return m ? `${MON[+m-1]} ${y}` : t; };
+const qL = t => { const m = /^(\d{4})-(\d{2}) (Q\d)$/.exec(t); return m ? `${m[3]} FY${m[2]}` : t; };
+const inr = new Intl.NumberFormat("en-IN");
+const nf = (v, d) => v == null ? "–" : (v < 0 ? "−" : "") + Math.abs(v).toLocaleString("en-IN", {minimumFractionDigits:d, maximumFractionDigits:d});
+const decOf = v => Math.min(2, (String(v).split(".")[1] || "").length);
+const autoD = v => Math.abs(v) >= 1000 ? Math.min(decOf(v), 1) : decOf(v);
+const maxD = vs => Math.max(0, ...vs.filter(v=>typeof v==="number").map(decOf));
+const when = iso => { try { return new Date(iso).toLocaleString("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"}) + " IST"; } catch { return iso; } };
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const ext = (href, txt) => `<a href="${esc(href)}" target="_blank" rel="noopener">${txt}</a>`;
+
+let D;
+try { D = await (await fetch("atlas.json")).json(); }
+catch(e){ $("#v-home").innerHTML = `<p class="empty">Could not load atlas.json. Serve this folder over HTTP (for example <code>python3 -m http.server</code>) and reload.</p>`; return; }
+let NOTES = null;
+const loadNotes = async () => NOTES ??= await (await fetch("notes.json")).json();
+const L = D.live || {}, SN = D.snapshots || [], A = D.assets, FAB = D.fabmap;
+$("#foot").textContent = `Data fetched ${when(D.built_at)} · Links checked ${when(D.links_checked_at)}`;
+
+/* ---------------- charts (exhibit style: direct labels, bands outside plot) ---------------- */
+function nice(lo, hi, n=4){ if (lo===hi){hi=lo+1} const raw=(hi-lo)/n, mag=10**Math.floor(Math.log10(raw)); const step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=raw); const a=Math.floor(lo/step)*step, b=Math.ceil(hi/step)*step; const t=[]; for(let v=a; v<=b+1e-9; v+=step) t.push(+v.toFixed(6)); return {lo:a,hi:b,ticks:t}; }
+function lineChart(cats, series, {fmt=1, suffix="", zero=true, w=760, h=300}={}){
+  const pl=48, pr=170, pt=12, pb=30;
+  const all = series.flatMap(s=>s.values).filter(v=>v!=null);
+  const {lo,hi,ticks} = nice(Math.min(...all, zero?0:Infinity), Math.max(...all));
+  const x = i => pl + (cats.length===1?0:i*(w-pl-pr)/(cats.length-1)), y = v => pt + (hi-v)*(h-pt-pb)/(hi-lo);
+  let g = ticks.map(t=>`<line x1="${pl}" x2="${w-pr}" y1="${y(t)}" y2="${y(t)}" stroke="#D9DDE2" stroke-width="1"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end">${nf(t, Number.isInteger(t)?0:1)}</text>`).join("");
+  if (lo<0 && hi>0) g += `<line x1="${pl}" x2="${w-pr}" y1="${y(0)}" y2="${y(0)}" stroke="#051C2C" stroke-width="1"/>`;
+  const lw = Math.max(...cats.map(c=>String(c).length))*7 + 18, gap = (w-pl-pr)/Math.max(1,cats.length-1);
+  const step = Math.max(1, Math.ceil(cats.length/8), Math.ceil(lw/gap) + 1);
+  cats.forEach((c,i)=>{ if ((i%step===0 && cats.length-1-i>=step) || i===cats.length-1) g += `<text x="${x(i)}" y="${h-8}" text-anchor="${i===0?"start":i===cats.length-1?"end":"middle"}">${esc(c)}</text>`; });
+  const ends=[];
+  series.forEach((s,k)=>{ const col = s.color || (k===0?"#2251FF":k===1?"#051C2C":"#858C96");
+    const pts = s.values.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
+    g += `<path d="${pts.map((p,j)=>(j?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join("")}" fill="none" stroke="${col}" stroke-width="${k===0?2.5:1.6}" stroke-linejoin="round"/>`;
+    const lp = pts[pts.length-1]; g += `<circle cx="${lp[0]}" cy="${lp[1]}" r="4" fill="${col}"/>`;
+    const lv = s.values.filter(v=>v!=null).pop(); ends.push([lp[1], `${s.name}: ${nf(lv,fmt)}${suffix}`, col]); });
+  ends.sort((a,b)=>a[0]-b[0]); for (let i=1;i<ends.length;i++) if (ends[i][0]-ends[i-1][0]<18) ends[i][0]=ends[i-1][0]+18;
+  ends.forEach(([yy,t,c])=> g += `<text x="${w-pr+12}" y="${yy+4}" style="fill:${c};font-weight:500">${esc(t)}</text>`);
+  return `<svg viewBox="0 0 ${w} ${h}" role="img">${g}</svg>`;
+}
+function barV(cats, vals, {fmt=1, hl=null, w=760, h=300}={}){
+  const pl=44, pr=8, top=24, pb=30;
+  const {lo,hi,ticks} = nice(Math.min(0,...vals), Math.max(0,...vals));
+  const y = v => top + (hi-v)*(h-top-pb)/(hi-lo), slot=(w-pl-pr)/cats.length, bw=slot*.6;
+  let g = ticks.map(t=>`<line x1="${pl}" x2="${w-pr}" y1="${y(t)}" y2="${y(t)}" stroke="#D9DDE2"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end">${nf(t,Number.isInteger(t)?0:1)}</text>`).join("");
+  g += `<line x1="${pl}" x2="${w-pr}" y1="${y(0)}" y2="${y(0)}" stroke="#051C2C"/>`;
+  vals.forEach((v,i)=>{ const cx=pl+slot*(i+.5), s=hl==null||cats[i]===hl, col= s?(hl!=null?"#2251FF":"#051C2C"):"#858C96"; const [y0,y1]=[y(0),y(v)].sort((a,b)=>a-b);
+    g += `<rect x="${cx-bw/2}" y="${y0}" width="${bw}" height="${Math.max(1,y1-y0)}" fill="${col}"/>`;
+    g += `<text x="${cx}" y="14" text-anchor="middle" style="fill:${s&&hl!=null?"#2251FF":"#1A1A1A"}">${nf(v,fmt)}</text>`;
+    if (cats.length<=16 || i%2===0 || i===cats.length-1) g += `<text x="${cx}" y="${h-8}" text-anchor="middle">${esc(cats[i])}</text>`; });
+  return `<svg viewBox="0 0 ${w} ${h}" role="img">${g}</svg>`;
+}
+function barH(cats, vals, {fmt=1, hl=[], suffix="", w=760, lab=220}={}){
+  const rh=34, h=cats.length*rh+8, px0=lab+10, px1=w-100;
+  const lo=Math.min(0,...vals), hi=Math.max(0,...vals), sx=v=>px0+(v-lo)/((hi-lo)||1)*(px1-px0);
+  let g = lo<0 ? `<line x1="${sx(0)}" x2="${sx(0)}" y1="0" y2="${h}" stroke="#051C2C"/>` : "";
+  cats.forEach((c,i)=>{ const cy=4+rh*(i+.5), s=!hl.length||hl.includes(c), v=vals[i]; const [a,b]=[sx(0),sx(v)].sort((p,q)=>p-q);
+    const col = v<0 ? "#E0002A" : (s ? (hl.length?"#2251FF":"#051C2C") : "#858C96");
+    g += `<rect x="${a}" y="${cy-10}" width="${Math.max(1,b-a)}" height="20" fill="${col}"/>`;
+    g += `<text x="${lab}" y="${cy+4}" text-anchor="end" style="fill:${s?"#1A1A1A":"#6B7280"}">${esc(c)}</text>`;
+    g += `<text x="${w-4}" y="${cy+4}" text-anchor="end" style="fill:${s&&hl.length?"#2251FF":"#1A1A1A"};font-weight:${s&&hl.length?500:400}">${nf(v,fmt)}${suffix}</text>`; });
+  return `<svg viewBox="0 0 ${w} ${h}" role="img">${g}</svg>`;
+}
+const exhibit = (label, title, metric, unit, svg, src) => `<div class="chart"><div class="ex-label">${esc(label)}</div><div class="ex-title">${esc(title)}</div><div class="ex-sub"><b>${esc(metric)}</b>, ${esc(unit)}</div>${svg}<div class="ex-src">${src}</div></div>`;
+function table(cols, rows, right=[]){
+  const dec = cols.map((_,i)=>maxD(rows.map(r=>r[i])));
+  return `<div class="tablewrap"><table><thead><tr>${cols.map((c,i)=>`<th class="${right.includes(i)?"r":""}">${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td class="${right.includes(i)?"r":""}">${typeof v==="number"?nf(v,dec[i]):v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
+
+/* ---------------- models: snapshots + live API series ---------------- */
+const MODELS = [];
+SN.forEach(s => MODELS.push({id: slug(s.title), kind:"snapshot", s, title:s.title, period:s.period, asset:s.asset,
+  head:s.headline.slice(0,1).map(h=>({v:h.value,u:h.unit,l:h.label})), src:s.source_url, press:s.kind==="press"}));
+const liveModel = (key, title, head, period) => L[key] && MODELS.push({id:key, kind:"live", key, title, period, head, src:L[key].source_url, asset:A.find(a=>a.live===key)?.name});
+if (L.gdp){ const p=L.gdp.points.at(-1); liveModel("gdp","Real GDP growth",[{v:p.v,u:"% y/y",l:"Real GDP growth"}], qL(p.t)); }
+if (L.plfs){ const p=L.plfs.points.at(-1); liveModel("plfs","Unemployment rate (PLFS)",[{v:p.v,u:"% (15+, CWS)",l:"Unemployment rate"}], mL(p.t)); }
+if (L.iip){ const p=L.iip.points.at(-1); liveModel("iip","Industrial production (IIP)",[{v:p.v,u:"% y/y",l:"IIP growth"}], mL(p.t)); }
+if (L.cpi){ const p=L.cpi.points.at(-1); liveModel("cpi","CPI inflation (2012 base, MoSPI API)",[{v:p.v,u:"% y/y",l:"CPI inflation"}], mL(p.t)); }
+if (L.comtrade){ const c=L.comtrade; liveModel("comtrade",`Merchandise exports by partner, ${c.year}`,[{v:+(c.world_usd/1e9).toFixed(1),u:"US$ billion",l:"Exports, all partners"}], String(c.year)); }
+if (L.aqi){ liveModel("aqi","PM2.5 at CPCB stations (snapshot)",[{v:L.aqi.station_count,u:"stations reporting",l:"Stations"}], when(L.aqi.retrieved_at)); }
+if (L.worldbank){ const r=L.worldbank.rows.find(r=>r.code==="SP.POP.TOTL"); if (r){ const p=r.points.at(-1); liveModel("worldbank","World Development Indicators",[{v:+(p.v/1e7).toFixed(1),u:"crore people",l:"Population"}], String(p.t)); } }
+MODELS.push({id:"fabmap", kind:"fab", title:"India Semiconductor Mission units", period:`as of ${FAB.as_of}`, head:[{v:FAB.summary.approved_units,u:"approved units",l:"Approved"}], src:FAB.summary.source_total, asset:"India Semiconductor Mission – Approved Units"});
+const SECTOR = {"Wholesale Price Index":"Prices","PPAC Petroleum Statistics":"Energy","Index of Eight Core Industries":"Industry","Central Electricity Authority Reports":"Power","Telecom Subscription Data":"Telecom","UPI Product Statistics":"Payments","National Family Health Survey (NFHS)":"Health","GitHub Innovation Graph – India":"Developers","AMFI Mutual Fund NAVs & AUM":"Markets","RBI Notifications & Circulars":"Regulation"};
+const sectorOf = m => m.kind==="live" ? ({gdp:"Macro",plfs:"Jobs",iip:"Industry",cpi:"Prices",comtrade:"Trade",aqi:"Environment",worldbank:"Macro"}[m.key]) : m.kind==="fab" ? "Semiconductors" : (SECTOR[m.asset] || "Data");
+const headStr = h => `${typeof h.v==="number"?nf(h.v,autoD(h.v)):esc(h.v)}`;
+const latestFor = a => { const m = MODELS.find(m=>m.asset===a.name); return m ? `<b>${headStr(m.head[0])}</b> ${esc(m.head[0].u)} · ${esc(m.period)}` : null; };
+
+/* ---------------- views ---------------- */
+function viewHome(){
+  const lead = D.notes[0];
+  const pulse = MODELS.filter(m=>m.kind!=="fab" && m.id!=="latest-rbi-notifications" && m.id!=="mutual-fund-nav-file").slice(0,12);
+  $("#v-home").innerHTML = `
+    <div class="lead">
+      <div><span class="eyebrow">Research · ${esc(lead.section)}</span><h1>${esc(lead.title)}</h1><p>${esc(lead.dek)}</p>
+        <p class="meta">${esc(lead.date)} · ${lead.pages} exhibit pages · ${esc(lead.tags.join(" · "))} · every page carries its source line</p>
+        <a class="btn" href="#note-${lead.slug}">Read the note</a></div>
+      <div><div class="pagebox" data-note="${lead.slug}" data-page="2" aria-label="First exhibit of ${esc(lead.title)}"></div></div>
+    </div>
+    ${D.warehouse?`<div class="sec"><h2>Warehouse: ${(D.warehouse.rows/1e6).toFixed(1)} million rows, ${(D.warehouse.cells/1e6).toFixed(0)} million values, ${D.warehouse.tables} tables <a href="#warehouse" class="small" style="font-weight:400">data dictionary →</a></h2></div>`:""}
+    ${D.dbs?.length?`<div class="sec"><h2>Databases</h2><div class="dbstats" style="grid-template-columns:repeat(${Math.min(5,D.dbs.length)},minmax(0,1fr))" id="home-dbs">${D.dbs.map(x=>`<div><a href="#${x.view}" style="text-decoration:none"><b>${x.rows>=1e6?(x.rows/1e6).toFixed(2)+"M":x.rows>=1e3?(x.rows/1e3).toFixed(1)+"k":x.rows}</b></a><span><a href="#${x.view}">${esc(x.name)}</a> · ${esc(x.unit)}</span><span style="display:block;margin-top:4px">${esc(x.detail)}</span></div>`).join("")}</div></div>`:""}
+    <div class="home-grid">
+      <div class="sec" style="margin-top:0"><h2>Latest research</h2><div class="notes-list">${D.notes.map(n=>`
+        <a class="note-row" href="#note-${n.slug}"><div><div class="tag">${esc(n.section)}</div><div class="date">${esc(n.date)}</div></div>
+        <div><h3>${esc(n.title)}</h3><p>${esc(n.dek)}</p></div></a>`).join("")}</div></div>
+      <div class="sec" style="margin-top:0"><h2>Data pulse</h2>
+        <div class="tablewrap"><table><thead><tr><th>Indicator</th><th class="r">Latest</th></tr></thead><tbody>
+        ${pulse.map(m=>`<tr><td><a href="#model-${m.id}">${esc(m.head[0].l)}</a>${m.press?`<span class="press">press-reported</span>`:""}<span class="sub">${esc(m.period)}</span></td><td class="r"><b style="font-weight:500;color:#051C2C">${headStr(m.head[0])}</b><span class="sub">${esc(m.head[0].u)}</span></td></tr>`).join("")}
+        </tbody></table></div>
+        <p class="small muted">Every figure opens a model page with the source document and the exact file or API query it was parsed from.</p></div>
+    </div>`;
+  mountPages();
+}
+function viewResearch(){
+  $("#v-research").innerHTML = `<div class="pagehead"><span class="eyebrow">Research</span><h1>India research notes built from official data</h1>
+    <p>Each note is a short exhibit deck. Every number is computed from the scraped source files and every page carries its source line.</p></div>
+    <div class="notes-list" style="border-top:1px solid #051C2C">${D.notes.map(n=>`
+      <a class="note-row" href="#note-${n.slug}"><div><div class="tag">${esc(n.section)}</div><div class="date">${esc(n.date)} · ${n.pages} pages</div></div>
+      <div><h3>${esc(n.title)}</h3><p>${esc(n.dek)}</p><p class="small muted" style="margin-top:6px">${n.tags.map(esc).join(" · ")}</p></div></a>`).join("")}</div>`;
+}
+async function viewNote(sl){
+  const n = D.notes.find(x=>x.slug===sl); if (!n) return go("research");
+  $("#v-note").innerHTML = `<div class="pagehead"><span class="eyebrow"><a href="#research">Research</a> · ${esc(n.section)}</span><h1>${esc(n.title)}</h1><p>${esc(n.dek)}</p>
+    <p class="small muted">${esc(n.date)} · PRISM India Research · ${ext(`research/${n.slug}.pdf`,"PDF")} · ${ext(`research/${n.slug}.html`,"Print view")}</p></div>
+    <div class="toc"><b style="font-weight:500;color:#051C2C">The argument, page by page</b><ol>${n.titles.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>
+    <div class="pages">${Array.from({length:n.pages},(_,i)=>`<div class="pagebox" data-note="${n.slug}" data-page="${i}" aria-label="Page ${i+1}: ${esc(n.titles[i])}"></div>`).join("")}</div>`;
+  mountPages();
+}
+let styleAdded=false;
+async function mountPages(){
+  const boxes=[...document.querySelectorAll(".view:not([hidden]) .pagebox[data-note]")]; if(!boxes.length) return;
+  const N = await loadNotes();
+  if (!styleAdded){ const st=document.createElement("style"); st.textContent=N.css; document.head.appendChild(st); styleAdded=true; }
+  boxes.forEach(b=>{ if (b.firstChild) return; const tmp=document.createElement("div"); tmp.innerHTML=N.notes[b.dataset.note]; const pg=tmp.querySelectorAll(".page")[+b.dataset.page]; if(pg){ b.appendChild(pg); } });
+  scalePages();
+}
+function scalePages(){ document.querySelectorAll(".pagebox").forEach(b=>{ const s=b.clientWidth/1280; b.style.height=(720*s)+"px"; const p=b.querySelector(".page"); if(p) p.style.transform=`scale(${s})`; }); }
+addEventListener("resize", scalePages);
+
+function viewModels(){
+  const groups = {};
+  MODELS.forEach(m=>{ (groups[sectorOf(m)] ??= []).push(m); });
+  $("#v-models").innerHTML = `<div class="pagehead"><span class="eyebrow">Models</span><h1>India models: the latest official prints, parsed from source</h1>
+    <p>${MODELS.length} models. Each one is rebuilt from the publisher's own PDF, spreadsheet, JSON feed or API on every refresh.</p></div>
+    <div class="cards">${MODELS.map(m=>`<button class="mcard" data-model="${m.id}"><span class="k">${esc(sectorOf(m))}${m.press?` · press-reported`:""}</span><h3>${esc(m.title)}</h3>
+      <div><div class="big">${headStr(m.head[0])}</div><div class="unit">${esc(m.head[0].u)} · ${esc(m.head[0].l)}</div></div>
+      <div class="src">${esc(m.period)}</div></button>`).join("")}</div>`;
+  $("#v-models").querySelectorAll(".mcard").forEach(b=>b.onclick=()=>location.hash="model-"+b.dataset.model);
+}
+function sourcePanel(rows){ return `<div class="panelbox"><dl>${rows.filter(r=>r[1]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl></div>`; }
+function kpis(hs){ return `<div class="kpis">${hs.slice(0,4).map(h=>`<div class="kpi"><div class="v">${typeof h.value==="number"?nf(h.value,(String(h.unit).startsWith("%")&&Number.isInteger(h.value))?1:autoD(h.value)):esc(h.value)}</div><div class="u">${esc(h.unit)} · ${esc(h.label)}</div>${h.delta?`<div class="d">${esc(h.delta)}</div>`:""}</div>`).join("")}</div>`; }
+function modelBody(m){
+  if (m.kind==="snapshot"){ const s=m.s; let ex="";
+    if (s.title.startsWith("Developers on GitHub") && D.snapshot_series.github_india){ const gi=D.snapshot_series.github_india, us=Object.fromEntries(D.snapshot_series.github_us.map(p=>[p.t,p.v])); const c=gi.filter(p=>us[p.t]!=null);
+      ex = exhibit("Exhibit","India is closing the gap with the US on GitHub","Developers on GitHub","million", lineChart(c.map(p=>p.t),[{name:"India",values:c.map(p=>+(p.v/1e6).toFixed(2))},{name:"United States",values:c.map(p=>+(us[p.t]/1e6).toFixed(2)),color:"#858C96"}],{fmt:1}), `Source: ${ext(s.doc_url,"GitHub Innovation Graph, developers.csv")}`); }
+    else if (s.table && s.table.rows.length && typeof s.table.rows[0][1]==="number" && s.table.cols.length<=3 && !s.title.startsWith("Retail fuel")){
+      const rows=[...s.table.rows].sort((a,b)=>b[1]-a[1]); const unit=s.table.cols[1].split(",").slice(1).join(",").trim()||s.period;
+      const d=maxD(rows.map(r=>r[1]));
+      ex = exhibit("Exhibit", `${String(rows[0][0]).replace(/ (Infocomm )?Ltd\.?$/,"")} is highest, at ${nf(rows[0][1],d)} (${unit})`, s.table.cols[1].split(",")[0], `${unit}, ${s.period}`, barH(rows.map(r=>String(r[0]).slice(0,34)), rows.map(r=>r[1]), {fmt:d, hl:[String(rows[0][0]).slice(0,34)]}), `Source: ${ext(s.doc_url,"publisher document")}`); }
+    const tbl = s.table ? `<div class="sec"><h2>${esc(s.table.cols[0])} detail</h2>${table(s.table.cols, s.table.rows.map(r=>r.map(v=>typeof v==="string"?esc(v):v)), s.table.cols.map((_,i)=>i).filter(i=>i>0 && typeof s.table.rows[0][i]==="number"))}</div>` : "";
+    return `${kpis(s.headline)}<div class="two"><div>${ex}${tbl}${s.note?`<p class="small muted">${esc(s.note)}</p>`:""}</div>
+      ${sourcePanel([["Period",esc(s.period)],["Publisher page",ext(s.source_url, esc(s.source_url))],["Parsed document",ext(s.doc_url, esc(s.doc_url))],["Method",esc(s.method)],["Retrieved",esc(when(s.retrieved_at))],["Data type",s.kind==="press"?"Official figure reported by the press; the publisher blocks automated access":"Parsed directly from the publisher's file"]])}</div>`; }
+  if (m.kind==="fab") return `<p>See the <a href="#fabmap">Fab Map</a>.</p>`;
+  const s = L[m.key]; let ex="", extra="";
+  const meta = sourcePanel([["Source",ext(s.source_url, esc(s.source))],["API query",s.api_url?ext(s.api_url, esc(s.api_url)):""],["Frequency",esc(s.frequency||"")],["Note",esc(s.note||"")],["Retrieved",esc(when(s.retrieved_at))]]);
+  if (m.key==="gdp") ex = exhibit("Exhibit",`Real GDP grew ${s.points.at(-1).v}% in ${qL(s.points.at(-1).t)}`,"Real GDP growth","% y/y, base 2022-23", barV(s.points.map(p=>qL(p.t)), s.points.map(p=>p.v), {hl:qL(s.points.at(-1).t)}), `Source: ${ext(s.source_url,"MoSPI National Accounts")}`);
+  if (m.key==="plfs") ex = exhibit("Exhibit",`Unemployment was ${s.points.at(-1).v}% in ${mL(s.points.at(-1).t)}`,"Unemployment rate","%, current weekly status", lineChart(s.points.map(p=>mL(p.t)),[{name:"Urban youth 15-29",values:s.points.map(p=>p.youth_urban)},{name:"All persons 15+",values:s.points.map(p=>p.v),color:"#051C2C"}],{suffix:"%"}), `Source: ${ext(s.source_url,"MoSPI PLFS")}`);
+  if (m.key==="iip") ex = exhibit("Exhibit",`Industrial output grew ${s.points.at(-1).v}% in ${mL(s.points.at(-1).t)}`,"IIP growth","% y/y, base 2011-12", lineChart(s.points.slice(-36).map(p=>mL(p.t)),[{name:"IIP",values:s.points.slice(-36).map(p=>p.v)}],{suffix:"%"}), `Source: ${ext(s.source_url,"MoSPI IIP")}`);
+  if (m.key==="cpi") ex = exhibit("Exhibit",`CPI inflation was ${s.points.at(-1).v}% in ${mL(s.points.at(-1).t)} on the 2012 base`,"CPI headline inflation","% y/y, All India combined", lineChart(s.points.slice(-36).map(p=>mL(p.t)),[{name:"CPI",values:s.points.slice(-36).map(p=>p.v)}],{suffix:"%"}), `Source: ${ext(s.source_url,"MoSPI CPI")}. The API's latest month on this base is ${mL(s.points.at(-1).t)}.`);
+  if (m.key==="comtrade"){ const r=s.rows.slice(0,12); ex = exhibit("Exhibit",`The US took ${(100*s.rows[0].usd/s.world_usd).toFixed(0)}% of India's ${s.year} exports`,"Exports by partner",`US$ billion, ${s.year}`, barH(r.map(x=>x.partner),r.map(x=>+(x.usd/1e9).toFixed(1)),{hl:[r[0].partner]}), `Source: ${ext(s.source_url,"UN Comtrade")}`); }
+  if (m.key==="aqi"){ extra = `<div class="sec"><h2>Highest PM2.5 averages in this snapshot</h2>${table(["Station","City, state","Avg","Min","Max","Updated"], s.rows.slice(0,20).map(r=>[esc(r.station),esc(r.city+", "+r.state),r.avg,esc(r.mn),esc(r.mx),esc(r.updated)]),[2,3,4])}<p class="small muted">Coverage: ${esc(s.scope||"")}. Values are shown exactly as published; the API does not state units.</p></div>`; }
+  if (m.key==="worldbank"){ extra = `<div class="sec"><h2>Indicators</h2>${table(["Indicator","Latest","Year","Series"], s.rows.filter(r=>r.points.length).map(r=>{const p=r.points.at(-1); return [esc(r.label)+` <span class="sub">${esc(r.unit)}</span>`, r.unit==="people"?nf(p.v/1e7,1)+" crore":r.unit.includes("US$")?"$"+nf(p.v/1e9,1)+" bn":nf(p.v,1), p.t, ext(r.source_url, esc(r.code))];}),[1,2])}</div>`; }
+  return `<div class="two"><div>${ex}${extra}</div>${meta}</div>`;
+}
+function viewModel(id){
+  const m = MODELS.find(x=>x.id===id); if (!m) return go("models");
+  if (m.kind==="fab") return go("fabmap");
+  const asset = A.find(a=>a.name===m.asset);
+  $("#v-model").innerHTML = `<div class="pagehead"><span class="eyebrow"><a href="#models">Models</a> · ${esc(sectorOf(m))}</span><h1>${esc(m.title)}</h1>
+    <p>${esc(m.period)}${asset?` · Catalog entry: <a href="#asset-${asset.id}">${esc(asset.name)}</a>`:""}</p></div>${modelBody(m)}`;
+}
+function viewFab(){
+  const u = FAB.units, sm = FAB.summary, st = {};
+  u.forEach(x=>(st[x.state] ??= []).push(x));
+  const pill = s => `<span class="pill ${s==="Operational"?"op":s==="Under construction"?"uc":"ap"}">${esc(s)}</span>`;
+  const ranked = [...u.filter(x=>x.investment_crore).map(x=>[x.name.split(" (")[0].replace("Tata Semiconductor Assembly & Test","Tata TSAT"), x.investment_crore]), ...FAB.tranches.map(t=>[t.label.split(" (")[0], t.investment_crore])].sort((a,b)=>b[1]-a[1]);
+  $("#v-fabmap").innerHTML = `<div class="pagehead"><span class="eyebrow">Fab Map</span><h1>India has approved ${sm.approved_units} chip units; ${sm.operational_units} are producing</h1>
+    <p>Every unit under the India Semiconductor Mission, from PIB Cabinet releases, with status as reported by PIB on 17 Sep 2026.</p></div>
+    <div class="kpis"><div class="kpi"><div class="v">${sm.approved_units}</div><div class="u">approved units</div><div class="d">${ext(sm.source_total,"PIB, 5 May 2026")}</div></div>
+      <div class="kpi"><div class="v">₹1.64L cr</div><div class="u">cumulative investment</div><div class="d">"around ₹1.64 lakh crore"</div></div>
+      <div class="kpi"><div class="v">${sm.operational_units}</div><div class="u">operational ATMP units</div><div class="d">${ext(sm.source_status,"PIB, 17 Sep 2026")}</div></div>
+      <div class="kpi"><div class="v">${st.Gujarat.length}</div><div class="u">units in Gujarat</div><div class="d">of ${u.length} approved</div></div></div>
+    <div class="states">${Object.entries(st).sort((a,b)=>b[1].length-a[1].length).map(([s,xs])=>`<div class="state"><h3>${esc(s)}<span>${xs.length}</span></h3><ul>${xs.map(x=>`<li>${esc(x.name.split(" (")[0])} · ${esc(x.place.split(" (")[0])} ${pill(x.status)}</li>`).join("")}</ul></div>`).join("")}</div>
+    <div class="two"><div>${exhibit("Exhibit 1",`Tata–PSMC's Dholera fab is ${Math.round(91000/1640)}% of approved investment`,"Approved investment","₹ crore", barH(ranked.map(r=>r[0]), ranked.map(r=>r[1]), {fmt:0, hl:[ranked[0][0]], lab:250}), "Source: PIB Cabinet approval releases; tranches are reported only as combined amounts")}</div>
+      ${sourcePanel([["Programme outlay",`₹76,000 crore at launch (${ext(sm.source_outlay,"PIB")})`],["Status source",ext(sm.source_status,"PIB release 2311726")],["Status legend",`${pill("Operational")} commercial production per PIB · ${pill("Under construction")} construction reported on track · ${pill("Approved")} not named as operational`]])}</div>
+    <div class="sec"><h2>All approved units</h2>${table(["Unit","Type","Location","Approved","₹ crore","Capacity","Status","Source"], u.map(x=>[esc(x.name), esc(x.type)+`<span class="sub">${esc(x.product)}</span>`, esc(x.place+", "+x.state), esc(x.approved), x.investment_crore??"in tranche", esc(x.capacity), pill(x.status)+`<span class="sub">${esc(x.status_note)}</span>`, ext(x.source,"PIB")]),[4])}</div>`;
+}
+
+/* data library */
+const CATS = ["Consumer Spending","Media & Online Activity","Companies & Jobs","Financials & Economy","Healthcare","Industrial Activity","Supply Chain & Trade","People & Places"];
+const ACC = ["Open · API","Open · download","Open · dashboard","Free registration","Commercial / report"];
+const st = {cat:"All", q:"", acc:new Set(), page:1, live:false}; const PER=12;
+function viewData(){
+  if (!$("#v-data").dataset.ready){
+    $("#v-data").innerHTML = `<div class="pagehead"><span class="eyebrow">Data Library</span><h1>${A.length} Indian data assets across eight sectors</h1>
+      <p>Built in the shape of Carbon Arc's library, for India. Assets with a latest value show it on the card; open one for the parsed data, the source document and the last link check.</p></div>
+      <div class="tabs" role="tablist" aria-label="Sector" id="tabs"></div>
+      <div class="controls"><input id="q" type="search" placeholder="Search assets, publishers, metrics" aria-label="Search data assets" autocomplete="off">
+        <div class="chips" id="chips"><button class="chip" id="livechip" aria-pressed="false">With latest data</button>${ACC.map(a=>`<button class="chip" data-a="${esc(a)}" aria-pressed="false">${esc(a)}</button>`).join("")}</div>
+        <span class="small muted" id="count"></span></div>
+      <div class="acards" id="grid"></div><div class="pager" id="pager"></div>`;
+    $("#v-data").dataset.ready = 1;
+    $("#tabs").onclick = e=>{ const b=e.target.closest(".tab"); if(!b) return; st.cat=b.dataset.c; st.page=1; renderData(); };
+    $("#q").oninput = e=>{ st.q=e.target.value; st.page=1; renderData(); };
+    $("#chips").onclick = e=>{ const b=e.target.closest(".chip"); if(!b) return; if (b.id==="livechip") st.live=!st.live; else { const a=b.dataset.a; st.acc.has(a)?st.acc.delete(a):st.acc.add(a); } b.setAttribute("aria-pressed", b.id==="livechip"?st.live:st.acc.has(b.dataset.a)); st.page=1; renderData(); };
+    $("#pager").onclick = e=>{ const b=e.target.closest("button[data-p]"); if(!b||b.disabled) return; st.page=+b.dataset.p; renderData(); $("#tabs").scrollIntoView(); };
+    $("#grid").onclick = e=>{ const c=e.target.closest(".acard"); if(c) location.hash="asset-"+c.dataset.id; };
+  }
+  renderData();
+}
+function renderData(){
+  $("#tabs").innerHTML = [["All",A.length],...CATS.map(c=>[c,A.filter(a=>a.category===c).length])].map(([c,n])=>`<button class="tab" role="tab" aria-selected="${st.cat===c}" data-c="${esc(c)}">${c==="All"?"All data assets":esc(c)}<span class="n">${n}</span></button>`).join("");
+  const q=st.q.trim().toLowerCase();
+  const f=A.filter(a=>(st.cat==="All"||a.category===st.cat)&&(!st.acc.size||st.acc.has(a.access))&&(!st.live||latestFor(a)||a.db)&&(!q||[a.name,a.publisher,a.description,a.mirrors,...(a.metrics||[])].join(" ").toLowerCase().includes(q)));
+  const pages=Math.max(1,Math.ceil(f.length/PER)); st.page=Math.min(st.page,pages);
+  $("#count").textContent=`${f.length} data asset${f.length===1?"":"s"}`;
+  $("#grid").innerHTML = f.length ? f.slice((st.page-1)*PER, st.page*PER).map(a=>{ const lv=latestFor(a); return `<button class="acard" data-id="${a.id}"><div class="meta"><span>${esc(a.id)} · ${esc(a.category)}</span><span>${esc(a.frequency)}</span></div>
+    <h3>${esc(a.name)}</h3><div class="pub">${esc(a.publisher)}</div><p>${esc(a.description)}</p>
+    ${lv?`<div class="latest">Latest: ${lv}</div>`:a.db?`<div class="latest">In database: <b>${esc({markets:"Markets",funds:"Funds",sectors:"Sectors",macro:"Macro",alt:"Alt Data"}[a.db])}</b></div>`:`<div class="nolive">${esc(a.access)} · source link only</div>`}</button>`; }).join("") : `<div class="empty" style="grid-column:1/-1">No data assets match "${esc(st.q)}". Clear the search or pick another sector.</div>`;
+  let pg=""; if(pages>1){ pg+=`<button data-p="${st.page-1}" ${st.page===1?"disabled":""} aria-label="Previous page">‹</button>`; for(let i=1;i<=pages;i++) pg+=`<button data-p="${i}" aria-current="${i===st.page}">${i}</button>`; pg+=`<button data-p="${st.page+1}" ${st.page===pages?"disabled":""} aria-label="Next page">›</button>`; }
+  $("#pager").innerHTML=pg;
+}
+function viewAsset(id){
+  const a=A.find(x=>x.id===id); if(!a) return go("data");
+  const ok=a.link_status>=200&&a.link_status<400;
+  const ms=MODELS.filter(m=>m.asset===a.name);
+  $("#v-asset").innerHTML = `<div class="pagehead"><span class="eyebrow"><a href="#data">Data Library</a> · ${esc(a.id)} · ${esc(a.category)}</span><h1>${esc(a.name)}</h1><p>${esc(a.publisher)}</p></div>
+    <div class="two"><div><p style="margin-top:0">${esc(a.description)}</p>
+      ${a.db?`<div class="panelbox" style="margin-bottom:16px"><b style="font-weight:500;color:#051C2C">This source feeds a PRISM database.</b> <a href="#${a.db}">Open the ${esc({markets:"Markets",funds:"Funds",sectors:"Sectors",macro:"Macro",alt:"Alt Data"}[a.db])} database →</a></div>`:""}
+      ${ms.length?ms.map(m=>`<div class="sec"><h2>Latest data: ${esc(m.title)} <span class="muted" style="font-weight:400">· ${esc(m.period)}</span></h2>${modelBody(m)}</div>`).join(""):a.db?"":`<div class="panelbox"><b style="font-weight:500;color:#051C2C">No parsed figures for this asset yet.</b> <span class="muted">${ok?"The publisher serves this data through a dashboard, form or file type the scraper does not read yet.":"The publisher blocks automated requests, so figures are not scraped."} Open the source for the latest release.</span></div>`}
+      <div class="sec"><h2>Key metrics</h2><p>${(a.metrics||[]).map(esc).join(" · ")}</p></div></div>
+      ${sourcePanel([["Frequency",esc(a.frequency)],["History",esc(a.history)],["Geography",esc(a.geography)],["Access",esc(a.access)],["Publisher type",esc(a.publisher_type)],["Carbon Arc (US) equivalent",esc(a.mirrors)],["Source",ext(a.url,esc(a.url))],["API / endpoint",a.api?ext(a.api,esc(a.api)):""],["Link check",`<span class="status"><i class="${ok?"ok":"warn"}"></i>HTTP ${a.link_status}${a.page_title?` · “${esc(a.page_title)}”`:""}${ok?"":" · publisher blocks automated checks"}</span> · ${esc(when(a.link_checked_at))}`]])}</div>`;
+}
+function viewMethod(){
+  const R=D.reference, ok=A.filter(a=>a.link_status>=200&&a.link_status<400).length, withData=A.filter(a=>latestFor(a)).length;
+  $("#v-method").innerHTML = `<div class="pagehead"><span class="eyebrow">Method</span><h1>How PRISM India was built and checked</h1><p>Two reference sites were reverse-engineered with the REA approach; their structure was rebuilt for India from public sources only.</p></div>
+  <div class="method">
+    <div><h3>1. Carbon Arc's Explore Data → Data Library</h3><p>Reading the page's JavaScript bundle showed its catalog comes from one public endpoint, <code>${esc(R.carbonarc_endpoint)}</code>: ${R.carbonarc_asset_count} assets in eight sectors, almost all US panels, with ${R.carbonarc_india_assets} India asset. PRISM India keeps the eight sectors and the asset metadata (frequency, history, geography, access), and maps each Indian source to the US asset it stands in for.</p></div>
+    <div><h3>2. SemiAnalysis → Research, Models, Fab Map</h3><p>semianalysis.com is WordPress. Its open <code>wp-json</code> API and navigation show three pillars: long-form research, industry models (accelerator, datacenter, energy, foundry, memory, industrials) and tools such as a fab map. PRISM India rebuilds these for India: research notes on chips, power, prices, digital scale, growth and health; models parsed from official data; and an India Semiconductor Mission fab map from PIB releases.</p></div>
+    <div><h3>3. Scraping rules</h3><ul>
+      <li>Figures are parsed from the publisher's own files: OEA press-release PDFs (WPI, core industries), TRAI PDFs, PPAC flash reports and price tables, CEA dashboard JSON, NFHS-6 fact sheet PDF, GitHub CSVs, AMFI's NAV file, RBI's notification list, and MoSPI, data.gov.in, World Bank and UN Comtrade APIs.</li>
+      <li>No bot protection is bypassed. NPCI, rbidocs, MCA, Vahan and Google Trends refuse scripts, so they are linked rather than scraped. The UPI figures are NPCI data as reported by four outlets and are labelled press-reported.</li>
+      <li>${withData} of ${A.length} catalog assets now carry parsed latest data. Raw documents are kept for audit in <code>data/sources/</code>.</li></ul></div>
+    <div><h3>5. Databases</h3><ul>
+      <li><b>Markets:</b> NSE archive files for every session: CM bhavcopy (UDiFF), all-indices close with P/E, P/B and yield, security-wise delivery (last 60 sessions), and participant-wise open interest. Price returns are unadjusted for corporate actions.</li>
+      <li><b>Funds:</b> AMFI NAV history for every open-ended plan at six dates; returns are point-to-point and 3Y is annualised.</li>
+      <li><b>Sectors:</b> FADA monthly releases (category tables, OEM-share annexures); TRAI releases (page-1 highlights, plus operator tables that pass a sum-to-total check); CEA MERIT 2-minute demand and generation, with points more than 8% from a rolling median removed; PPAC daily pump prices; RBI current rates.</li>
+      <li><b>Macro:</b> MoSPI API (CPI sub-groups and states, IIP by industry, GVA by industry), UN Comtrade HS chapters, World Bank WDI.</li>
+      <li><b>Alt data:</b> Wikipedia page views with a guarded article match (wrong or parent-company pages rejected), GDELT news (rate-limited; filled when the API allows), and Apple's India App Store charts.</li></ul></div>
+    <div><h3>6. The warehouse</h3><ul>
+      <li><b>Exchange data:</b> every NSE equity bhavcopy since 2016 (old and UDiFF formats), every NSE index close with valuations, every F&amp;O contract for the last year, MWPL, ban lists and participant volumes, and the BSE bhavcopy for the last year. All come from NSE and BSE public archive downloads.</li>
+      <li><b>Corporate actions:</b> long-run returns use NSE's own adjusted previous close on ex-dates. Dividends are not added back.</li>
+      <li><b>IMD rainfall:</b> the official 0.25° daily gridded product (Pai et al. 2014), every land cell, 1991–2025. Normals are computed from the same grid. State grouping uses Natural Earth boundaries.</li>
+      <li><b>Official statistics:</b> MoSPI CPI and WPI items, PLFS, ASI and national accounts via api.mospi.gov.in; every World Bank WDI indicator for India; NFHS-6 State/UT fact sheets.</li>
+      <li><b>Alternative data:</b> company → Wikipedia mappings are accepted only when a Wikidata identifier (NSE ticker, BSE code via ISIN, or ISIN) and the article name both agree. App Store data comes from Apple's own India chart feeds.</li>
+      <li><b>Not used:</b> crowd-sourced data whose coverage can't be verified (for example OpenStreetMap store counts), and any source that blocks scripts.</li></ul></div>
+    <div><h3>4. Exhibit standards and checks</h3><ul>
+      <li>Research pages follow an exhibit system: action titles of 12 words or fewer, one highlight colour, labels outside plot areas, and a source line on every page.</li>
+      <li>Every page passed a geometric validator: no overlaps, no text on plot areas, minimum type sizes and colour contrast. The validator also ran on the printed view.</li>
+      <li>Every source link was requested and its HTTP status and page title recorded: ${ok} of ${A.length} returned 2xx. The rest come from publishers that block automated checks.</li>
+      <li>Known limits: MoSPI's API serves CPI on the 2012 base (latest Dec 2025) and IIP on 2011-12; CEA labels units only on its dashboard; NFHS-6 excludes Manipur; Comtrade uses India's own reported values.</li></ul></div>
+  </div>`;
+}
+
+/* ================= databases: lazy loaders ================= */
+const DBC = {};
+const db = async n => DBC[n] ??= await (await fetch(`db/${n}.json`)).json();
+const pct = (v,d=1) => v==null ? "–" : (v>0?"+":v<0?"−":"") + Math.abs(v).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn = v => v==null ? "" : v>0 ? "pos" : v<0 ? "neg" : "";
+const dS = iso => { const [y,m,d]=iso.split("-"); return `${+d} ${MON[+m-1]} ${y.slice(2)}`; };
+const loading = el => el.innerHTML = `<p class="loading">Loading database…</p>`;
+
+/* generic sortable / searchable / filterable table */
+function DT(el, cfg){
+  const st = {q:"", sort:cfg.sortBy ?? null, desc:cfg.desc ?? true, page:1, f:{}}, id = "t"+Math.random().toString(36).slice(2,8), PS = cfg.pageSize || 25;
+  el.innerHTML = `<div class="tools">${cfg.search?`<input type="search" id="${id}q" placeholder="${esc(cfg.search)}" aria-label="${esc(cfg.search)}">`:""}
+    ${(cfg.filters||[]).map((f,k)=>`<select id="${id}f${k}" aria-label="${esc(f.label)}">${f.noAll?"":`<option value="">${esc(f.label)}: all</option>`}${f.options.map(o=>`<option value="${esc(o[0])}" ${o[0]===f.def?"selected":""}>${esc(o[1])}</option>`).join("")}</select>`).join("")}
+    <span class="count" id="${id}n"></span></div>
+    <div class="tablewrap"><table><thead><tr>${cfg.cols.map((c,j)=>`<th class="sort ${c.num?"r":""}" data-j="${j}" aria-sort="none">${esc(c.label)}</th>`).join("")}</tr></thead><tbody id="${id}b"></tbody></table></div><div class="pager" id="${id}p"></div>`;
+  (cfg.filters||[]).forEach((f,k)=>{ if (f.def) st.f[k]=f.def; });
+  const cell = (c,r) => { const v = r[c.i]; if (c.fmt) return c.fmt(v,r); if (c.num) return c.sign ? pct(v, c.d ?? 1) : (v==null?"–":nf(v, c.d ?? autoD(v))); return esc(v ?? ""); };
+  function rows(){
+    const q = st.q.trim().toLowerCase();
+    let R = cfg.rows.filter(r => (!q || cfg.searchIdx.some(i=>String(r[i]??"").toLowerCase().includes(q))) && (cfg.filters||[]).every((f,k)=>!st.f[k] || f.test(r, st.f[k])));
+    if (st.sort!=null){ const c=cfg.cols[st.sort], i=c.i; R = [...R].sort((a,b)=>{ const x=a[i], y=b[i]; if (x==null) return 1; if (y==null) return -1; const o = (typeof x==="number" && typeof y==="number") ? x-y : String(x).localeCompare(String(y)); return st.desc ? -o : o; }); }
+    return R;
+  }
+  function render(){
+    const R = rows(), pages = Math.max(1, Math.ceil(R.length/PS)); st.page = Math.min(st.page, pages);
+    $("#"+id+"n").textContent = `${R.length.toLocaleString("en-IN")} rows`;
+    $("#"+id+"b").innerHTML = R.slice((st.page-1)*PS, st.page*PS).map(r=>`<tr class="${cfg.onRow?"click":""}" ${cfg.onRow?`data-k="${esc(r[cfg.key??0])}" tabindex="0"`:""}>${cfg.cols.map(c=>`<td class="${c.num?"r":""} ${c.sign?sgn(r[c.i]):""}">${cell(c,r)}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${cfg.cols.length}" class="muted">No rows match. Clear the search or filters.</td></tr>`;
+    el.querySelectorAll("th.sort").forEach(th=>th.setAttribute("aria-sort", +th.dataset.j===st.sort ? (st.desc?"descending":"ascending") : "none"));
+    let pg=""; if (pages>1){ const lo=Math.max(1,st.page-3), hi=Math.min(pages,lo+6); pg+=`<button data-p="${st.page-1}" ${st.page===1?"disabled":""} aria-label="Previous page">‹</button>`; for(let i=lo;i<=hi;i++) pg+=`<button data-p="${i}" aria-current="${i===st.page}">${i}</button>`; pg+=`<button data-p="${st.page+1}" ${st.page===pages?"disabled":""} aria-label="Next page">›</button><span class="small muted" style="align-self:center;margin-left:6px">of ${pages}</span>`; }
+    $("#"+id+"p").innerHTML = pg;
+  }
+  el.addEventListener("input", e=>{ if (e.target.id===id+"q"){ st.q=e.target.value; st.page=1; render(); } });
+  el.addEventListener("change", e=>{ const m=/f(\d+)$/.exec(e.target.id||""); if (m && e.target.id.startsWith(id)){ st.f[+m[1]]=e.target.value; st.page=1; render(); } });
+  el.addEventListener("click", e=>{ const th=e.target.closest("th.sort"); if (th){ const j=+th.dataset.j; st.desc = st.sort===j ? !st.desc : !!cfg.cols[j].num; st.sort=j; render(); return; }
+    const b=e.target.closest("button[data-p]"); if (b && !b.disabled){ st.page=+b.dataset.p; render(); return; }
+    const tr=e.target.closest("tr.click"); if (tr && cfg.onRow) cfg.onRow(tr.dataset.k); });
+  el.addEventListener("keydown", e=>{ const tr=e.target.closest("tr.click"); if (tr && e.key==="Enter") cfg.onRow(tr.dataset.k); });
+  render();
+}
+const sample = (arr, n=160) => { const s=Math.max(1,Math.ceil(arr.length/n)); return arr.filter((_,i)=>i%s===0 || i===arr.length-1); };
+const statsRow = items => `<div class="dbstats">${items.map(([b,s])=>`<div><b>${b}</b><span>${esc(s)}</span></div>`).join("")}</div>`;
+const sec = (title, inner, id="") => `<div class="sec" ${id?`id="${id}"`:""}><h2>${esc(title)}</h2>${inner}</div>`;
+const srcLine = html => `<p class="ex-src">${html}</p>`;
+
+/* ================= MARKETS ================= */
+async function viewMarkets(){
+  const el=$("#v-markets"); loading(el); const M = await db("markets");
+  const s=M.screener, b=M.breadth, n=M.sessions, ix=Object.fromEntries(M.indices.rows.map(r=>[r[0],r]));
+  const n50 = ix["Nifty 50"];
+  el.innerHTML = `<div class="pagehead"><span class="eyebrow">Markets · NSE database</span><h1>${s.rows.length.toLocaleString("en-IN")} NSE stocks, ${M.indices.rows.length} indices, ${n} sessions of data</h1>
+    <p>Built from NSE's public archive files: daily bhavcopy, all-indices close with valuations, security-wise delivery and participant-wise open interest. Last session ${dS(M.last_date)}.</p></div>
+    ${statsRow([[s.rows.length.toLocaleString("en-IN"),"stocks with 60+ sessions"],[n,"trading sessions"],[(s.rows.length*n*7/1e6).toFixed(1)+"M","price & volume data points"],[nf(n50?.[1],2),`Nifty 50 close, ${dS(M.last_date)}`]])}
+    <div class="grid2">
+      <div>${exhibit("Exhibit 1",`${b.above50.at(-1)}% of NIFTY 500 stocks trade above their 50-day average`,"Stocks above moving average","% of NIFTY 500 members",
+        lineChart(sample(b.dates.map((d,i)=>i)).map(i=>dS(b.dates[i])), [{name:"Above 50-DMA",values:sample(b.dates.map((d,i)=>i)).map(i=>b.above50[i])},{name:"Above 200-DMA",values:sample(b.dates.map((d,i)=>i)).map(i=>b.above200[i]),color:"#051C2C"}],{fmt:0,suffix:"%"}),
+        `Source: NSE CM bhavcopy; PRISM analysis. Latest session: ${b.adv.at(-1).toLocaleString("en-IN")} advances, ${b.dec.at(-1).toLocaleString("en-IN")} declines, ${b.highs.at(-1)} 52-week highs, ${b.lows.at(-1)} lows.`)}</div>
+      <div id="m-pos"></div>
+    </div>
+    ${sec("Index board", `<div id="m-idx"></div>${srcLine("Source: NSE all-indices close files (ind_close_all). Price returns over 5/21/63/126/250 sessions. P/E percentile is the latest P/E's rank within this period.")}`)}
+    ${sec("Sector rotation: NIFTY 500 industries", `<div id="m-sec"></div>${srcLine("Median returns of NIFTY 500 members in each industry. ‘Near high’ is the share of members within 5% of their 52-week high.")}`)}
+    <div id="m-lr"></div>
+    ${sec("Stock screener", `<div id="m-scr"></div>${srcLine("Source: NSE bhavcopy and sec_bhavdata_full. Returns are price returns on closing prices, not adjusted for splits or dividends. Volatility is 60-session annualised. Value traded is the 20-session average in ₹ crore. Volume spike = 5-day ÷ 60-day average volume. Delivery = 20-session average delivery %.")}`)}`;
+  // positioning
+  const P=M.positioning, ci=k=>P.cols.indexOf(k), rr=sample(P.rows,150);
+  $("#m-pos").innerHTML = exhibit("Exhibit 2",`FIIs are ${P.rows.at(-1)[ci("FII_fut_long_pct")]}% long in index futures; clients ${P.rows.at(-1)[ci("Client_fut_long_pct")]}%`,"Index futures long share","% of each participant's index-futures contracts",
+    lineChart(rr.map(r=>dS(r[0])),[{name:"FII",values:rr.map(r=>r[ci("FII_fut_long_pct")])},{name:"Client",values:rr.map(r=>r[ci("Client_fut_long_pct")]),color:"#051C2C"},{name:"Pro",values:rr.map(r=>r[ci("Pro_fut_long_pct")]),color:"#858C96"}],{fmt:0,suffix:"%"}),
+    "Source: NSE participant-wise open interest (fao_participant_oi); PRISM analysis. Below 50% = net short.");
+  DT($("#m-idx"), {rows:M.indices.rows, searchIdx:[0], search:"Search indices", sortBy:7, pageSize:15,
+    cols:[{label:"Index",i:0},{label:"Close",i:1,num:true,d:2},{label:"1D %",i:2,num:true,sign:true,d:2},{label:"1W %",i:3,num:true,sign:true},{label:"1M %",i:4,num:true,sign:true},{label:"3M %",i:5,num:true,sign:true},{label:"6M %",i:6,num:true,sign:true},{label:"1Y %",i:7,num:true,sign:true},{label:"P/E",i:8,num:true,d:1},{label:"P/B",i:9,num:true,d:2},{label:"Div yld %",i:10,num:true,d:2},{label:"P/E pctile",i:11,num:true,d:0}]});
+  DT($("#m-sec"), {rows:M.sectors.rows, searchIdx:[0], sortBy:3, pageSize:25,
+    cols:[{label:"Industry",i:0},{label:"Stocks",i:1,num:true,d:0},{label:"Median 1M %",i:2,num:true,sign:true},{label:"Median 3M %",i:3,num:true,sign:true},{label:"Median 6M %",i:4,num:true,sign:true},{label:"Median 1Y %",i:5,num:true,sign:true},{label:"Near high %",i:6,num:true,d:0}]});
+  el.insertAdjacentHTML("beforeend", `<div id="m-bse"></div>`); bseBlock($("#m-bse")); longrunBlock($("#m-lr"));
+  const inds = [...new Set(s.rows.map(r=>r[2]).filter(Boolean))].sort();
+  DT($("#m-scr"), {rows:s.rows, searchIdx:[0,1], search:"Search symbol or company", sortBy:9, pageSize:30, onRow:k=>location.hash="stock-"+k,
+    filters:[{label:"Universe",options:[["n50","NIFTY 50"],["n500","NIFTY 500"]],test:(r,v)=>v==="n50"?r[4]===1:r[3]===1},{label:"Industry",options:inds.map(x=>[x,x]),test:(r,v)=>r[2]===v}],
+    cols:[{label:"Symbol",i:0,fmt:v=>`<a href="#stock-${esc(v)}">${esc(v)}</a>`},{label:"Company",i:1},{label:"Industry",i:2},{label:"Close",i:5,num:true,d:2},{label:"1D %",i:6,num:true,sign:true},{label:"1M %",i:8,num:true,sign:true},{label:"3M %",i:9,num:true,sign:true},{label:"1Y %",i:11,num:true,sign:true},{label:"From 52w high %",i:12,num:true,sign:true},{label:"Vol 60d %",i:14,num:true,d:1},{label:"Value ₹cr/day",i:15,num:true,d:2},{label:"Vol spike",i:16,num:true,d:2},{label:"Delivery %",i:17,num:true,d:1},{label:"Deliv Δ pts",i:18,num:true,sign:true}]});
+}
+async function viewStock(sym){
+  const el=$("#v-stock"); loading(el);
+  const [M,PR,AL] = await Promise.all([db("markets"), db("prices"), db("alt").catch(()=>null)]);
+  const cols=M.screener.cols, r=M.screener.rows.find(x=>x[0]===sym); if(!r) return go("markets");
+  const g=k=>r[cols.indexOf(k)], cl=PR.closes[sym];
+  const att = AL?.attention?.series?.[sym], nw = AL?.news?.series?.[sym];
+  let charts = "";
+  if (cl){ const idx=sample(PR.dates.map((d,i)=>i).filter(i=>cl[i]!=null),160); charts += exhibit("Exhibit",`${sym} closed at ₹${nf(g("close"),2)}, ${pct(g("r1y"))}% over the period`,"Closing price","₹, NSE", lineChart(idx.map(i=>dS(PR.dates[i])),[{name:sym,values:idx.map(i=>cl[i])}],{fmt:2,zero:false}),"Source: NSE CM bhavcopy"); }
+  if (att){ const st=new Date(att.start.slice(0,4)+"-"+att.start.slice(4,6)+"-"+att.start.slice(6,8)); const off=AL.attention.series[sym].views.length; const end=new Date(AL.attention.end); const v=att.views; const ds=v.map((_,i)=>{const d=new Date(end); d.setDate(d.getDate()-(v.length-1-i)); return d.toISOString().slice(0,10);}); const ii=sample(v.map((_,i)=>i),160);
+    charts += exhibit("Exhibit","Daily Wikipedia page views","Page views","per day, English Wikipedia", lineChart(ii.map(i=>dS(ds[i])),[{name:"Views",values:ii.map(i=>v[i])}],{fmt:0}),"Source: Wikimedia pageviews API"); }
+  if (nw){ charts += exhibit("Exhibit","Indian news coverage, last three months","Articles","per day, GDELT (sourcecountry:IN)", lineChart(nw.days.map(d=>`${+d.slice(6,8)} ${MON[+d.slice(4,6)-1]}`),[{name:"Articles",values:nw.articles}],{fmt:0}),"Source: GDELT DOC 2.0 API"); }
+  el.innerHTML = `<div class="pagehead"><span class="eyebrow"><a href="#markets">Markets</a> · ${esc(g("industry")||"NSE EQ")}</span><h1>${esc(sym)} · ${esc(g("name"))}</h1><p>Last close ₹${nf(g("close"),2)} on ${dS(M.last_date)}${g("n50")?" · NIFTY 50":g("n500")?" · NIFTY 500":""}</p></div>
+    <div class="kpis">${[["1D",g("r1d")],["1M",g("r1m")],["3M",g("r3m")],["1Y",g("r1y")]].map(([k,v])=>`<div class="kpi"><div class="v ${sgn(v)}">${pct(v)}%</div><div class="u">${k} price return</div></div>`).join("")}</div>
+    <div class="two"><div>${charts || `<p class="muted">Price history is kept for NIFTY 500 members; this stock's metrics are in the panel.</p>`}</div>
+    ${sourcePanel([["From 52-week high",pct(g("from_high"))+"%"],["From 52-week low",pct(g("from_low"))+"%"],["Volatility (60d, ann.)",nf(g("vol60"),1)+"%"],["Avg value traded (20d)","₹"+nf(g("adv20_cr"),2)+" crore"],["Volume spike (5d/60d)",nf(g("vol_spike"),2)+"x"],["Delivery % (20d)",g("deliv20")==null?"–":nf(g("deliv20"),1)+"%"],["Delivery change (5d vs 60d)",g("deliv_chg")==null?"–":pct(g("deliv_chg"))+" pts"],["Source",ext("https://www.nseindia.com/all-reports","NSE reports & archives")]])}</div>`;
+}
+
+/* ================= FUNDS ================= */
+async function viewFunds(){
+  const el=$("#v-funds"); loading(el); const F=await db("funds");
+  const c=F.categories.rows, eqc=c.filter(r=>r[5]!=null).slice(0,14);
+  el.innerHTML = `<div class="pagehead"><span class="eyebrow">Funds · AMFI database</span><h1>${F.plans_total.toLocaleString("en-IN")} mutual fund plans, returns computed from AMFI NAVs</h1><p>NAV history for every open-ended plan, to ${esc(F.latest_date)}. Returns are point-to-point; 3Y is annualised.</p></div>
+    ${statsRow([[F.plans_total.toLocaleString("en-IN"),"open-ended plans"],[F.direct_growth.toLocaleString("en-IN"),"direct growth plans"],[F.amcs.length,"fund houses"],[c.length,"SEBI categories tracked"]])}
+    <div class="two"><div>${exhibit("Exhibit 1",`${c[0][0]}s lead with a ${nf(c[0][5],1)}% median 1-year return`,"Median 1-year return","%, direct growth plans", barH(eqc.map(r=>r[0]), eqc.map(r=>r[5]),{fmt:1,hl:[eqc[0][0]],suffix:"%",lab:230}),"Source: AMFI NAV history; PRISM analysis")}</div>
+      ${sourcePanel([["Latest NAV date",esc(F.latest_date)],["Universe","Open-ended schemes; direct plan, growth option for the screener"],["Method","Return = NAV(t) ÷ NAV(t − n) − 1, using the closest earlier NAV in a 7-day window"],["Source",ext("https://www.amfiindia.com/net-asset-value","AMFI NAV")]])}</div>
+    ${sec("Category medians", `<div id="f-cat"></div>`)}
+    ${sec("Fund screener: direct growth plans", `<div id="f-scr"></div>${srcLine("Past returns. Not investment advice.")}`)}`;
+  DT($("#f-cat"),{rows:c,searchIdx:[0],sortBy:5,pageSize:40,cols:[{label:"Category",i:0},{label:"Plans",i:1,num:true,d:0},{label:"1M %",i:2,num:true,sign:true},{label:"3M %",i:3,num:true,sign:true},{label:"6M %",i:4,num:true,sign:true},{label:"1Y %",i:5,num:true,sign:true},{label:"3Y CAGR %",i:6,num:true,sign:true},{label:"Top 1Y plan",i:7},{label:"Top 1Y %",i:8,num:true,sign:true}]});
+  const cats=[...new Set(F.screener.rows.map(r=>r[3]))].sort();
+  DT($("#f-scr"),{rows:F.screener.rows,searchIdx:[1,2],search:"Search scheme or AMC",sortBy:8,pageSize:30,
+    filters:[{label:"Category",options:cats.map(x=>[x,x]),test:(r,v)=>r[3]===v}],
+    cols:[{label:"Scheme",i:1},{label:"AMC",i:2},{label:"Category",i:3},{label:"NAV",i:4,num:true,d:2},{label:"1M %",i:5,num:true,sign:true},{label:"3M %",i:6,num:true,sign:true},{label:"6M %",i:7,num:true,sign:true},{label:"1Y %",i:8,num:true,sign:true},{label:"3Y CAGR %",i:9,num:true,sign:true}]});
+}
+
+/* ================= SECTORS ================= */
+async function viewSectors(){
+  const el=$("#v-sectors"); loading(el); const S=await db("sectors");
+  let html = `<div class="pagehead"><span class="eyebrow">Sectors</span><h1>Sector databases: autos, telecom, power, fuel and rates</h1><p>Parsed from FADA, TRAI, CEA, PPAC and RBI releases. Jump to: <a href="#sectors" data-jump="s-autos">Autos</a> · <a href="#sectors" data-jump="s-tel">Telecom</a> · <a href="#sectors" data-jump="s-pow">Power</a> · <a href="#sectors" data-jump="s-fuel">Fuel</a> · <a href="#sectors" data-jump="s-rbi">Rates</a></p></div>`;
+  const A=S.autos;
+  if (A){ const lm=A.months.at(-1), cats=lm.categories, tot=cats.find(c=>c.category==="Total"), ml=A.months.map(m=>m.month);
+    const tots=A.months.map(m=>(m.categories.find(c=>c.category==="Total")||{}).units/1e5);
+    html += sec(`Autos: ${nf(tot.units,0)} vehicles retailed in ${mL(lm.month)}, ${pct(tot.yoy,2)}% y/y`, `<div class="grid2"><div>${exhibit("Exhibit","Monthly vehicle retail","Retail","lakh units", barV(ml.map(mL),tots.map(v=>+v.toFixed(1)),{hl:mL(lm.month)}),`Source: ${ext(lm.source,"FADA")}`)}</div><div id="s-autocat"></div></div><h3 style="margin:20px 0 8px;font-size:16px">OEM market share</h3><div id="s-oem"></div>${srcLine("Source: FADA press releases, OEM-wise market share annexures. Shares are of retail registrations in each segment.")}`, "s-autos"); }
+  const T=S.telecom;
+  if (T){ const h=T.headline.filter(x=>x.telephone_m); const p=T.panel.at(-1);
+    html += sec("Telecom: subscribers by month and by operator", `<div class="grid2"><div>${exhibit("Exhibit","Total telephone and broadband subscribers","Subscribers","million", lineChart(h.map(x=>mL(x.month)),[{name:"Telephone",values:h.map(x=>x.telephone_m)},{name:"Broadband",values:h.map(x=>x.broadband_m),color:"#051C2C"}],{fmt:1,zero:false}),"Source: TRAI monthly press releases, page 1 highlights")}</div>
+      <div>${p?table(["Operator","Mobile subscribers, million","Net additions in month, million"], Object.keys(p.subscribers).filter(k=>p.subscribers[k]).map(k=>[esc(k), p.subscribers[k]/1e6, p.net_additions[k]==null?"–":p.net_additions[k]/1e6]),[1,2]):""}<p class="small muted">${p?`Operator table: ${mL(p.month)}, TRAI Annexure-II. `:""}Months whose annexure is a scanned image, or whose columns fail a sum-to-total check, are left out.</p></div></div>`, "s-tel"); }
+  const PW=S.power;
+  if (PW){ const d=PW.days, pr=PW.profile.hours;
+    html += sec(`Power: all-India demand at 2-minute resolution, ${d.length} days`, `<div class="grid2"><div>${exhibit("Exhibit",`Peak demand met reached ${nf(Math.max(...d.map(x=>x.peak_demand_mw))/1000,1)} GW`,"Daily peak demand met","GW", lineChart(d.map(x=>dS(x.date)),[{name:"Peak",values:d.map(x=>+(x.peak_demand_mw/1000).toFixed(1))},{name:"Minimum",values:d.map(x=>+(x.min_demand_mw/1000).toFixed(1)),color:"#858C96"}],{fmt:1,zero:false}),"Source: CEA MERIT India (demand-met)")}</div>
+      <div>${exhibit("Exhibit",`Solar supplied ${nf(d.at(-1).solar_share,1)}% of generation on ${dS(d.at(-1).date)}`,"Generation by source","GW, hourly average, IST", lineChart(pr.map(h=>String(h.h).padStart(2,"0")+":00"),[{name:"Thermal",values:pr.map(h=>+((h.THERMAL||0)/1000).toFixed(1)),color:"#051C2C"},{name:"Solar",values:pr.map(h=>+((h.SOLAR||0)/1000).toFixed(1))},{name:"Wind",values:pr.map(h=>+((h.WIND||0)/1000).toFixed(1)),color:"#858C96"}],{fmt:1}),`Source: CEA MERIT India (generation), ${dS(PW.profile.date)}`)}</div></div><div id="s-powtab"></div>`, "s-pow"); }
+  const FP=S.fuel_prices;
+  if (FP){ const rows=sample(FP.rows,180);
+    html += sec(`Fuel: daily metro pump prices since ${dS(FP.rows[0][0])}`, exhibit("Exhibit",`Delhi petrol is ₹${nf(FP.rows.at(-1)[1],2)} a litre`,"Retail selling price, Delhi","₹ per litre", lineChart(rows.map(r=>dS(r[0])),[{name:"Petrol",values:rows.map(r=>r[1])},{name:"Diesel",values:rows.map(r=>r[5]),color:"#051C2C"}],{fmt:2,zero:false}),`Source: ${ext(FP.url,"PPAC daily price table")} (${FP.rows.length.toLocaleString("en-IN")} days)`), "s-fuel"); }
+  const RB=S.rbi_rates;
+  if (RB) html += sec(`Rates: RBI current rates${RB.as_of?`, as at ${esc(RB.as_of)}`:""}`, table(["Rate","Value"], RB.rates.map(x=>[esc(x.label),esc(x.value)]),[1]) + srcLine(`Source: ${ext(RB.url,"RBI homepage, Current Rates")}; exchange rates are FBIL reference rates`), "s-rbi");
+  el.innerHTML = html;
+  el.querySelectorAll("[data-jump]").forEach(a=>a.onclick=e=>{ e.preventDefault(); $("#"+a.dataset.jump)?.scrollIntoView(); });
+  if (A){ const lm=A.months.at(-1);
+    DT($("#s-autocat"),{rows:lm.categories.map(c=>[c.category,c.units,c.mom,c.yoy]),searchIdx:[0],pageSize:20,cols:[{label:`Category, ${mL(lm.month)}`,i:0},{label:"Units",i:1,num:true,d:0},{label:"MoM %",i:2,num:true,sign:true,d:2},{label:"YoY %",i:3,num:true,sign:true,d:2}]});
+    const months=[...new Set(A.oem_share.map(r=>r.month))].sort().reverse(), segs=[...new Set(A.oem_share.map(r=>r.segment))];
+    DT($("#s-oem"),{rows:A.oem_share.map(r=>[r.oem,r.segment,r.month,r.units,r.share,r.share_ya,r.share!=null&&r.share_ya!=null?+(r.share-r.share_ya).toFixed(2):null]),searchIdx:[0],search:"Search OEM",sortBy:4,pageSize:15,
+      filters:[{label:"Segment",options:segs.map(x=>[x,x]),def:"Two-Wheeler",test:(r,v)=>r[1]===v},{label:"Month",options:months.map(m=>[m,mL(m)]),def:months[0],noAll:true,test:(r,v)=>r[2]===v}],
+      cols:[{label:"OEM",i:0},{label:"Segment",i:1},{label:"Month",i:2,fmt:v=>mL(v)},{label:"Units",i:3,num:true,d:0},{label:"Share %",i:4,num:true,d:2},{label:"Year-ago share %",i:5,num:true,d:2},{label:"Change, pts",i:6,num:true,sign:true,d:2}]}); }
+  if (PW) DT($("#s-powtab"),{rows:PW.days.map(x=>[x.date,x.demand_mu,x.peak_demand_mw,x.min_demand_mw,x.peak_solar_mw,x.solar_share,x.re_share,x.mu.THERMAL,x.mu.SOLAR,x.mu.WIND,x.mu.HYDRO,x.mu.NUCLEAR,x.mu.GAS]).reverse(),searchIdx:[0],pageSize:10,
+    cols:[{label:"Date",i:0,fmt:v=>dS(v)},{label:"Energy met, MU",i:1,num:true,d:1},{label:"Peak MW",i:2,num:true,d:0},{label:"Min MW",i:3,num:true,d:0},{label:"Peak solar MW",i:4,num:true,d:0},{label:"Solar %",i:5,num:true,d:1},{label:"Solar+wind+hydro %",i:6,num:true,d:1},{label:"Thermal MU",i:7,num:true,d:1},{label:"Solar MU",i:8,num:true,d:1},{label:"Wind MU",i:9,num:true,d:1},{label:"Hydro MU",i:10,num:true,d:1},{label:"Nuclear MU",i:11,num:true,d:1},{label:"Gas MU",i:12,num:true,d:1}]});
+}
+
+/* ================= MACRO ================= */
+function heat(months, rows){
+  const all=rows.flatMap(r=>r.slice(1)).filter(v=>v!=null), mx=Math.max(...all.map(Math.abs))||1;
+  const col=v=>{ if(v==null) return ""; const a=Math.min(1,Math.abs(v)/mx); const k=Math.round(a*4); const pos=["#F4F6F8","#D3DCFF","#A7B9FF","#7A97FF","#2251FF"], neg=["#F4F6F8","#FBD5DC","#F5A3B2","#EC6F86","#E0002A"]; const bg=(v>=0?pos:neg)[k]; const fg=k>=4?"#FFFFFF":"#051C2C"; return `background:${bg};color:${fg}`; };
+  return `<div class="tablewrap"><table class="heat"><thead><tr><th>Sub-group</th>${months.map(m=>`<th class="r">${mL(m)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td>${r.slice(1).map(v=>`<td style="${col(v)}">${v==null?"–":nf(v,1)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+async function viewMacro(){
+  const el=$("#v-macro"); loading(el); const Mc=await db("macro");
+  let html = `<div class="pagehead"><span class="eyebrow">Macro · official statistics</span><h1>Prices, output, national accounts, trade and development indicators</h1><p>From the MoSPI eSankhyiki API, UN Comtrade and the World Bank. Each block names its exact source.</p></div>`;
+  if (Mc.cpi_heat){ const rows=[...Mc.cpi_heat.rows].sort((a,b)=>(b.at(-1)??-99)-(a.at(-1)??-99));
+    html += sec(`CPI inflation by sub-group, last ${Mc.cpi_heat.months.length} months (All India, combined, base 2012)`, heat(Mc.cpi_heat.months, rows)+srcLine(`Source: ${esc(Mc.cpi_source)}. % y/y. The API's latest month on this base is ${mL(Mc.cpi_heat.months.at(-1))}.`));
+    if (Mc.cpi_states?.rows?.length) html += sec(`CPI inflation by state, ${mL(Mc.cpi_states.month)}`, `<div class="chart">${barH(Mc.cpi_states.rows.map(r=>r[0]),Mc.cpi_states.rows.map(r=>r[1]),{fmt:2,suffix:"%",lab:200,hl:[Mc.cpi_states.rows[0][0]]})}</div>`+srcLine("Source: MoSPI CPI API, general index, combined sector")); }
+  const g2=[];
+  if (Mc.iip_latest) g2.push(exhibit("Exhibit",`Industrial output by industry, ${mL(Mc.iip_latest.month)}`,"IIP growth","% y/y, base 2011-12", barH(Mc.iip_latest.rows.slice(0,20).map(r=>(r[1]||r[0]).slice(0,34)), Mc.iip_latest.rows.slice(0,20).map(r=>r[2]),{fmt:1,suffix:"%",lab:260}), `Source: ${esc(Mc.iip_source)}`));
+  if (Mc.gva_latest) g2.push(exhibit("Exhibit",`Real GVA growth by industry, ${esc(Mc.gva_latest.quarter)} FY${esc(Mc.gva_latest.fy.slice(5))}`,"Real GVA growth","% y/y, base 2022-23", barH(Mc.gva_latest.rows.map(r=>(r[0]||"").slice(0,34)), Mc.gva_latest.rows.map(r=>r[1]),{fmt:1,suffix:"%",lab:260}), `Source: ${esc(Mc.gva_source)}`));
+  if (g2.length) html += `<div class="sec grid2">${g2.map(x=>`<div>${x}</div>`).join("")}</div>`;
+  if (Mc.trade_hs) html += sec(`Trade by HS chapter, ${Mc.trade_hs.years[0]}–${Mc.trade_hs.years.at(-1)}`, `<div id="mc-trade"></div>`+srcLine(`Source: ${esc(Mc.trade_hs.source)}. US$ billion.`));
+  if (Mc.worldbank) html += sec("World Development Indicators: India", `<div id="mc-wb"></div>`+srcLine("Source: World Bank WDI API. Latest available year per indicator."));
+  html += `<div id="mc-cpiit"></div><div id="mc-wball"></div>`;
+  el.innerHTML = html;
+  cpiItemsBlock($("#mc-cpiit")); wbBlock($("#mc-wball"));
+  if (Mc.trade_hs){ const y=Mc.trade_hs.years, n=y.length;
+    DT($("#mc-trade"),{rows:Mc.trade_hs.rows.map(r=>[...r, r[3]&&r.at(-1)?+((r.at(-1)/r[3]-1)*100).toFixed(1):null]),searchIdx:[1,2],search:"Search chapter",sortBy:2+n,pageSize:15,
+      filters:[{label:"Flow",options:[["exports","Exports"],["imports","Imports"]],def:"exports",test:(r,v)=>r[0]===v}],
+      cols:[{label:"HS",i:1},{label:"Chapter",i:2,fmt:v=>esc(String(v).slice(0,70))},...y.map((yy,k)=>({label:String(yy),i:3+k,num:true,d:2})),{label:`Growth since ${y[0]} %`,i:3+n,num:true,sign:true}]}); }
+  if (Mc.worldbank) DT($("#mc-wb"),{rows:Mc.worldbank.rows.filter(r=>r.points.length).map(r=>{const p=r.points.at(-1), q=r.points.length>10?r.points.at(-11):null; return [r.label, p.v, p.t, q?q.v:null, r.code];}),searchIdx:[0,4],search:"Search indicator",pageSize:40,
+    cols:[{label:"Indicator",i:0},{label:"Latest",i:1,num:true,fmt:v=>Math.abs(v)>=1e9?nf(v/1e9,1)+" bn":nf(v,2)},{label:"Year",i:2,num:true,d:0},{label:"Ten years earlier",i:3,num:true,fmt:v=>v==null?"–":Math.abs(v)>=1e9?nf(v/1e9,1)+" bn":nf(v,2)},{label:"Code",i:4,fmt:v=>ext(`https://data.worldbank.org/indicator/${v}?locations=IN`,esc(v))}]});
+}
+
+/* ================= ALT DATA ================= */
+async function viewAlt(){
+  const el=$("#v-alt"); loading(el); const AL=await db("alt");
+  const at=AL.attention, nw=AL.news, ap=AL.apps?.charts||{};
+  el.innerHTML = `<div class="pagehead"><span class="eyebrow">Alternative data</span><h1>Attention, news and app signals for Indian companies</h1><p>Wikipedia page views for NIFTY 100 companies, GDELT news coverage for NIFTY 50 names, and Apple's India App Store charts. These flag names to look at; they do not predict direction.</p></div>
+    ${statsRow([[at.rows.length,"companies with attention data"],[(at.rows.length*365/1000).toFixed(0)+"k","daily page-view points (1y)"],[nw.rows.length,"companies with news data"],[(ap["top-free"]?.apps.length||0)+(ap["top-paid"]?.apps.length||0),"ranked apps"]])}
+    ${sec("Attention: Wikipedia page views vs the prior year", `<div id="a-att"></div>`+srcLine(`Source: ${esc(at.source)}, to ${esc(at.end)}. z = (last-7-day average − prior-year average) ÷ prior-year standard deviation.`))}
+    ${nw.rows.length?sec("News: Indian-source coverage intensity (GDELT)", `<div id="a-news"></div>`+srcLine(`Source: ${esc(nw.source)}. Ratio = last-7-day average articles ÷ earlier average. Tone is GDELT's average document tone (negative = more negative coverage).`)):`<p class="small muted">GDELT news data was rate-limited in this build${nw.failed?.length?` (${nw.failed.length} names failed)`:""}.</p>`}
+    <div class="sec grid2"><div><h2 style="font-size:20px;padding-bottom:10px;border-bottom:1px solid #051C2C;margin-bottom:16px">App Store India: top free</h2><div id="a-free"></div></div><div><h2 style="font-size:20px;padding-bottom:10px;border-bottom:1px solid #051C2C;margin-bottom:16px">App Store India: top paid</h2><div id="a-paid"></div></div></div>
+    ${srcLine("Source: Apple Marketing Tools RSS, India storefront, iPhone apps.")}`;
+  DT($("#a-att"),{rows:at.rows,searchIdx:[0,1,2],search:"Search company",sortBy:6,pageSize:20,onRow:k=>location.hash="stock-"+k,
+    cols:[{label:"Symbol",i:0,fmt:v=>`<a href="#stock-${esc(v)}">${esc(v)}</a>`},{label:"Company",i:1},{label:"Industry",i:2},{label:"Article",i:3,fmt:v=>ext("https://en.wikipedia.org/wiki/"+encodeURIComponent(String(v).replace(/ /g,"_")),esc(v))},{label:"Views/day, 7d",i:4,num:true,d:0},{label:"Views/day, 1y",i:5,num:true,d:0},{label:"z-score",i:6,num:true,sign:true,d:2},{label:"Max day, 30d",i:7,num:true,d:0},{label:"90d vs year ago %",i:8,num:true,sign:true}]});
+  if (nw.rows.length) DT($("#a-news"),{rows:nw.rows,searchIdx:[0,1],search:"Search company",sortBy:4,pageSize:20,onRow:k=>location.hash="stock-"+k,
+    cols:[{label:"Symbol",i:0,fmt:v=>`<a href="#stock-${esc(v)}">${esc(v)}</a>`},{label:"Company",i:1},{label:"Articles, 3m",i:2,num:true,d:0},{label:"Articles/day, 7d",i:3,num:true,d:1},{label:"Intensity ratio",i:4,num:true,d:2},{label:"Tone, 7d",i:5,num:true,sign:true,d:2},{label:"Tone, 3m",i:6,num:true,sign:true,d:2}]});
+  el.insertAdjacentHTML("beforeend", `<div id="a-v2"></div>`); alt2Block($("#a-v2"));
+  const appT=(id,c)=>c&&DT($(id),{rows:c.apps.map(a=>[a.rank,a.name,a.developer,a.genre]),searchIdx:[1,2,3],search:"Search apps",pageSize:15,cols:[{label:"Rank",i:0,num:true,d:0},{label:"App",i:1},{label:"Developer",i:2},{label:"Genre",i:3}]});
+  appT("#a-free",ap["top-free"]); appT("#a-paid",ap["top-paid"]);
+}
+
+/* ================= DERIVATIVES ================= */
+async function viewDerivs(){
+  const el=$("#v-derivs"); loading(el); const D2=await db("derivs");
+  const ix=["NIFTY","BANKNIFTY","FINNIFTY","MIDCPNIFTY","NIFTYNXT50"].filter(k=>D2.pcr_series[k]);
+  const n=D2.pcr_series.NIFTY, last=n.at(-1), ch=Object.fromEntries(D2.chains.rows.map(r=>[r[0],r]));
+  const bc={}; D2.buildup.rows.forEach(r=>bc[r[6]]=(bc[r[6]]||0)+1);
+  const ns=sample(n,150);
+  el.innerHTML = `<div class="pagehead"><span class="eyebrow">Derivatives · NSE F&amp;O database</span><h1>${(D2.fo_rows/1e6).toFixed(1)} million F&amp;O contract-days, ${D2.underlyings} underlyings, ${D2.sessions} sessions</h1>
+    <p>Every futures and options contract from NSE's daily F&amp;O bhavcopy, plus combined open interest against market-wide position limits, the F&amp;O ban list and participant-wise volumes. Last session ${dS(D2.last_date)}.</p></div>
+    ${statsRow([[(D2.fo_rows/1e6).toFixed(2)+"M","contract-day rows"],[nf(last[1],3),`NIFTY PCR (all expiries), ${dS(last[0])}`],[nf(ch.NIFTY?.[6],0),`NIFTY max pain, expiry ${esc(ch.NIFTY?.[1]||"")}`],[`${bc["Long build-up"]||0} / ${bc["Short build-up"]||0}`,"stocks in long / short build-up"]])}
+    <div class="grid2"><div>${exhibit("Exhibit 1",`NIFTY put-call ratio is ${nf(last[1],2)}`,"Put-call ratio, open interest","all expiries", lineChart(ns.map(x=>dS(x[0])), ix.slice(0,3).map((k,i)=>({name:k, values:sample(D2.pcr_series[k],150).map(x=>x[1]), color:["#2251FF","#051C2C","#858C96"][i]})),{fmt:2,zero:false}),"Source: NSE F&amp;O bhavcopy; PRISM analysis. PCR = put OI ÷ call OI.")}</div>
+      <div id="d-chain"></div></div>
+    ${sec(`OI build-up, ${dS(D2.last_date)} vs ${dS(D2.prev_date)}`, `<div id="d-build"></div>`+srcLine("Near-month futures price change and total futures OI change across expiries. Long build-up: price ↑ OI ↑ · Short build-up: price ↓ OI ↑ · Short covering: price ↑ OI ↓ · Long unwinding: price ↓ OI ↓."))}
+    ${sec("Option chains, nearest expiry", `<div id="d-chains"></div>`+srcLine("Max pain = strike at which total intrinsic value of open options is smallest. Largest OI strikes are common resistance and support markers."))}
+    ${sec(`Market-wide position limits, ${dS(D2.mwpl.date)}`, `<div id="d-mwpl"></div>`+srcLine("Utilisation = future-equivalent OI ÷ MWPL. NSE bars fresh positions above 95% (ban period)."))}
+    <div class="sec grid2"><div><h2 style="font-size:20px;padding-bottom:10px;border-bottom:1px solid #051C2C;margin-bottom:16px">Most days in the F&amp;O ban</h2><div id="d-ban"></div></div>
+      <div>${exhibit("Exhibit","Stocks in the F&O ban per day","Securities in ban","count", barV(sample(D2.ban.daily,60).map(x=>dS(x[0])), sample(D2.ban.daily,60).map(x=>x[1]),{fmt:0}),"Source: NSE fo_secban files")}</div></div>`;
+  const nc=D2.chain_detail.NIFTY;
+  if (nc) $("#d-chain").innerHTML = exhibit("Exhibit 2",`NIFTY open interest by strike, expiry ${nc.expiry}`,"Open interest","contracts, 30 strikes nearest spot", barH(nc.rows.map(x=>String(x[0])), nc.rows.map(x=>x[2]-x[1]),{fmt:0,lab:70,w:600}), `Bars show put OI minus call OI (positive = more puts). Spot ${nf(nc.underlying,2)}. Source: NSE F&amp;O bhavcopy.`);
+  DT($("#d-build"),{rows:D2.buildup.rows,searchIdx:[0],search:"Search symbol",sortBy:5,pageSize:20,onRow:k=>location.hash="stock-"+k,
+    filters:[{label:"Class",options:["Long build-up","Short build-up","Short covering","Long unwinding"].map(x=>[x,x]),test:(r,v)=>r[6]===v},{label:"Type",options:[["Stock","Stock"],["Index","Index"]],test:(r,v)=>r[1]===v}],
+    cols:[{label:"Symbol",i:0},{label:"Type",i:1},{label:"Futures close",i:2,num:true,d:2},{label:"Price Δ %",i:3,num:true,sign:true,d:2},{label:"Futures OI",i:4,num:true,d:0},{label:"OI Δ %",i:5,num:true,sign:true,d:2},{label:"Class",i:6}]});
+  DT($("#d-chains"),{rows:D2.chains.rows,searchIdx:[0],search:"Search underlying",sortBy:7,pageSize:15,
+    cols:[{label:"Underlying",i:0},{label:"Expiry",i:1},{label:"Spot",i:2,num:true,d:2},{label:"PCR",i:3,num:true,d:2},{label:"Max call OI strike",i:4,num:true,d:1},{label:"Max put OI strike",i:5,num:true,d:1},{label:"Max pain",i:6,num:true,d:1},{label:"Call OI",i:7,num:true,d:0},{label:"Put OI",i:8,num:true,d:0}]});
+  DT($("#d-mwpl"),{rows:D2.mwpl.rows,searchIdx:[0,1],search:"Search stock",sortBy:4,pageSize:15,cols:[{label:"Symbol",i:0},{label:"Name",i:1},{label:"MWPL",i:2,num:true,d:0},{label:"Future-equiv. OI",i:3,num:true,d:0},{label:"Utilisation %",i:4,num:true,d:1},{label:"Limit next day",i:5,fmt:v=>/^\d/.test(String(v))?nf(+v,0):esc(v)}]});
+  DT($("#d-ban"),{rows:D2.ban.rows,searchIdx:[0],pageSize:12,sortBy:1,cols:[{label:"Symbol",i:0},{label:"Days in ban",i:1,num:true,d:0},{label:"Last in ban",i:2,fmt:v=>dS(v)}]});
+}
+
+/* ================= MONSOON ================= */
+async function viewMonsoon(){
+  const el=$("#v-monsoon"); loading(el); const M=await db("monsoon");
+  const ly=M.last_year, india=M.india.rows, li=india.at(-1), s=M.season;
+  const cls={}; M.states.rows.forEach(r=>cls[r[4]]=(cls[r[4]]||0)+1);
+  el.innerHTML = `<div class="pagehead"><span class="eyebrow">Monsoon · IMD gridded rainfall</span><h1>${ly} monsoon: ${pct(li[2])}% vs the 1991–2020 normal, from ${(M.grid_rows/1e6).toFixed(1)} million daily grid values</h1>
+    <p>IMD Pune's official 0.25° daily gridded rainfall (Pai et al. 2014), ${M.years[0]}–${M.years[1]}, every land cell. All-India values are area-weighted; state values average the cells inside each state. Normals are computed from the same grid.</p></div>
+    ${statsRow([[(M.grid_rows/1e6).toFixed(1)+"M","daily grid-cell values"],[nf(li[1],0)+" mm",`June–September ${ly}`],[nf(M.normal_jjas,0)+" mm","1991–2020 normal (this grid)"],[`${(cls.Excess||0)+(cls["Large excess"]||0)} / ${(cls.Deficient||0)+(cls["Large deficient"]||0)}`,"states excess or large excess / deficient or large deficient"]])}
+    <div class="grid2"><div>${exhibit("Exhibit 1",`June–September rainfall departed ${pct(li[2])}% from normal in ${ly}`,"Monsoon rainfall departure","% vs 1991–2020 normal, all-India", barV(india.slice(-25).map(r=>String(r[0])), india.slice(-25).map(r=>r[2]),{fmt:1,hl:String(ly)}),"Source: IMD gridded rainfall; PRISM analysis")}</div>
+      <div>${exhibit("Exhibit 2",`Cumulative ${ly} rainfall vs normal`,"Cumulative rainfall","mm since 1 June, all-India", lineChart(sample(s.dates,120).map(d=>dS(d)), [{name:String(ly),values:sample(s.cum_actual,120)},{name:"Normal",values:sample(s.cum_normal,120),color:"#858C96"}],{fmt:0}),"Source: IMD gridded rainfall; normal = 1991–2020 daily mean")}</div></div>
+    ${sec(`State monsoon departures, ${ly}`, `<div id="mo-st"></div>`+srcLine("IMD classes: large excess ≥ +60%, excess +20 to +59%, normal −19 to +19%, deficient −20 to −59%, large deficient ≤ −60%. State boundaries: Natural Earth admin-1 (approximate, used only to group grid cells)."))}
+    ${sec("June–September rainfall by state, last ten years (mm)", heatTable(M.state_decade.years.map(String), M.state_decade.rows))}
+    <p class="small muted">IMD's official seasonal figures weight meteorological subdivisions and use a 1971–2020 long-period average (868.6 mm), so they differ slightly from these grid-based values (e.g. ${india.find(r=>r[0]===2024)?`2024: ${nf(india.find(r=>r[0]===2024)[1],0)} mm here vs 934.8 mm published`:""}).</p>`;
+  DT($("#mo-st"),{rows:M.states.rows,searchIdx:[0],search:"Search state",sortBy:3,pageSize:40,cols:[{label:"State",i:0},{label:`JJAS ${ly}, mm`,i:1,num:true,d:1},{label:"Normal, mm",i:2,num:true,d:1},{label:"Departure %",i:3,num:true,sign:true,d:1},{label:"IMD class",i:4}]});
+}
+function heatTable(cols, rows){
+  const all=rows.flatMap(r=>r.slice(1)).filter(v=>v!=null), mx=Math.max(...all)||1;
+  const col=v=>{ if(v==null) return ""; const k=Math.min(4,Math.floor(v/mx*5)); const bg=["#F4F6F8","#D3DCFF","#A7B9FF","#7A97FF","#2251FF"][k]; return `background:${bg};color:${k>=4?"#FFFFFF":"#051C2C"}`; };
+  return `<div class="tablewrap"><table class="heat"><thead><tr><th>State</th>${cols.map(c=>`<th class="r">${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td>${r.slice(1).map(v=>`<td style="${col(v)}">${v==null?"–":nf(v,0)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+/* ================= STATES (micro) ================= */
+async function viewStates(){
+  const el=$("#v-states"); loading(el); const MI=await db("micro");
+  let html=`<div class="pagehead"><span class="eyebrow">States · household, labour and factory data</span><h1>India state by state: health, jobs and industry</h1><p>NFHS-6 fact sheets for every State/UT, PLFS labour indicators by state, and the Annual Survey of Industries by industry and state.</p></div>`;
+  const nfx=MI.nfhs_states;
+  if (nfx){ html += sec(`NFHS-6 (2023-24): key indicators by State/UT`, `<div id="st-nfhs"></div>`+srcLine(`Source: ${esc(nfx.source)}. ${nfx.total_rows.toLocaleString("en-IN")} indicator values in the warehouse (101 indicators × 35 geographies). Values in parentheses in the fact sheets (small samples) are flagged in the warehouse.`)); }
+  const pl=MI.plfs_states;
+  if (pl && pl.rows.length) html += sec(`PLFS ${esc(pl.year)}: labour indicators by state`, `<div id="st-plfs"></div>`+srcLine(`Source: ${esc(pl.source)}. ${pl.total_rows.toLocaleString("en-IN")} rows in the warehouse.`));
+  const as=MI.asi;
+  if (as) html += sec(`Annual Survey of Industries ${esc(as.year)}: by industry`, `<div id="st-asi"></div>`+srcLine(`Source: ${esc(as.source)}. ${as.total_rows.toLocaleString("en-IN")} rows in the warehouse.`)) + sec(`ASI ${esc(as.year)}: by state`, `<div id="st-asi2"></div>`);
+  el.innerHTML=html;
+  if (nfx){ const ii=nfx.indicators; DT($("#st-nfhs"),{rows:nfx.rows,searchIdx:[0],search:"Search State/UT",sortBy:4,pageSize:40,cols:[{label:"State/UT",i:0},...ii.map((x,k)=>({label:x[1].replace(/\s*\(%\)|\(children per woman\)/,"").replace("Children under 5 years who are ","Under-5 ").slice(0,34),i:k+1,num:true,d:1}))]}); }
+  if (pl && pl.rows.length) DT($("#st-plfs"),{rows:pl.rows,searchIdx:[0],search:"Search state",pageSize:40,cols:[{label:"State",i:0},...pl.indicators.map((x,k)=>({label:x,i:k+1,num:true,d:1}))]});
+  if (as){ const fm=v=>v==null?"–":nf(v,0); DT($("#st-asi"),{rows:as.by_industry,searchIdx:[0],search:"Search industry",sortBy:3,pageSize:20,cols:[{label:"Industry (NIC 2-digit)",i:0},...as.indicators.map((x,k)=>({label:x,i:k+1,num:true,fmt:fm}))]});
+    DT($("#st-asi2"),{rows:as.by_state,searchIdx:[0],search:"Search state",sortBy:3,pageSize:20,cols:[{label:"State",i:0},...as.indicators.map((x,k)=>({label:x,i:k+1,num:true,fmt:fm}))]}); }
+}
+
+/* ================= WAREHOUSE ================= */
+async function viewWarehouse(){
+  const el=$("#v-warehouse"); loading(el); const W=await db("warehouse");
+  const fmtB=b=>b>1e9?(b/1e9).toFixed(2)+" GB":(b/1e6).toFixed(1)+" MB";
+  el.innerHTML=`<div class="pagehead"><span class="eyebrow">Warehouse · data dictionary</span><h1>${(W.total_rows/1e6).toFixed(1)} million rows, ${(W.total_cells/1e6).toFixed(0)} million values in ${W.tables.length} tables</h1>
+    <p>The full PRISM India warehouse lives in Parquet files queried with DuckDB (<code>${esc(W.path)}</code>). The website shows derived views; every number on it can be traced back to these tables and from there to the publisher's file.</p></div>
+    ${statsRow([[(W.total_rows/1e6).toFixed(1)+"M","rows"],[(W.total_cells/1e6).toFixed(0)+"M","values (rows × columns)"],[W.tables.length,"tables"],[fmtB(W.tables.reduce((a,t)=>a+t.bytes,0)),"compressed on disk"]])}
+    <div class="sec"><h2>Tables</h2><div class="tablewrap"><table><thead><tr><th>Table</th><th>Description</th><th class="r">Rows</th><th class="r">Columns</th><th>Coverage</th><th class="r">Size</th><th>Source</th></tr></thead><tbody>
+    ${W.tables.sort((a,b)=>b.rows-a.rows).map(t=>`<tr class="click" data-t="${esc(t.table)}" tabindex="0"><td><b style="font-weight:500">${esc(t.table)}</b></td><td>${esc(t.description)}</td><td class="r">${t.rows.toLocaleString("en-IN")}</td><td class="r">${t.columns.length}</td><td>${t.from_?esc(String(t.from_).slice(0,10))+" → "+esc(String(t.to).slice(0,10)):"–"}</td><td class="r">${fmtB(t.bytes)}</td><td>${t.source?ext(t.source,"source"):""}</td></tr>`).join("")}
+    </tbody></table></div></div><div id="wh-detail"></div>`;
+  const show=name=>{ const t=W.tables.find(x=>x.table===name); $("#wh-detail").innerHTML = sec(`${t.table}: schema and sample rows`, `<div class="grid2"><div>${table(["Column","Type"], t.columns.map(c=>[esc(c[0]),esc(c[1])]))}</div><div>${table(t.columns.map(c=>c[0]).slice(0,8), t.sample.map(r=>r.slice(0,8).map(v=>esc(v??"–"))))}</div></div>${srcLine(`Query locally: <code>duckdb -c "select * from read_parquet('warehouse/${esc(t.table)}/*.parquet') limit 10"</code>`)}`); $("#wh-detail").scrollIntoView(); };
+  el.querySelectorAll("tr[data-t]").forEach(tr=>{ tr.onclick=()=>show(tr.dataset.t); tr.onkeydown=e=>{ if(e.key==="Enter") show(tr.dataset.t); }; });
+}
+
+/* ================= BSE (inside markets) + MACRO/ALT extensions ================= */
+async function longrunBlock(container){
+  const LR=await db("longrun").catch(()=>null); if(!LR){ container.innerHTML=""; return; }
+  container.innerHTML = sec(`Long-run returns: ${LR.rows.length.toLocaleString("en-IN")} stocks, ${LR.years} years of corporate-action-adjusted prices`, `<div id="lr-t"></div>`+srcLine(`Source: ${esc(LR.source)}. ${esc(LR.method)}`));
+  DT($("#lr-t"),{rows:LR.rows,searchIdx:[0,1],search:"Search symbol",sortBy:6,pageSize:20,onRow:k=>location.hash="stock-"+k,
+    filters:[{label:"Universe",options:[["n50","NIFTY 50"],["n500","NIFTY 500"]],test:(r,v)=>v==="n50"?r[2]===1:r[3]===1}],
+    cols:[{label:"Symbol",i:0,fmt:v=>`<a href="#stock-${esc(v)}">${esc(v)}</a>`},{label:"Industry",i:1},{label:"Adj. close",i:4,num:true,d:2},{label:"1Y %",i:5,num:true,sign:true},{label:"3Y CAGR %",i:6,num:true,sign:true},{label:"5Y CAGR %",i:7,num:true,sign:true},{label:"10Y CAGR %",i:8,num:true,sign:true},{label:"Max drawdown %",i:9,num:true,sign:true},{label:"Vol 1Y %",i:10,num:true,d:1},{label:"Beta vs Nifty 50",i:11,num:true,d:2},{label:"History from",i:12}]});
+}
+async function bseBlock(container){
+  const B=await db("bse").catch(()=>null); if(!B){ container.innerHTML=""; return; }
+  container.innerHTML = sec(`BSE universe: ${B.securities.toLocaleString("en-IN")} securities, ${(B.rows_total/1e6).toFixed(2)}M rows`, `<div id="b-scr"></div>`+srcLine(`Source: ${esc(B.source)}. Last session ${dS(B.last_date)}. "BSE only" = ISIN not traded on NSE in the last 30 days. Returns are unadjusted price returns.`));
+  DT($("#b-scr"),{rows:B.rows,searchIdx:[1,2],search:"Search BSE symbol or name",sortBy:7,pageSize:20,
+    filters:[{label:"Group",options:B.groups.map(g=>[g[0],`${g[0]} (${g[1]})`]),test:(r,v)=>r[3]===v},{label:"Listing",options:[["1","BSE only"],["0","Also on NSE"]],test:(r,v)=>String(r[8])===v}],
+    cols:[{label:"Code",i:0},{label:"Symbol",i:1},{label:"Name",i:2},{label:"Group",i:3},{label:"Close",i:4,num:true,d:2},{label:"1M %",i:6,num:true,sign:true},{label:"1Y %",i:5,num:true,sign:true},{label:"Value ₹cr/day",i:7,num:true,d:3},{label:"BSE only",i:8,fmt:v=>v?"Yes":""}]});
+}
+async function wbBlock(container){
+  const W=await db("wb").catch(()=>null); if(!W){ return; }
+  container.innerHTML = sec(`All ${W.indicators.toLocaleString("en-IN")} World Bank indicators for India (${W.datapoints.toLocaleString("en-IN")} data points)`, `<div id="wb-all"></div>`+srcLine(`Source: ${esc(W.source)}. Sparkline = last 30 available years.`));
+  const spk=v=>{ const xs=v.filter(x=>x!=null); if(xs.length<2) return ""; const lo=Math.min(...xs),hi=Math.max(...xs),rg=hi-lo||1; return `<svg viewBox="0 0 80 20" width="80" height="20" aria-hidden="true"><path d="${v.map((x,i)=>x==null?"":`${i&&v[i-1]!=null?"L":"M"}${(i*79/(v.length-1)).toFixed(1)},${(19-(x-lo)/rg*18).toFixed(1)}`).join("")}" fill="none" stroke="#2251FF" stroke-width="1.5"/></svg>`; };
+  DT($("#wb-all"),{rows:W.rows,searchIdx:[0,1,2],search:"Search 1,400 indicators (e.g. electricity, tariff, debt)",pageSize:20,sortBy:3,
+    cols:[{label:"Indicator",i:1,fmt:(v,r)=>`${esc(v)}<span class="sub">${esc(r[0])}</span>`},{label:"Latest",i:4,num:true,fmt:v=>v==null?"–":Math.abs(v)>=1e9?nf(v/1e9,2)+" bn":Math.abs(v)>=1e6?nf(v/1e6,2)+" mn":nf(v,2)},{label:"Year",i:3,num:true,d:0},{label:"Years of data",i:5,num:true,d:0},{label:"Trend",i:6,fmt:v=>spk(v)},{label:"Source",i:2,fmt:v=>`<span class="small">${esc(v)}</span>`}]});
+}
+async function cpiItemsBlock(container){
+  const MI=await db("micro").catch(()=>null); const c=MI?.cpi_items; if(!c) return;
+  container.innerHTML = sec(`CPI by item: ${c.items} items, last 13 months (All India, base 2012)`, `<div id="cpi-it"></div>`+srcLine(`Source: ${esc(c.source)}. ${c.total_rows.toLocaleString("en-IN")} item-months in the warehouse. % y/y.`));
+  DT($("#cpi-it"),{rows:c.rows,searchIdx:[0],search:"Search item",pageSize:20,sortBy:c.months.length,cols:[{label:"Item",i:0},...c.months.map((m,k)=>({label:mL(m),i:k+1,num:true,sign:true,d:1}))]});
+  if (MI.wpi_items){ const w=MI.wpi_items; container.insertAdjacentHTML("beforeend", sec(`WPI by item, ${mL(w.month)} (base 2011-12)`, `<div id="wpi-it"></div>`+srcLine(`Source: ${esc(w.source)}. ${w.total_rows.toLocaleString("en-IN")} rows in the warehouse.`)));
+    DT($("#wpi-it"),{rows:w.rows,searchIdx:[0,1,2],search:"Search WPI item",pageSize:20,sortBy:4,cols:[{label:"Major group",i:0},{label:"Group",i:1},{label:"Item",i:2},{label:"Index",i:3,num:true,d:1},{label:"y/y %",i:4,num:true,sign:true,d:1}]}); }
+}
+async function alt2Block(container){
+  const A2=await db("alt2").catch(()=>null); if(!A2) return;
+  let h="";
+  if (A2.attention) h += sec(`Verified attention: ${A2.attention.rows.length} listed companies (${A2.attention.total_rows.toLocaleString("en-IN")} daily page views)`, `<div id="a2-att"></div>`+srcLine(esc(A2.attention.source)));
+  if (A2.apps) h += sec(`App Store India by genre, ${dS(A2.apps.date)} (${A2.apps.rows.length.toLocaleString("en-IN")} ranked entries)`, `<div id="a2-apps"></div>`+srcLine(esc(A2.apps.source)));
+  container.innerHTML=h;
+  if (A2.attention) DT($("#a2-att"),{rows:A2.attention.rows,searchIdx:[0,1,2],search:"Search company",sortBy:6,pageSize:20,onRow:k=>k&&k!=="null"&&(location.hash="stock-"+k),key:0,
+    cols:[{label:"NSE",i:0,fmt:v=>v?`<a href="#stock-${esc(v)}">${esc(v)}</a>`:"–"},{label:"Company",i:1},{label:"Article",i:2,fmt:v=>ext("https://en.wikipedia.org/wiki/"+encodeURIComponent(String(v).replace(/ /g,"_")),esc(v))},{label:"Views/day 7d",i:4,num:true,d:0},{label:"Views/day 1y",i:5,num:true,d:0},{label:"z-score",i:6,num:true,sign:true,d:2},{label:"Verified by",i:3,fmt:v=>`<span class="small">${esc(v)}</span>`}]});
+  if (A2.apps){ const genres=[...new Set(A2.apps.rows.map(r=>r[1]))];
+    DT($("#a2-apps"),{rows:A2.apps.rows,searchIdx:[3,4],search:"Search app or developer",pageSize:20,
+      filters:[{label:"Chart",options:[["topfree","Top free"],["topgrossing","Top grossing"]],def:"topgrossing",noAll:true,test:(r,v)=>r[0]===v},{label:"Genre",options:genres.map(g=>[g,g]),def:"Finance",noAll:true,test:(r,v)=>r[1]===v}],
+      cols:[{label:"Rank",i:2,num:true,d:0},{label:"App",i:3},{label:"Developer",i:4},{label:"Category",i:5}]}); }
+}
+
+/* ---------------- router ---------------- */
+const VIEWS = {home:viewHome, research:viewResearch, markets:viewMarkets, derivs:viewDerivs, funds:viewFunds, sectors:viewSectors, macro:viewMacro, states:viewStates, monsoon:viewMonsoon, alt:viewAlt, warehouse:viewWarehouse, models:viewModels, fabmap:viewFab, data:viewData, method:viewMethod};
+function go(h){ location.hash = h; }
+function route(){
+  const h = location.hash.slice(1) || "home";
+  let v = h, arg = null;
+  if (h.startsWith("note-")) { v="note"; arg=h.slice(5); }
+  else if (h.startsWith("model-")) { v="model"; arg=h.slice(6); }
+  else if (h.startsWith("asset-")) { v="asset"; arg=h.slice(6); }
+  else if (h.startsWith("stock-")) { v="stock"; arg=h.slice(6); }
+  else if (!VIEWS[h]) v = "home";
+  document.querySelectorAll(".view").forEach(s=>s.hidden = s.id !== "v-"+v);
+  const nav = {note:"research", model:"models", asset:"data", stock:"markets"}[v] || v;
+  document.querySelectorAll("nav.main a").forEach(a=>a.setAttribute("aria-current", a.dataset.nav===nav ? "page" : "false"));
+  Promise.resolve(({note:()=>viewNote(arg), model:()=>viewModel(arg), asset:()=>viewAsset(arg), stock:()=>viewStock(arg)}[v] || VIEWS[v])()).catch(err=>{ const el=document.querySelector(".view:not([hidden])"); if (el) el.innerHTML = `<p class="empty">This database did not load (${esc(err.message)}). Serve the folder over HTTP and reload.</p>`; });
+  scrollTo(0,0);
+}
+addEventListener("hashchange", route);
+route();
+})();
+</script>

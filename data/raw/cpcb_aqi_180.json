@@ -1,0 +1,226 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 571,
+    "count": 10,
+    "limit": "10",
+    "offset": "180",
+    "records": [
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "Bollaram Industrial Area, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.518",
+            "longitude": "78.383",
+            "pollutant_id": "PM2.5",
+            "min_value": "35",
+            "max_value": "81",
+            "avg_value": "61"
+        },
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "ICRISAT Patancheru, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.5184",
+            "longitude": "78.278777",
+            "pollutant_id": "PM2.5",
+            "min_value": "31",
+            "max_value": "67",
+            "avg_value": "44"
+        },
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "Central University, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.460103",
+            "longitude": "78.334361",
+            "pollutant_id": "PM2.5",
+            "min_value": "31",
+            "max_value": "51",
+            "avg_value": "40"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Firozabad",
+            "station": "Nagla Bhau, Firozabad - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "27.168897",
+            "longitude": "78.37696",
+            "pollutant_id": "PM2.5",
+            "min_value": "4",
+            "max_value": "235",
+            "avg_value": "146"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Firozabad",
+            "station": "Vibhab Nagar, Firozabad - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "27.1594",
+            "longitude": "78.3953",
+            "pollutant_id": "PM2.5",
+            "min_value": "75",
+            "max_value": "155",
+            "avg_value": "120"
+        },
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "IDA Pashamylaram, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.5316895",
+            "longitude": "78.218939",
+            "pollutant_id": "PM2.5",
+            "min_value": "27",
+            "max_value": "61",
+            "avg_value": "41"
+        },
+        {
+            "country": "India",
+            "state": "Telangana",
+            "city": "Hyderabad",
+            "station": "ECIL Kapra, Hyderabad - TSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.470431",
+            "longitude": "78.566959",
+            "pollutant_id": "PM2.5",
+            "min_value": "52",
+            "max_value": "52",
+            "avg_value": "52"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Meerut",
+            "station": "MIET College, Meerut - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.972677",
+            "longitude": "77.641018",
+            "pollutant_id": "PM2.5",
+            "min_value": "38",
+            "max_value": "271",
+            "avg_value": "121"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Moradabad",
+            "station": "Transport Nagar, Moradabad - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.802625",
+            "longitude": "78.753728",
+            "pollutant_id": "PM2.5",
+            "min_value": "54",
+            "max_value": "170",
+            "avg_value": "101"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Moradabad",
+            "station": "Jigar Colony, Moradabad - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "28.856664",
+            "longitude": "78.772638",
+            "pollutant_id": "PM2.5",
+            "min_value": "53",
+            "max_value": "184",
+            "avg_value": "93"
+        }
+    ]
+}

@@ -1,0 +1,4925 @@
+{
+ "generated_at": "2026-12-18T15:38:27Z",
+ "series": {
+  "cpi": {
+   "title": "CPI headline inflation (All India, Combined)",
+   "unit": "% y/y",
+   "frequency": "Monthly",
+   "note": "CPI base 2012=100, General index. MoSPI's API serves the 2012-base series; the newer base-year series is published on mospi.gov.in.",
+   "source": "National Statistics Office, MoSPI",
+   "source_url": "https://esankhyiki.mospi.gov.in/macroindicators?product=cpi",
+   "api_url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2021%2C2022%2C2023%2C2024%2C2025%2C2026&state_code=99&sector_code=3&group_code=0&Format=JSON",
+   "retrieved_at": "2026-12-18T15:38:27Z",
+   "points": [
+    {
+     "t": "2021-01",
+     "v": 4.06,
+     "index": 156.3
+    },
+    {
+     "t": "2021-02",
+     "v": 5.03,
+     "index": 156.6
+    },
+    {
+     "t": "2021-03",
+     "v": 5.52,
+     "index": 156.8
+    },
+    {
+     "t": "2021-04",
+     "v": 4.23,
+     "index": 157.8
+    },
+    {
+     "t": "2021-05",
+     "v": 6.3,
+     "index": 160.4
+    },
+    {
+     "t": "2021-06",
+     "v": 6.26,
+     "index": 161.3
+    },
+    {
+     "t": "2021-07",
+     "v": 5.59,
+     "index": 162.5
+    },
+    {
+     "t": "2021-08",
+     "v": 5.3,
+     "index": 162.9
+    },
+    {
+     "t": "2021-09",
+     "v": 4.35,
+     "index": 163.2
+    },
+    {
+     "t": "2021-10",
+     "v": 4.48,
+     "index": 165.5
+    },
+    {
+     "t": "2021-11",
+     "v": 4.91,
+     "index": 166.7
+    },
+    {
+     "t": "2021-12",
+     "v": 5.66,
+     "index": 166.2
+    },
+    {
+     "t": "2022-01",
+     "v": 6.01,
+     "index": 165.7
+    },
+    {
+     "t": "2022-02",
+     "v": 6.07,
+     "index": 166.1
+    },
+    {
+     "t": "2022-03",
+     "v": 6.95,
+     "index": 167.7
+    },
+    {
+     "t": "2022-04",
+     "v": 7.79,
+     "index": 170.1
+    },
+    {
+     "t": "2022-05",
+     "v": 7.04,
+     "index": 171.7
+    },
+    {
+     "t": "2022-06",
+     "v": 7.01,
+     "index": 172.6
+    },
+    {
+     "t": "2022-07",
+     "v": 6.71,
+     "index": 173.4
+    },
+    {
+     "t": "2022-08",
+     "v": 7.0,
+     "index": 174.3
+    },
+    {
+     "t": "2022-09",
+     "v": 7.41,
+     "index": 175.3
+    },
+    {
+     "t": "2022-10",
+     "v": 6.77,
+     "index": 176.7
+    },
+    {
+     "t": "2022-11",
+     "v": 5.88,
+     "index": 176.5
+    },
+    {
+     "t": "2022-12",
+     "v": 5.72,
+     "index": 175.7
+    },
+    {
+     "t": "2023-01",
+     "v": 6.52,
+     "index": 176.5
+    },
+    {
+     "t": "2023-02",
+     "v": 6.44,
+     "index": 176.8
+    },
+    {
+     "t": "2023-03",
+     "v": 5.66,
+     "index": 177.2
+    },
+    {
+     "t": "2023-04",
+     "v": 4.7,
+     "index": 178.1
+    },
+    {
+     "t": "2023-05",
+     "v": 4.31,
+     "index": 179.1
+    },
+    {
+     "t": "2023-06",
+     "v": 4.87,
+     "index": 181.0
+    },
+    {
+     "t": "2023-07",
+     "v": 7.44,
+     "index": 186.3
+    },
+    {
+     "t": "2023-08",
+     "v": 6.83,
+     "index": 186.2
+    },
+    {
+     "t": "2023-09",
+     "v": 5.02,
+     "index": 184.1
+    },
+    {
+     "t": "2023-10",
+     "v": 4.87,
+     "index": 185.3
+    },
+    {
+     "t": "2023-11",
+     "v": 5.55,
+     "index": 186.3
+    },
+    {
+     "t": "2023-12",
+     "v": 5.69,
+     "index": 185.7
+    },
+    {
+     "t": "2024-01",
+     "v": 5.1,
+     "index": 185.5
+    },
+    {
+     "t": "2024-02",
+     "v": 5.09,
+     "index": 185.8
+    },
+    {
+     "t": "2024-03",
+     "v": 4.85,
+     "index": 185.8
+    },
+    {
+     "t": "2024-04",
+     "v": 4.83,
+     "index": 186.7
+    },
+    {
+     "t": "2024-05",
+     "v": 4.8,
+     "index": 187.7
+    },
+    {
+     "t": "2024-06",
+     "v": 5.08,
+     "index": 190.2
+    },
+    {
+     "t": "2024-07",
+     "v": 3.6,
+     "index": 193.0
+    },
+    {
+     "t": "2024-08",
+     "v": 3.65,
+     "index": 193.0
+    },
+    {
+     "t": "2024-09",
+     "v": 5.49,
+     "index": 194.2
+    },
+    {
+     "t": "2024-10",
+     "v": 6.21,
+     "index": 196.8
+    },
+    {
+     "t": "2024-11",
+     "v": 5.48,
+     "index": 196.5
+    },
+    {
+     "t": "2024-12",
+     "v": 5.22,
+     "index": 195.4
+    },
+    {
+     "t": "2025-01",
+     "v": 4.26,
+     "index": 193.4
+    },
+    {
+     "t": "2025-02",
+     "v": 3.61,
+     "index": 192.5
+    },
+    {
+     "t": "2025-03",
+     "v": 3.34,
+     "index": 192.0
+    },
+    {
+     "t": "2025-04",
+     "v": 3.16,
+     "index": 192.6
+    },
+    {
+     "t": "2025-05",
+     "v": 2.82,
+     "index": 193.0
+    },
+    {
+     "t": "2025-06",
+     "v": 2.1,
+     "index": 194.2
+    },
+    {
+     "t": "2025-07",
+     "v": 1.61,
+     "index": 196.1
+    },
+    {
+     "t": "2025-08",
+     "v": 2.07,
+     "index": 197.0
+    },
+    {
+     "t": "2025-09",
+     "v": 1.44,
+     "index": 197.0
+    },
+    {
+     "t": "2025-10",
+     "v": 0.25,
+     "index": 197.3
+    },
+    {
+     "t": "2025-11",
+     "v": 0.71,
+     "index": 197.9
+    },
+    {
+     "t": "2025-12",
+     "v": 1.33,
+     "index": 198.0
+    }
+   ]
+  },
+  "iip": {
+   "title": "Index of Industrial Production – General",
+   "unit": "% y/y",
+   "frequency": "Monthly",
+   "note": "IIP base 2011-12=100.",
+   "source": "National Statistics Office, MoSPI",
+   "source_url": "https://esankhyiki.mospi.gov.in/macroindicators?product=iip",
+   "api_url": "https://api.mospi.gov.in/api/iip/getIIPMonthly?base_year=2011-12&year=2021%2C2022%2C2023%2C2024%2C2025%2C2026&type=General&Format=JSON",
+   "retrieved_at": "2026-12-18T15:38:27Z",
+   "points": [
+    {
+     "t": "2021-01",
+     "v": -0.6,
+     "index": 136.6
+    },
+    {
+     "t": "2021-02",
+     "v": -3.2,
+     "index": 129.9
+    },
+    {
+     "t": "2021-03",
+     "v": 24.2,
+     "index": 145.6
+    },
+    {
+     "t": "2021-05",
+     "v": 27.6,
+     "index": 115.1
+    },
+    {
+     "t": "2021-06",
+     "v": 13.8,
+     "index": 122.8
+    },
+    {
+     "t": "2021-07",
+     "v": 11.5,
+     "index": 131.5
+    },
+    {
+     "t": "2021-08",
+     "v": 13.0,
+     "index": 132.4
+    },
+    {
+     "t": "2021-09",
+     "v": 4.4,
+     "index": 129.5
+    },
+    {
+     "t": "2021-10",
+     "v": 4.2,
+     "index": 135.0
+    },
+    {
+     "t": "2021-11",
+     "v": 1.0,
+     "index": 128.0
+    },
+    {
+     "t": "2021-12",
+     "v": 1.0,
+     "index": 138.8
+    },
+    {
+     "t": "2022-01",
+     "v": 2.0,
+     "index": 139.3
+    },
+    {
+     "t": "2022-02",
+     "v": 1.2,
+     "index": 131.4
+    },
+    {
+     "t": "2022-03",
+     "v": 2.2,
+     "index": 148.8
+    },
+    {
+     "t": "2022-04",
+     "v": 6.7,
+     "index": 134.5
+    },
+    {
+     "t": "2022-05",
+     "v": 19.7,
+     "index": 137.8
+    },
+    {
+     "t": "2022-06",
+     "v": 12.6,
+     "index": 138.3
+    },
+    {
+     "t": "2022-07",
+     "v": 2.2,
+     "index": 134.4
+    },
+    {
+     "t": "2022-08",
+     "v": -0.7,
+     "index": 131.5
+    },
+    {
+     "t": "2022-09",
+     "v": 3.3,
+     "index": 133.8
+    },
+    {
+     "t": "2022-10",
+     "v": -4.1,
+     "index": 129.5
+    },
+    {
+     "t": "2022-11",
+     "v": 7.6,
+     "index": 137.7
+    },
+    {
+     "t": "2022-12",
+     "v": 5.1,
+     "index": 145.9
+    },
+    {
+     "t": "2023-01",
+     "v": 5.8,
+     "index": 147.4
+    },
+    {
+     "t": "2023-02",
+     "v": 6.0,
+     "index": 139.3
+    },
+    {
+     "t": "2023-03",
+     "v": 1.9,
+     "index": 151.7
+    },
+    {
+     "t": "2023-04",
+     "v": 4.6,
+     "index": 140.7
+    },
+    {
+     "t": "2023-05",
+     "v": 5.7,
+     "index": 145.6
+    },
+    {
+     "t": "2023-06",
+     "v": 4.0,
+     "index": 143.9
+    },
+    {
+     "t": "2023-07",
+     "v": 6.2,
+     "index": 142.7
+    },
+    {
+     "t": "2023-08",
+     "v": 10.9,
+     "index": 145.8
+    },
+    {
+     "t": "2023-09",
+     "v": 6.4,
+     "index": 142.3
+    },
+    {
+     "t": "2023-10",
+     "v": 11.9,
+     "index": 144.9
+    },
+    {
+     "t": "2023-11",
+     "v": 2.5,
+     "index": 141.1
+    },
+    {
+     "t": "2023-12",
+     "v": 4.4,
+     "index": 152.3
+    },
+    {
+     "t": "2024-01",
+     "v": 4.2,
+     "index": 153.6
+    },
+    {
+     "t": "2024-02",
+     "v": 5.6,
+     "index": 147.1
+    },
+    {
+     "t": "2024-03",
+     "v": 5.5,
+     "index": 160.0
+    },
+    {
+     "t": "2024-04",
+     "v": 5.2,
+     "index": 148.0
+    },
+    {
+     "t": "2024-05",
+     "v": 6.3,
+     "index": 154.7
+    },
+    {
+     "t": "2024-06",
+     "v": 4.9,
+     "index": 151.0
+    },
+    {
+     "t": "2024-07",
+     "v": 5.0,
+     "index": 149.8
+    },
+    {
+     "t": "2024-08",
+     "v": 0.0,
+     "index": 145.8
+    },
+    {
+     "t": "2024-09",
+     "v": 3.2,
+     "index": 146.9
+    },
+    {
+     "t": "2024-10",
+     "v": 3.7,
+     "index": 150.3
+    },
+    {
+     "t": "2024-11",
+     "v": 5.0,
+     "index": 148.1
+    },
+    {
+     "t": "2024-12",
+     "v": 3.7,
+     "index": 158.0
+    },
+    {
+     "t": "2025-01",
+     "v": 5.2,
+     "index": 161.6
+    },
+    {
+     "t": "2025-02",
+     "v": 2.7,
+     "index": 151.1
+    },
+    {
+     "t": "2025-03",
+     "v": 3.9,
+     "index": 166.3
+    },
+    {
+     "t": "2025-04",
+     "v": 2.6,
+     "index": 151.8
+    },
+    {
+     "t": "2025-05",
+     "v": 1.9,
+     "index": 157.6
+    },
+    {
+     "t": "2025-06",
+     "v": 1.5,
+     "index": 153.3
+    },
+    {
+     "t": "2025-07",
+     "v": 4.3,
+     "index": 156.2
+    },
+    {
+     "t": "2025-08",
+     "v": 4.0,
+     "index": 151.7
+    },
+    {
+     "t": "2025-09",
+     "v": 4.6,
+     "index": 153.7
+    },
+    {
+     "t": "2025-10",
+     "v": 0.5,
+     "index": 151.1
+    },
+    {
+     "t": "2025-11",
+     "v": 7.2,
+     "index": 158.7
+    },
+    {
+     "t": "2025-12",
+     "v": 8.0,
+     "index": 170.7
+    },
+    {
+     "t": "2026-01",
+     "v": 5.1,
+     "index": 169.9
+    },
+    {
+     "t": "2026-02",
+     "v": 5.1,
+     "index": 158.8
+    },
+    {
+     "t": "2026-03",
+     "v": 4.1,
+     "index": 173.2
+    }
+   ]
+  },
+  "plfs": {
+   "title": "Unemployment rate, 15+ (CWS, All India)",
+   "unit": "%",
+   "frequency": "Monthly",
+   "note": "PLFS monthly bulletin, Current Weekly Status. Secondary line: urban youth (15–29).",
+   "source": "Periodic Labour Force Survey, MoSPI",
+   "source_url": "https://esankhyiki.mospi.gov.in/macroindicators?product=plfs",
+   "api_url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=3&frequency_code=3&year=2025%2C2026&state_code=99&Format=JSON",
+   "retrieved_at": "2026-12-18T15:38:27Z",
+   "points": [
+    {
+     "t": "2025-04",
+     "v": 5.1,
+     "youth_urban": 17.2
+    },
+    {
+     "t": "2025-05",
+     "v": 5.6,
+     "youth_urban": 17.9
+    },
+    {
+     "t": "2025-06",
+     "v": 5.6,
+     "youth_urban": 18.8
+    },
+    {
+     "t": "2025-07",
+     "v": 5.2,
+     "youth_urban": 19.0
+    },
+    {
+     "t": "2025-08",
+     "v": 5.1,
+     "youth_urban": 18.0
+    },
+    {
+     "t": "2025-09",
+     "v": 5.2,
+     "youth_urban": 18.5
+    },
+    {
+     "t": "2025-10",
+     "v": 5.2,
+     "youth_urban": 18.4
+    },
+    {
+     "t": "2025-11",
+     "v": 4.7,
+     "youth_urban": 17.8
+    },
+    {
+     "t": "2025-12",
+     "v": 4.8,
+     "youth_urban": 18.1
+    },
+    {
+     "t": "2026-01",
+     "v": 5.0,
+     "youth_urban": 18.6
+    },
+    {
+     "t": "2026-02",
+     "v": 4.9,
+     "youth_urban": 18.3
+    },
+    {
+     "t": "2026-03",
+     "v": 5.1,
+     "youth_urban": 18.4
+    },
+    {
+     "t": "2026-04",
+     "v": 5.2,
+     "youth_urban": 18.0
+    },
+    {
+     "t": "2026-05",
+     "v": 5.5,
+     "youth_urban": 17.5
+    },
+    {
+     "t": "2026-06",
+     "v": 5.5,
+     "youth_urban": 18.2
+    },
+    {
+     "t": "2026-07",
+     "v": 5.1,
+     "youth_urban": 18.6
+    },
+    {
+     "t": "2026-08",
+     "v": 5.0,
+     "youth_urban": 18.7
+    },
+    {
+     "t": "2026-09",
+     "v": 5.0,
+     "youth_urban": 19.0
+    },
+    {
+     "t": "2026-10",
+     "v": 4.9,
+     "youth_urban": 18.3
+    },
+    {
+     "t": "2026-11",
+     "v": 4.7,
+     "youth_urban": 16.9
+    }
+   ]
+  },
+  "gdp": {
+   "title": "Real GDP growth (quarterly)",
+   "unit": "% y/y",
+   "frequency": "Quarterly",
+   "note": "National Accounts, base 2022-23, constant prices. Labels are Indian fiscal years (Apr–Mar).",
+   "source": "National Accounts Statistics, MoSPI",
+   "source_url": "https://esankhyiki.mospi.gov.in/macroindicators?product=nas",
+   "api_url": "https://api.mospi.gov.in/api/nas/getNASData?series=Current&frequency_code=Quarterly&indicator_code=22&Format=JSON",
+   "retrieved_at": "2026-12-18T15:38:27Z",
+   "points": [
+    {
+     "t": "2023-24 Q1",
+     "v": 6.6,
+     "nominal": 10.5
+    },
+    {
+     "t": "2023-24 Q2",
+     "v": 7.5,
+     "nominal": 11.3
+    },
+    {
+     "t": "2023-24 Q3",
+     "v": 7.7,
+     "nominal": 11.1
+    },
+    {
+     "t": "2023-24 Q4",
+     "v": 7.4,
+     "nominal": 11.3
+    },
+    {
+     "t": "2024-25 Q1",
+     "v": 7.5,
+     "nominal": 10.4
+    },
+    {
+     "t": "2024-25 Q2",
+     "v": 7.3,
+     "nominal": 9.0
+    },
+    {
+     "t": "2024-25 Q3",
+     "v": 7.4,
+     "nominal": 9.7
+    },
+    {
+     "t": "2024-25 Q4",
+     "v": 6.6,
+     "nominal": 8.5
+    },
+    {
+     "t": "2025-26 Q1",
+     "v": 6.9,
+     "nominal": 8.1
+    },
+    {
+     "t": "2025-26 Q2",
+     "v": 8.1,
+     "nominal": 8.4
+    },
+    {
+     "t": "2025-26 Q3",
+     "v": 7.7,
+     "nominal": 8.7
+    },
+    {
+     "t": "2025-26 Q4",
+     "v": 8.6,
+     "nominal": 9.2
+    },
+    {
+     "t": "2026-27 Q1",
+     "v": 7.8,
+     "nominal": 10.3
+    },
+    {
+     "t": "2026-27 Q2",
+     "v": 7.9,
+     "nominal": 12.5
+    }
+   ]
+  },
+  "comtrade": {
+   "title": "India merchandise exports by partner, 2025",
+   "unit": "US$",
+   "frequency": "Annual",
+   "note": "As reported by India to UN Comtrade (HS, all commodities). Free preview endpoint; values in current US$.",
+   "source": "UN Comtrade",
+   "source_url": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=0&Reporters=699",
+   "api_url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699&period=2025&flowCode=X&cmdCode=TOTAL",
+   "retrieved_at": "2026-12-18T15:38:27Z",
+   "year": 2025,
+   "world_usd": 445769600047.189,
+   "rows": [
+    {
+     "partner": "USA",
+     "usd": 92570077496.315
+    },
+    {
+     "partner": "United Arab Emirates",
+     "usd": 38666438796.675
+    },
+    {
+     "partner": "Netherlands",
+     "usd": 19056821154.774
+    },
+    {
+     "partner": "China",
+     "usd": 18085971449.002
+    },
+    {
+     "partner": "United Kingdom",
+     "usd": 13768075173.801
+    },
+    {
+     "partner": "Germany",
+     "usd": 11252588219.045
+    },
+    {
+     "partner": "Bangladesh",
+     "usd": 11251040507.938
+    },
+    {
+     "partner": "Saudi Arabia",
+     "usd": 10790222950.009
+    },
+    {
+     "partner": "Singapore",
+     "usd": 10733328833.861
+    },
+    {
+     "partner": "Australia",
+     "usd": 7749854513.402
+    },
+    {
+     "partner": "Italy",
+     "usd": 7487664342.021
+    },
+    {
+     "partner": "Nepal",
+     "usd": 7450105545.464
+    },
+    {
+     "partner": "France",
+     "usd": 7294000791.568
+    },
+    {
+     "partner": "China, Hong Kong SAR",
+     "usd": 7213398436.487
+    },
+    {
+     "partner": "South Africa",
+     "usd": 6992319195.146
+    }
+   ]
+  },
+  "aqi": {
+   "title": "Real-time PM2.5 readings – CPCB monitoring stations",
+   "unit": "avg value as published (dataset: 'Real time Air Quality Index')",
+   "frequency": "Hourly",
+   "note": "Station-level PM2.5 avg/min/max values from CPCB's continuous monitoring network, exactly as published on data.gov.in. The publisher does not state units in the API; values are shown as-is.",
+   "source": "Central Pollution Control Board via Open Government Data Platform India",
+   "source_url": "https://www.data.gov.in/resource/real-time-air-quality-index-various-locations",
+   "api_url": "https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69?format=json&filters[pollutant_id]=PM2.5",
+   "scope": "15 major metros (Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Ahmedabad, Pune, Lucknow, Patna, Jaipur, Kanpur, Gurugram, Noida, Ghaziabad)",
+   "retrieved_at": "2026-12-18T15:41:44Z",
+   "rows": [
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Narela, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.822836",
+     "lon": "77.101981",
+     "mn": "65",
+     "mx": "351",
+     "avg": 251.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Ashok Vihar, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.695381",
+     "lon": "77.181665",
+     "mn": "68",
+     "mx": "378",
+     "avg": 279.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Uttam Nagar, Delhi-DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.6375265",
+     "lon": "77.0571176",
+     "mn": "NA",
+     "mx": "NA",
+     "avg": null
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Okhla Phase-2, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.530785",
+     "lon": "77.271255",
+     "mn": "88",
+     "mx": "358",
+     "avg": 270.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Mandir Marg, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.636429",
+     "lon": "77.201067",
+     "mn": "73",
+     "mx": "400",
+     "avg": 263.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Aya Nagar, Delhi - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.4706914",
+     "lon": "77.1099364",
+     "mn": "52",
+     "mx": "347",
+     "avg": 245.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Tikri Kalan, Delhi-DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.67518",
+     "lon": "76.980506",
+     "mn": "97",
+     "mx": "460",
+     "avg": 231.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Ghummanhera, Delhi-DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.534762",
+     "lon": "76.91609",
+     "mn": "56",
+     "mx": "295",
+     "avg": 225.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "R K Puram, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.563262",
+     "lon": "77.186937",
+     "mn": "97",
+     "mx": "363",
+     "avg": 280.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "CRRI Mathura Road, Delhi - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.5512005",
+     "lon": "77.2735737",
+     "mn": "72",
+     "mx": "339",
+     "avg": 222.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Sri Aurobindo Marg, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.531346",
+     "lon": "77.190156",
+     "mn": "80",
+     "mx": "347",
+     "avg": 259.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Sonia Vihar, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.710508",
+     "lon": "77.249485",
+     "mn": "77",
+     "mx": "395",
+     "avg": 267.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "IHBAS, Dilshad Garden, Delhi - CPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.6811736",
+     "lon": "77.3025234",
+     "mn": "71",
+     "mx": "254",
+     "avg": 131.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Major Dhyan Chand National Stadium, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.611281",
+     "lon": "77.237738",
+     "mn": "48",
+     "mx": "374",
+     "avg": 250.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Bawana, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.7762",
+     "lon": "77.051074",
+     "mn": "68",
+     "mx": "433",
+     "avg": 279.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Wazirpur, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.699793",
+     "lon": "77.165453",
+     "mn": "75",
+     "mx": "376",
+     "avg": 280.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Cantonment Area, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.594169",
+     "lon": "77.1251",
+     "mn": "43",
+     "mx": "314",
+     "avg": 223.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "IIT Delhi, Delhi - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.54246",
+     "lon": "77.191651",
+     "mn": "65",
+     "mx": "334",
+     "avg": 232.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Dr. Karni Singh Shooting Range, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.498571",
+     "lon": "77.26484",
+     "mn": "78",
+     "mx": "378",
+     "avg": 263.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Nangloi, Delhi-DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.6835525",
+     "lon": "77.0742812",
+     "mn": "60",
+     "mx": "304",
+     "avg": 203.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Badarpur, Delhi-DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.513305",
+     "lon": "77.32634",
+     "mn": "61",
+     "mx": "254",
+     "avg": 175.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "North Campus, DU, Delhi - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.689924",
+     "lon": "77.214261",
+     "mn": "45",
+     "mx": "341",
+     "avg": 204.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Pusa, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.636818",
+     "lon": "77.173597",
+     "mn": "88",
+     "mx": "437",
+     "avg": 300.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Rohini, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.732528",
+     "lon": "77.11992",
+     "mn": "67",
+     "mx": "365",
+     "avg": 276.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Chandni Chowk, Delhi - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.656756",
+     "lon": "77.227234",
+     "mn": "83",
+     "mx": "302",
+     "avg": 201.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Alipur, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.815329",
+     "lon": "77.15301",
+     "mn": "52",
+     "mx": "424",
+     "avg": 235.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "NSUT Jaffarpur, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.594004",
+     "lon": "76.909423",
+     "mn": "35",
+     "mx": "318",
+     "avg": 225.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Patparganj, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.623763",
+     "lon": "77.287209",
+     "mn": "63",
+     "mx": "380",
+     "avg": 261.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Pusa, Delhi - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.63611",
+     "lon": "77.173332",
+     "mn": "62",
+     "mx": "342",
+     "avg": 197.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Maidan Garhi, Delhi-DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.475672",
+     "lon": "77.213538",
+     "mn": "51",
+     "mx": "303",
+     "avg": 189.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "JNU, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.540721",
+     "lon": "77.168544",
+     "mn": "23",
+     "mx": "308",
+     "avg": 194.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Anand Vihar, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.647622",
+     "lon": "77.315809",
+     "mn": "10",
+     "mx": "317",
+     "avg": 176.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "NIH Narela, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.858447",
+     "lon": "77.095248",
+     "mn": "44",
+     "mx": "305",
+     "avg": 190.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Shadipur, Delhi - CPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.6514781",
+     "lon": "77.1473105",
+     "mn": "82",
+     "mx": "337",
+     "avg": 216.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Punjabi Bagh, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.674045",
+     "lon": "77.131023",
+     "mn": "52",
+     "mx": "407",
+     "avg": 303.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "IMD Lodhi Road, Delhi - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.595528",
+     "lon": "77.225749",
+     "mn": "56",
+     "mx": "240",
+     "avg": 125.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Dwarka-Sector 8, Delhi - DPCC ",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.5710274",
+     "lon": "77.0719006",
+     "mn": "98",
+     "mx": "365",
+     "avg": 284.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "DTU, Delhi - CPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.7500499",
+     "lon": "77.1112615",
+     "mn": "49",
+     "mx": "421",
+     "avg": 269.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "NSIT Dwarka, Delhi - CPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.60909",
+     "lon": "77.0325413",
+     "mn": "115",
+     "mx": "500",
+     "avg": 178.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Talkatora Garden, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.62181",
+     "lon": "77.1944633",
+     "mn": "30",
+     "mx": "337",
+     "avg": 223.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Jharoda Kalan, Delhi-DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.645274",
+     "lon": "76.956375",
+     "mn": "150",
+     "mx": "329",
+     "avg": 267.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Sirifort, Delhi - CPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.5504249",
+     "lon": "77.2159377",
+     "mn": "97",
+     "mx": "357",
+     "avg": 282.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Karala, Delhi-DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.7313303",
+     "lon": "77.0402585",
+     "mn": "57",
+     "mx": "340",
+     "avg": 179.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Vivek Vihar, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.672342",
+     "lon": "77.31526",
+     "mn": "82",
+     "mx": "373",
+     "avg": 267.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Jawaharlal Nehru Stadium, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.58028",
+     "lon": "77.233829",
+     "mn": "95",
+     "mx": "390",
+     "avg": 288.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Jahangirpuri, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.73282",
+     "lon": "77.170633",
+     "mn": "77",
+     "mx": "414",
+     "avg": 284.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Nehru Nagar, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.56789",
+     "lon": "77.250515",
+     "mn": "120",
+     "mx": "493",
+     "avg": 316.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "IGI Airport (T3), Delhi - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.5627763",
+     "lon": "77.1180053",
+     "mn": "50",
+     "mx": "323",
+     "avg": 186.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Burari, Delhi-DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.769667",
+     "lon": "77.206805",
+     "mn": "NA",
+     "mx": "NA",
+     "avg": null
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Chhawla, Delhi-DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.553573",
+     "lon": "76.993845",
+     "mn": "89",
+     "mx": "296",
+     "avg": 191.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Lodhi Road, Delhi - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.588333",
+     "lon": "77.221667",
+     "mn": "49",
+     "mx": "253",
+     "avg": 142.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Chhawla, Delhi-DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.553573",
+     "lon": "76.993845",
+     "mn": "89",
+     "mx": "296",
+     "avg": 191.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Vasundhara Enclave, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.603699",
+     "lon": "77.321644",
+     "mn": "NA",
+     "mx": "NA",
+     "avg": null
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "ITO, Delhi - CPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.628624",
+     "lon": "77.24106",
+     "mn": "67",
+     "mx": "381",
+     "avg": 254.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Najafgarh, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.570173",
+     "lon": "76.933762",
+     "mn": "78",
+     "mx": "340",
+     "avg": 254.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Ghoga, Delhi-DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.818435",
+     "lon": "77.057932",
+     "mn": "59",
+     "mx": "239",
+     "avg": 167.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Burari, Delhi-DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.769667",
+     "lon": "77.206805",
+     "mn": "NA",
+     "mx": "NA",
+     "avg": null
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "IGNOU_Maidan Garhi, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.493624",
+     "lon": "77.201159",
+     "mn": "40",
+     "mx": "320",
+     "avg": 205.0
+    },
+    {
+     "state": "Delhi",
+     "city": "Delhi",
+     "station": "Mundka, Delhi - DPCC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.684678",
+     "lon": "77.076574",
+     "mn": "83",
+     "mx": "437",
+     "avg": 319.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Mindspace-Malad West, Mumbai - MPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.1878657",
+     "lon": "72.8304069",
+     "mn": "40",
+     "mx": "92",
+     "avg": 70.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Sewri, Mumbai - BMC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.000084",
+     "lon": "72.85673",
+     "mn": "45",
+     "mx": "122",
+     "avg": 86.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Bandra Kurla Complex, Mumbai - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.053536",
+     "lon": "72.84643",
+     "mn": "86",
+     "mx": "311",
+     "avg": 208.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Chakala-Andheri East, Mumbai - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.11074",
+     "lon": "72.86084",
+     "mn": "68",
+     "mx": "207",
+     "avg": 126.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Mazgaon, Mumbai - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "18.96702",
+     "lon": "72.84214",
+     "mn": "66",
+     "mx": "157",
+     "avg": 100.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Deonar, Mumbai - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.04946",
+     "lon": "72.923",
+     "mn": "NA",
+     "mx": "NA",
+     "avg": null
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Khindipada-Bhandup West, Mumbai - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.1653323",
+     "lon": "72.922099",
+     "mn": "34",
+     "mx": "114",
+     "avg": 70.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Malad West, Mumbai - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.19709",
+     "lon": "72.82204",
+     "mn": "2",
+     "mx": "186",
+     "avg": 114.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Sion, Mumbai - MPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.047",
+     "lon": "72.8746",
+     "mn": "54",
+     "mx": "149",
+     "avg": 99.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Siddharth Nagar-Worli, Mumbai - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.000083",
+     "lon": "72.813993",
+     "mn": "34",
+     "mx": "211",
+     "avg": 124.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Ghatkopar, Mumbai - BMC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.083694",
+     "lon": "72.920967",
+     "mn": "50",
+     "mx": "161",
+     "avg": 92.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Chembur, Mumbai - MPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.0364585",
+     "lon": "72.8954371",
+     "mn": "48",
+     "mx": "98",
+     "avg": 76.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Kherwadi_Bandra East, Mumbai - MPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.0632143",
+     "lon": "72.8456324",
+     "mn": "71",
+     "mx": "242",
+     "avg": 168.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Powai, Mumbai - MPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.1375",
+     "lon": "72.915056",
+     "mn": "44",
+     "mx": "94",
+     "avg": 63.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Mulund West, Mumbai - MPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.175",
+     "lon": "72.9419",
+     "mn": "58",
+     "mx": "200",
+     "avg": 112.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Borivali East, Mumbai - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.23241",
+     "lon": "72.86895",
+     "mn": "38",
+     "mx": "160",
+     "avg": 88.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Navy Nagar-Colaba, Mumbai - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "18.897756",
+     "lon": "72.81332",
+     "mn": "77",
+     "mx": "215",
+     "avg": 140.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Worli, Mumbai - MPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "18.9936162",
+     "lon": "72.8128113",
+     "mn": "48",
+     "mx": "166",
+     "avg": 96.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Colaba, Mumbai - MPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "18.91",
+     "lon": "72.82",
+     "mn": "53",
+     "mx": "63",
+     "avg": 59.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Borivali East, Mumbai - MPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.2243333",
+     "lon": "72.8658113",
+     "mn": "38",
+     "mx": "85",
+     "avg": 59.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Kurla, Mumbai - MPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.0863",
+     "lon": "72.8888",
+     "mn": "60",
+     "mx": "224",
+     "avg": 119.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Kandivali West, Mumbai - BMC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.215859",
+     "lon": "72.831718",
+     "mn": "64",
+     "mx": "119",
+     "avg": 90.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Bandra Kurla Complex, Mumbai - MPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.065931",
+     "lon": "72.862131",
+     "mn": "64",
+     "mx": "232",
+     "avg": 138.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Shivaji Nagar, Mumbai - BMC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "19.060498",
+     "lon": "72.923356",
+     "mn": "39",
+     "mx": "257",
+     "avg": 104.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Mumbai",
+     "station": "Byculla, Mumbai - BMC",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "18.9767",
+     "lon": "72.838",
+     "mn": "43",
+     "mx": "144",
+     "avg": 83.0
+    },
+    {
+     "state": "West Bengal",
+     "city": "Kolkata",
+     "station": "Rabindra Bharati University, Kolkata - WBPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "22.627847",
+     "lon": "88.380669",
+     "mn": "72",
+     "mx": "376",
+     "avg": 202.0
+    },
+    {
+     "state": "West Bengal",
+     "city": "Kolkata",
+     "station": "Rabindra Sarobar, Kolkata - WBPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "22.51106",
+     "lon": "88.35142",
+     "mn": "87",
+     "mx": "251",
+     "avg": 157.0
+    },
+    {
+     "state": "West Bengal",
+     "city": "Kolkata",
+     "station": "Ballygunge, Kolkata - WBPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "22.5367507",
+     "lon": "88.3638022",
+     "mn": "97",
+     "mx": "302",
+     "avg": 201.0
+    },
+    {
+     "state": "West Bengal",
+     "city": "Kolkata",
+     "station": "Bidhannagar, Kolkata - WBPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "22.58157048",
+     "lon": "88.41002457",
+     "mn": "105",
+     "mx": "236",
+     "avg": 167.0
+    },
+    {
+     "state": "West Bengal",
+     "city": "Kolkata",
+     "station": "Fort William, Kolkata - WBPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "22.55664",
+     "lon": "88.342674",
+     "mn": "139",
+     "mx": "320",
+     "avg": 236.0
+    },
+    {
+     "state": "West Bengal",
+     "city": "Kolkata",
+     "station": "Jadavpur, Kolkata - WBPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "22.49929",
+     "lon": "88.36917",
+     "mn": "135",
+     "mx": "305",
+     "avg": 223.0
+    },
+    {
+     "state": "West Bengal",
+     "city": "Kolkata",
+     "station": "Victoria, Kolkata - WBPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "22.5448082",
+     "lon": "88.3403691",
+     "mn": "112",
+     "mx": "316",
+     "avg": 221.0
+    },
+    {
+     "state": "Tamil Nadu",
+     "city": "Chennai",
+     "station": "Kodungaiyur, Chennai - TNPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "13.1278",
+     "lon": "80.2642",
+     "mn": "79",
+     "mx": "255",
+     "avg": 149.0
+    },
+    {
+     "state": "Tamil Nadu",
+     "city": "Chennai",
+     "station": "Manali Village, Chennai - TNPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "13.1662",
+     "lon": "80.2584",
+     "mn": "51",
+     "mx": "138",
+     "avg": 83.0
+    },
+    {
+     "state": "Tamil Nadu",
+     "city": "Chennai",
+     "station": "Velachery Res. Area, Chennai - CPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "13.0052189",
+     "lon": "80.2398125",
+     "mn": "63",
+     "mx": "63",
+     "avg": 63.0
+    },
+    {
+     "state": "Tamil Nadu",
+     "city": "Chennai",
+     "station": "Royapuram, Chennai - TNPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "13.1036",
+     "lon": "80.2909",
+     "mn": "60",
+     "mx": "211",
+     "avg": 98.0
+    },
+    {
+     "state": "Tamil Nadu",
+     "city": "Chennai",
+     "station": "Perungudi, Chennai - TNPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "12.9533",
+     "lon": "80.2357",
+     "mn": "49",
+     "mx": "286",
+     "avg": 106.0
+    },
+    {
+     "state": "Tamil Nadu",
+     "city": "Chennai",
+     "station": "Manali, Chennai - CPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "13.164544",
+     "lon": "80.26285",
+     "mn": "54",
+     "mx": "124",
+     "avg": 75.0
+    },
+    {
+     "state": "Tamil Nadu",
+     "city": "Chennai",
+     "station": "Arumbakkam, Chennai - TNPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "13.0664",
+     "lon": "80.2112",
+     "mn": "67",
+     "mx": "183",
+     "avg": 124.0
+    },
+    {
+     "state": "Karnataka",
+     "city": "Bengaluru",
+     "station": "Jigani, Bengaluru - KSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "12.7816279",
+     "lon": "77.6299145",
+     "mn": "NA",
+     "mx": "NA",
+     "avg": null
+    },
+    {
+     "state": "Karnataka",
+     "city": "Bengaluru",
+     "station": "Sanegurava Halli, Bengaluru - KSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "12.990328",
+     "lon": "77.5431385",
+     "mn": "NA",
+     "mx": "NA",
+     "avg": null
+    },
+    {
+     "state": "Karnataka",
+     "city": "Bengaluru",
+     "station": "Silk Board, Bengaluru - KSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "12.917348",
+     "lon": "77.622813",
+     "mn": "45",
+     "mx": "288",
+     "avg": 97.0
+    },
+    {
+     "state": "Karnataka",
+     "city": "Bengaluru",
+     "station": "BTM Layout, Bengaluru - CPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "12.9135218",
+     "lon": "77.5950804",
+     "mn": "54",
+     "mx": "83",
+     "avg": 67.0
+    },
+    {
+     "state": "Karnataka",
+     "city": "Bengaluru",
+     "station": "Hebbal, Bengaluru - KSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "13.029152",
+     "lon": "77.585901",
+     "mn": "43",
+     "mx": "118",
+     "avg": 69.0
+    },
+    {
+     "state": "Karnataka",
+     "city": "Bengaluru",
+     "station": "Jayanagar 5th Block, Bengaluru - KSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "12.920984",
+     "lon": "77.584908",
+     "mn": "66",
+     "mx": "180",
+     "avg": 120.0
+    },
+    {
+     "state": "Karnataka",
+     "city": "Bengaluru",
+     "station": "Hombegowda Nagar, Bengaluru - KSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "12.938539",
+     "lon": "77.5901",
+     "mn": "56",
+     "mx": "211",
+     "avg": 125.0
+    },
+    {
+     "state": "Karnataka",
+     "city": "Bengaluru",
+     "station": "Shivapura_Peenya, Bengaluru - KSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "13.0246342",
+     "lon": "77.5080115",
+     "mn": "16",
+     "mx": "262",
+     "avg": 76.0
+    },
+    {
+     "state": "Karnataka",
+     "city": "Bengaluru",
+     "station": "Bapuji Nagar, Bengaluru - KSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "12.951913",
+     "lon": "77.539784",
+     "mn": "43",
+     "mx": "94",
+     "avg": 62.0
+    },
+    {
+     "state": "Telangana",
+     "city": "Hyderabad",
+     "station": "Zoo Park, Hyderabad - TSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "17.349694",
+     "lon": "78.451437",
+     "mn": "40",
+     "mx": "138",
+     "avg": 76.0
+    },
+    {
+     "state": "Telangana",
+     "city": "Hyderabad",
+     "station": "IITH Kandi, Hyderabad - TSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "17.585705",
+     "lon": "78.126199",
+     "mn": "45",
+     "mx": "73",
+     "avg": 55.0
+    },
+    {
+     "state": "Telangana",
+     "city": "Hyderabad",
+     "station": "Nacharam_TSIIC IALA, Hyderabad - TSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "17.429398",
+     "lon": "78.569354",
+     "mn": "31",
+     "mx": "58",
+     "avg": 49.0
+    },
+    {
+     "state": "Telangana",
+     "city": "Hyderabad",
+     "station": "New Malakpet, Hyderabad - TSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "17.37206",
+     "lon": "78.50864",
+     "mn": "41",
+     "mx": "70",
+     "avg": 53.0
+    },
+    {
+     "state": "Telangana",
+     "city": "Hyderabad",
+     "station": "Sanathnagar, Hyderabad - TSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "17.4559458",
+     "lon": "78.4332152",
+     "mn": "63",
+     "mx": "143",
+     "avg": 96.0
+    },
+    {
+     "state": "Telangana",
+     "city": "Hyderabad",
+     "station": "Kompally Municipal Office, Hyderabad - TSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "17.544899",
+     "lon": "78.486949",
+     "mn": "29",
+     "mx": "45",
+     "avg": 33.0
+    },
+    {
+     "state": "Telangana",
+     "city": "Hyderabad",
+     "station": "Ramachandrapuram, Hyderabad - TSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "17.528544",
+     "lon": "78.286195",
+     "mn": "35",
+     "mx": "52",
+     "avg": 41.0
+    },
+    {
+     "state": "Telangana",
+     "city": "Hyderabad",
+     "station": "Somajiguda, Hyderabad - TSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "17.417094",
+     "lon": "78.457437",
+     "mn": "29",
+     "mx": "81",
+     "avg": 46.0
+    },
+    {
+     "state": "Telangana",
+     "city": "Hyderabad",
+     "station": "Kokapet, Hyderabad - TSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "17.393559",
+     "lon": "78.339194",
+     "mn": "43",
+     "mx": "94",
+     "avg": 61.0
+    },
+    {
+     "state": "Telangana",
+     "city": "Hyderabad",
+     "station": "Bollaram Industrial Area, Hyderabad - TSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "17.518",
+     "lon": "78.383",
+     "mn": "35",
+     "mx": "81",
+     "avg": 61.0
+    },
+    {
+     "state": "Telangana",
+     "city": "Hyderabad",
+     "station": "ICRISAT Patancheru, Hyderabad - TSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "17.5184",
+     "lon": "78.278777",
+     "mn": "31",
+     "mx": "67",
+     "avg": 44.0
+    },
+    {
+     "state": "Telangana",
+     "city": "Hyderabad",
+     "station": "Central University, Hyderabad - TSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "17.460103",
+     "lon": "78.334361",
+     "mn": "31",
+     "mx": "51",
+     "avg": 40.0
+    },
+    {
+     "state": "Telangana",
+     "city": "Hyderabad",
+     "station": "IDA Pashamylaram, Hyderabad - TSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "17.5316895",
+     "lon": "78.218939",
+     "mn": "27",
+     "mx": "61",
+     "avg": 41.0
+    },
+    {
+     "state": "Telangana",
+     "city": "Hyderabad",
+     "station": "ECIL Kapra, Hyderabad - TSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "17.470431",
+     "lon": "78.566959",
+     "mn": "52",
+     "mx": "52",
+     "avg": 52.0
+    },
+    {
+     "state": "Gujarat",
+     "city": "Ahmedabad",
+     "station": "Maninagar, Ahmedabad - GPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "23.002657",
+     "lon": "72.591912",
+     "mn": "66",
+     "mx": "228",
+     "avg": 113.0
+    },
+    {
+     "state": "Gujarat",
+     "city": "Ahmedabad",
+     "station": "SAC ISRO Satellite, Ahmedabad - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "23.023389",
+     "lon": "72.515201",
+     "mn": "51",
+     "mx": "100",
+     "avg": 70.0
+    },
+    {
+     "state": "Gujarat",
+     "city": "Ahmedabad",
+     "station": "Rakhial, Ahmedabad - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "23.016834",
+     "lon": "72.625775",
+     "mn": "20",
+     "mx": "86",
+     "avg": 45.0
+    },
+    {
+     "state": "Gujarat",
+     "city": "Ahmedabad",
+     "station": "SAC ISRO Bopal, Ahmedabad - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "23.041137",
+     "lon": "72.456691",
+     "mn": "NA",
+     "mx": "NA",
+     "avg": null
+    },
+    {
+     "state": "Gujarat",
+     "city": "Ahmedabad",
+     "station": "Chandkheda, Ahmedabad - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "23.107969",
+     "lon": "72.574648",
+     "mn": "41",
+     "mx": "128",
+     "avg": 71.0
+    },
+    {
+     "state": "Gujarat",
+     "city": "Ahmedabad",
+     "station": "Gyaspur, Ahmedabad - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "22.977134",
+     "lon": "72.553024",
+     "mn": "60",
+     "mx": "125",
+     "avg": 84.0
+    },
+    {
+     "state": "Gujarat",
+     "city": "Ahmedabad",
+     "station": "Raikhad, Ahmedabad - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "23.020509",
+     "lon": "72.579261",
+     "mn": "76",
+     "mx": "293",
+     "avg": 152.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Pune",
+     "station": "Katraj Dairy, Pune - MPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "18.45445",
+     "lon": "73.854155",
+     "mn": "51",
+     "mx": "134",
+     "avg": 88.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Pune",
+     "station": "Revenue Colony-Shivajinagar, Pune - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "18.530085",
+     "lon": "73.849598",
+     "mn": "62",
+     "mx": "279",
+     "avg": 116.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Pune",
+     "station": "Savitribai Phule Pune University, Pune - MPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "18.547056",
+     "lon": "73.826908",
+     "mn": "40",
+     "mx": "99",
+     "avg": 75.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Pune",
+     "station": "Panchawati_Pashan, Pune - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "18.536457",
+     "lon": "73.805454",
+     "mn": "58",
+     "mx": "205",
+     "avg": 96.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Pune",
+     "station": "Dhankawadi, Pune - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "18.459883",
+     "lon": "73.852193",
+     "mn": "77",
+     "mx": "256",
+     "avg": 124.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Pune",
+     "station": "Mhada Colony, Pune - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "18.57304",
+     "lon": "73.927715",
+     "mn": "91",
+     "mx": "232",
+     "avg": 137.0
+    },
+    {
+     "state": "Maharashtra",
+     "city": "Pune",
+     "station": "Hadapsar, Pune - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "18.501793",
+     "lon": "73.927532",
+     "mn": "87",
+     "mx": "346",
+     "avg": 235.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Lucknow",
+     "station": "Talkatora District Industries Center, Lucknow - CPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.83399722",
+     "lon": "80.8917361",
+     "mn": "80",
+     "mx": "277",
+     "avg": 171.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Lucknow",
+     "station": "B R Ambedkar University, Lucknow - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.766433",
+     "lon": "80.927299",
+     "mn": "18",
+     "mx": "112",
+     "avg": 71.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Lucknow",
+     "station": "Gomti Nagar, Lucknow - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.86812",
+     "lon": "81.005119",
+     "mn": "54",
+     "mx": "133",
+     "avg": 94.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Lucknow",
+     "station": "Lalbagh, Lucknow - CPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.8458805",
+     "lon": "80.9365541",
+     "mn": "105",
+     "mx": "353",
+     "avg": 183.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Lucknow",
+     "station": "Kukrail Picnic Spot-1, Lucknow - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.90723",
+     "lon": "80.98579",
+     "mn": "19",
+     "mx": "71",
+     "avg": 50.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Lucknow",
+     "station": "Kendriya Vidyalaya, Lucknow - CPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.906111",
+     "lon": "80.948222",
+     "mn": "97",
+     "mx": "300",
+     "avg": 177.0
+    },
+    {
+     "state": "Bihar",
+     "city": "Patna",
+     "station": "DRM Office Danapur, Patna - BSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "25.586562",
+     "lon": "85.043586",
+     "mn": "107",
+     "mx": "283",
+     "avg": 212.0
+    },
+    {
+     "state": "Bihar",
+     "city": "Patna",
+     "station": "Samanpura, Patna - BSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "25.596727",
+     "lon": "85.085624",
+     "mn": "139",
+     "mx": "198",
+     "avg": 168.0
+    },
+    {
+     "state": "Bihar",
+     "city": "Patna",
+     "station": "Rajbansi Nagar, Patna - BSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "25.599486",
+     "lon": "85.113666",
+     "mn": "35",
+     "mx": "82",
+     "avg": 59.0
+    },
+    {
+     "state": "Bihar",
+     "city": "Patna",
+     "station": "IGSC Planetarium Complex, Patna - BSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "25.610369",
+     "lon": "85.132568",
+     "mn": "67",
+     "mx": "154",
+     "avg": 104.0
+    },
+    {
+     "state": "Bihar",
+     "city": "Patna",
+     "station": "Govt. High School Shikarpur, Patna - BSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "25.592539",
+     "lon": "85.227158",
+     "mn": "80",
+     "mx": "149",
+     "avg": 118.0
+    },
+    {
+     "state": "Bihar",
+     "city": "Patna",
+     "station": "Muradpur, Patna - BSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "25.619651",
+     "lon": "85.147382",
+     "mn": "120",
+     "mx": "159",
+     "avg": 138.0
+    },
+    {
+     "state": "Rajasthan",
+     "city": "Jaipur",
+     "station": "RIICO Sitapura, Jaipur - RSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.786682",
+     "lon": "75.827928",
+     "mn": "43",
+     "mx": "352",
+     "avg": 196.0
+    },
+    {
+     "state": "Rajasthan",
+     "city": "Jaipur",
+     "station": "Mansarovar Sector-12, Jaipur - RSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.843698",
+     "lon": "75.766894",
+     "mn": "27",
+     "mx": "331",
+     "avg": 130.0
+    },
+    {
+     "state": "Rajasthan",
+     "city": "Jaipur",
+     "station": "Police Commissionerate, Jaipur - RSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.9164092",
+     "lon": "75.7994901",
+     "mn": "38",
+     "mx": "159",
+     "avg": 82.0
+    },
+    {
+     "state": "Rajasthan",
+     "city": "Jaipur",
+     "station": "Sector-2 Murlipura, Jaipur - RSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.960669",
+     "lon": "75.771817",
+     "mn": "47",
+     "mx": "288",
+     "avg": 115.0
+    },
+    {
+     "state": "Rajasthan",
+     "city": "Jaipur",
+     "station": "Adarsh Nagar, Jaipur - RSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.902909",
+     "lon": "75.836858",
+     "mn": "117",
+     "mx": "240",
+     "avg": 167.0
+    },
+    {
+     "state": "Rajasthan",
+     "city": "Jaipur",
+     "station": "Gandhi Nagar, Jaipur-RSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.883708",
+     "lon": "75.802868",
+     "mn": "NA",
+     "mx": "NA",
+     "avg": null
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Kanpur",
+     "station": "Nehru Nagar, Kanpur - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.4703136",
+     "lon": "80.3229863",
+     "mn": "28",
+     "mx": "248",
+     "avg": 126.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Kanpur",
+     "station": "FTI Kidwai Nagar, Kanpur - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.428282",
+     "lon": "80.327067",
+     "mn": "2",
+     "mx": "271",
+     "avg": 100.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Kanpur",
+     "station": "NSI Kalyanpur, Kanpur - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "26.509954",
+     "lon": "80.249612",
+     "mn": "8",
+     "mx": "163",
+     "avg": 90.0
+    },
+    {
+     "state": "Haryana",
+     "city": "Gurugram",
+     "station": "Vikas Sadan, Gurugram - HSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.4501238",
+     "lon": "77.0263051",
+     "mn": "70",
+     "mx": "374",
+     "avg": 193.0
+    },
+    {
+     "state": "Haryana",
+     "city": "Gurugram",
+     "station": "Teri Gram, Gurugram - HSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.4275",
+     "lon": "77.1465",
+     "mn": "74",
+     "mx": "349",
+     "avg": 247.0
+    },
+    {
+     "state": "Haryana",
+     "city": "Gurugram",
+     "station": "Sector-51, Gurugram - HSPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.4227",
+     "lon": "77.0667",
+     "mn": "6",
+     "mx": "316",
+     "avg": 236.0
+    },
+    {
+     "state": "Haryana",
+     "city": "Gurugram",
+     "station": "NISE Gwal Pahari, Gurugram - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.426243",
+     "lon": "77.160376",
+     "mn": "56",
+     "mx": "303",
+     "avg": 195.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Noida",
+     "station": "Sector-62, Noida - IITM",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.625115",
+     "lon": "77.360097",
+     "mn": "30",
+     "mx": "341",
+     "avg": 184.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Noida",
+     "station": "Sector-39, Noida-UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.5721609",
+     "lon": "77.355669",
+     "mn": "33",
+     "mx": "161",
+     "avg": 91.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Noida",
+     "station": "Sector-110, Noida-UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.538314",
+     "lon": "77.377366",
+     "mn": "34",
+     "mx": "171",
+     "avg": 107.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Noida",
+     "station": "Sector-150, Noida-UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.433336",
+     "lon": "77.479508",
+     "mn": "83",
+     "mx": "286",
+     "avg": 196.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Noida",
+     "station": "Sector-1, Noida - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.5898",
+     "lon": "77.3101",
+     "mn": "35",
+     "mx": "263",
+     "avg": 140.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Noida",
+     "station": "Sector-143, Noida-UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.505678",
+     "lon": "77.426785",
+     "mn": "56",
+     "mx": "159",
+     "avg": 100.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Noida",
+     "station": "Sector-116, Noida - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.56923",
+     "lon": "77.393848",
+     "mn": "36",
+     "mx": "500",
+     "avg": 179.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Noida",
+     "station": "Sector-125, Noida - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.5447608",
+     "lon": "77.3231257",
+     "mn": "59",
+     "mx": "403",
+     "avg": 135.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Ghaziabad",
+     "station": "Dasna Dehat, Ghaziabad-UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.684514",
+     "lon": "77.536291",
+     "mn": "57",
+     "mx": "320",
+     "avg": 168.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Ghaziabad",
+     "station": "Ved Vihar-Loni, Ghaziabad - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.739153",
+     "lon": "77.273668",
+     "mn": "98",
+     "mx": "424",
+     "avg": 267.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Ghaziabad",
+     "station": "Govindpuram, Ghaziabad - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.694528",
+     "lon": "77.494705",
+     "mn": "21",
+     "mx": "93",
+     "avg": 53.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Ghaziabad",
+     "station": "Sanjay Nagar, Ghaziabad - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.685382",
+     "lon": "77.453839",
+     "mn": "32",
+     "mx": "319",
+     "avg": 119.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Ghaziabad",
+     "station": "Loni, Ghaziabad - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.757294",
+     "lon": "77.278792",
+     "mn": "62",
+     "mx": "318",
+     "avg": 116.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Ghaziabad",
+     "station": "New Tehsil-Loni, Ghaziabad-UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.737621",
+     "lon": "77.311662",
+     "mn": "69",
+     "mx": "376",
+     "avg": 250.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Ghaziabad",
+     "station": "Wave City, Ghaziabad - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.646675",
+     "lon": "77.489049",
+     "mn": "26",
+     "mx": "323",
+     "avg": 140.0
+    },
+    {
+     "state": "Uttar Pradesh",
+     "city": "Ghaziabad",
+     "station": "Vasundhara, Ghaziabad - UPPCB",
+     "updated": "18-12-2026 20:00:00",
+     "pollutant": "PM2.5",
+     "lat": "28.6603346",
+     "lon": "77.3572563",
+     "mn": "38",
+     "mx": "264",
+     "avg": 126.0
+    }
+   ]
+  },
+  "worldbank": {
+   "title": "World Development Indicators – India",
+   "source": "World Bank WDI",
+   "source_url": "https://data.worldbank.org/country/india",
+   "api_url": "https://api.worldbank.org/v2/country/IND/indicator/",
+   "retrieved_at": "2026-12-18T16:31:19Z",
+   "rows": [
+    {
+     "code": "SP.POP.TOTL",
+     "label": "Population, total",
+     "unit": "people",
+     "wb_name": "Population, total",
+     "points": [
+      {
+       "t": 1960,
+       "v": 435990338
+      },
+      {
+       "t": 1961,
+       "v": 446564729
+      },
+      {
+       "t": 1962,
+       "v": 457283090
+      },
+      {
+       "t": 1963,
+       "v": 468138575
+      },
+      {
+       "t": 1964,
+       "v": 479229598
+      },
+      {
+       "t": 1965,
+       "v": 490140146
+      },
+      {
+       "t": 1966,
+       "v": 500740247
+      },
+      {
+       "t": 1967,
+       "v": 511606372
+      },
+      {
+       "t": 1968,
+       "v": 522716889
+      },
+      {
+       "t": 1969,
+       "v": 533880544
+      },
+      {
+       "t": 1970,
+       "v": 545864268
+      },
+      {
+       "t": 1971,
+       "v": 558096387
+      },
+      {
+       "t": 1972,
+       "v": 570482142
+      },
+      {
+       "t": 1973,
+       "v": 583465598
+      },
+      {
+       "t": 1974,
+       "v": 597041391
+      },
+      {
+       "t": 1975,
+       "v": 611309535
+      },
+      {
+       "t": 1976,
+       "v": 625861883
+      },
+      {
+       "t": 1977,
+       "v": 640801103
+      },
+      {
+       "t": 1978,
+       "v": 655728229
+      },
+      {
+       "t": 1979,
+       "v": 671155747
+      },
+      {
+       "t": 1980,
+       "v": 687354025
+      },
+      {
+       "t": 1981,
+       "v": 703696250
+      },
+      {
+       "t": 1982,
+       "v": 720313473
+      },
+      {
+       "t": 1983,
+       "v": 737372681
+      },
+      {
+       "t": 1984,
+       "v": 754875449
+      },
+      {
+       "t": 1985,
+       "v": 772647793
+      },
+      {
+       "t": 1986,
+       "v": 790689978
+      },
+      {
+       "t": 1987,
+       "v": 808931270
+      },
+      {
+       "t": 1988,
+       "v": 827342990
+      },
+      {
+       "t": 1989,
+       "v": 846039529
+      },
+      {
+       "t": 1990,
+       "v": 864972221
+      },
+      {
+       "t": 1991,
+       "v": 883927600
+      },
+      {
+       "t": 1992,
+       "v": 902957070
+      },
+      {
+       "t": 1993,
+       "v": 922118387
+      },
+      {
+       "t": 1994,
+       "v": 941163767
+      },
+      {
+       "t": 1995,
+       "v": 960301044
+      },
+      {
+       "t": 1996,
+       "v": 979678458
+      },
+      {
+       "t": 1997,
+       "v": 999133762
+      },
+      {
+       "t": 1998,
+       "v": 1018665080
+      },
+      {
+       "t": 1999,
+       "v": 1038225823
+      },
+      {
+       "t": 2000,
+       "v": 1057922733
+      },
+      {
+       "t": 2001,
+       "v": 1077898575
+      },
+      {
+       "t": 2002,
+       "v": 1097600380
+      },
+      {
+       "t": 2003,
+       "v": 1116803006
+      },
+      {
+       "t": 2004,
+       "v": 1135991513
+      },
+      {
+       "t": 2005,
+       "v": 1154676322
+      },
+      {
+       "t": 2006,
+       "v": 1172878890
+      },
+      {
+       "t": 2007,
+       "v": 1190676021
+      },
+      {
+       "t": 2008,
+       "v": 1207930964
+      },
+      {
+       "t": 2009,
+       "v": 1225524753
+      },
+      {
+       "t": 2010,
+       "v": 1243481564
+      },
+      {
+       "t": 2011,
+       "v": 1261224954
+      },
+      {
+       "t": 2012,
+       "v": 1278674502
+      },
+      {
+       "t": 2013,
+       "v": 1295829511
+      },
+      {
+       "t": 2014,
+       "v": 1312277191
+      },
+      {
+       "t": 2015,
+       "v": 1328024498
+      },
+      {
+       "t": 2016,
+       "v": 1343944296
+      },
+      {
+       "t": 2017,
+       "v": 1359657400
+      },
+      {
+       "t": 2018,
+       "v": 1374659064
+      },
+      {
+       "t": 2019,
+       "v": 1389030312
+      },
+      {
+       "t": 2020,
+       "v": 1402617695
+      },
+      {
+       "t": 2021,
+       "v": 1414203896
+      },
+      {
+       "t": 2022,
+       "v": 1425423212
+      },
+      {
+       "t": 2023,
+       "v": 1438069596
+      },
+      {
+       "t": 2024,
+       "v": 1450935791
+      },
+      {
+       "t": 2025,
+       "v": 1463865525
+      }
+     ],
+     "source_url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IN",
+     "api_url": "https://api.worldbank.org/v2/country/IND/indicator/SP.POP.TOTL?format=json&per_page=70"
+    },
+    {
+     "code": "SP.URB.TOTL.IN.ZS",
+     "label": "Urban population",
+     "unit": "% of total",
+     "wb_name": "Urban population (% of total population)",
+     "points": [
+      {
+       "t": 1960,
+       "v": 17.9250073975312
+      },
+      {
+       "t": 1961,
+       "v": 18.0240089532608
+      },
+      {
+       "t": 1962,
+       "v": 18.1435710412125
+      },
+      {
+       "t": 1963,
+       "v": 18.283856024527
+      },
+      {
+       "t": 1964,
+       "v": 18.4430405128829
+      },
+      {
+       "t": 1965,
+       "v": 18.6197192716934
+      },
+      {
+       "t": 1966,
+       "v": 18.8124870663716
+      },
+      {
+       "t": 1967,
+       "v": 19.019938662331
+      },
+      {
+       "t": 1968,
+       "v": 19.2406688249846
+      },
+      {
+       "t": 1969,
+       "v": 19.4732723197457
+      },
+      {
+       "t": 1970,
+       "v": 19.7163439120276
+      },
+      {
+       "t": 1971,
+       "v": 19.973429065388
+      },
+      {
+       "t": 1972,
+       "v": 20.2765374145567
+      },
+      {
+       "t": 1973,
+       "v": 20.6395528614156
+      },
+      {
+       "t": 1974,
+       "v": 21.0444612042606
+      },
+      {
+       "t": 1975,
+       "v": 21.4761700378174
+      },
+      {
+       "t": 1976,
+       "v": 21.9195869568118
+      },
+      {
+       "t": 1977,
+       "v": 22.3596195559694
+      },
+      {
+       "t": 1978,
+       "v": 22.7811754300159
+      },
+      {
+       "t": 1979,
+       "v": 23.169162173677
+      },
+      {
+       "t": 1980,
+       "v": 23.5084873816783
+      },
+      {
+       "t": 1981,
+       "v": 23.7875348455702
+      },
+      {
+       "t": 1982,
+       "v": 24.0306681216752
+      },
+      {
+       "t": 1983,
+       "v": 24.2539519859126
+      },
+      {
+       "t": 1984,
+       "v": 24.4606633455594
+      },
+      {
+       "t": 1985,
+       "v": 24.654828858249
+      },
+      {
+       "t": 1986,
+       "v": 24.8404751816147
+      },
+      {
+       "t": 1987,
+       "v": 25.0216289732896
+      },
+      {
+       "t": 1988,
+       "v": 25.2023168909072
+      },
+      {
+       "t": 1989,
+       "v": 25.3865655921008
+      },
+      {
+       "t": 1990,
+       "v": 25.5784017345035
+      },
+      {
+       "t": 1991,
+       "v": 25.7797610905819
+      },
+      {
+       "t": 1992,
+       "v": 25.9808576702657
+      },
+      {
+       "t": 1993,
+       "v": 26.1767814681192
+      },
+      {
+       "t": 1994,
+       "v": 26.3710188638872
+      },
+      {
+       "t": 1995,
+       "v": 26.5661772139368
+      },
+      {
+       "t": 1996,
+       "v": 26.7648638746349
+      },
+      {
+       "t": 1997,
+       "v": 26.9696862023486
+      },
+      {
+       "t": 1998,
+       "v": 27.1832515534447
+      },
+      {
+       "t": 1999,
+       "v": 27.4081672842903
+      },
+      {
+       "t": 2000,
+       "v": 27.6470407512523
+      },
+      {
+       "t": 2001,
+       "v": 27.9028652096636
+      },
+      {
+       "t": 2002,
+       "v": 28.1756878910456
+      },
+      {
+       "t": 2003,
+       "v": 28.4660287698
+      },
+      {
+       "t": 2004,
+       "v": 28.7726067228528
+      },
+      {
+       "t": 2005,
+       "v": 29.0945497159107
+      },
+      {
+       "t": 2006,
+       "v": 29.4309857146804
+      },
+      {
+       "t": 2007,
+       "v": 29.7810426848684
+      },
+      {
+       "t": 2008,
+       "v": 30.1438485921815
+      },
+      {
+       "t": 2009,
+       "v": 30.5185314023263
+      },
+      {
+       "t": 2010,
+       "v": 30.9042190810094
+      },
+      {
+       "t": 2011,
+       "v": 31.2746502853309
+      },
+      {
+       "t": 2012,
+       "v": 31.5898935604399
+      },
+      {
+       "t": 2013,
+       "v": 31.9096789235237
+      },
+      {
+       "t": 2014,
+       "v": 32.2288233408821
+      },
+      {
+       "t": 2015,
+       "v": 32.5472990022299
+      },
+      {
+       "t": 2016,
+       "v": 32.8650780972823
+      },
+      {
+       "t": 2017,
+       "v": 33.1821328157539
+      },
+      {
+       "t": 2018,
+       "v": 33.4984353473598
+      },
+      {
+       "t": 2019,
+       "v": 33.8139578818147
+      },
+      {
+       "t": 2020,
+       "v": 34.1286726088333
+      },
+      {
+       "t": 2021,
+       "v": 34.4425517181304
+      },
+      {
+       "t": 2022,
+       "v": 34.7555673994206
+      },
+      {
+       "t": 2023,
+       "v": 35.0676918424186
+      },
+      {
+       "t": 2024,
+       "v": 35.3788972368389
+      },
+      {
+       "t": 2025,
+       "v": 35.689155772396
+      }
+     ],
+     "source_url": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=IN",
+     "api_url": "https://api.worldbank.org/v2/country/IND/indicator/SP.URB.TOTL.IN.ZS?format=json&per_page=70"
+    },
+    {
+     "code": "NY.GDP.PCAP.CD",
+     "label": "GDP per capita",
+     "unit": "current US$",
+     "wb_name": "GDP per capita (current US$)",
+     "points": [
+      {
+       "t": 1960,
+       "v": 84.9328084793106
+      },
+      {
+       "t": 1961,
+       "v": 87.8538613470205
+      },
+      {
+       "t": 1962,
+       "v": 92.1999583629516
+      },
+      {
+       "t": 1963,
+       "v": 103.435021262932
+      },
+      {
+       "t": 1964,
+       "v": 117.856430772855
+      },
+      {
+       "t": 1965,
+       "v": 121.50831902883
+      },
+      {
+       "t": 1966,
+       "v": 91.0276950517841
+      },
+      {
+       "t": 1967,
+       "v": 97.9951481214155
+      },
+      {
+       "t": 1968,
+       "v": 101.556802521195
+      },
+      {
+       "t": 1969,
+       "v": 109.477664384288
+      },
+      {
+       "t": 1970,
+       "v": 114.35532002008
+      },
+      {
+       "t": 1971,
+       "v": 120.680595539912
+      },
+      {
+       "t": 1972,
+       "v": 125.270705961882
+      },
+      {
+       "t": 1973,
+       "v": 146.568492582405
+      },
+      {
+       "t": 1974,
+       "v": 166.699661755332
+      },
+      {
+       "t": 1975,
+       "v": 161.086694022079
+      },
+      {
+       "t": 1976,
+       "v": 164.119999587322
+      },
+      {
+       "t": 1977,
+       "v": 189.585568552477
+      },
+      {
+       "t": 1978,
+       "v": 209.389063573463
+      },
+      {
+       "t": 1979,
+       "v": 227.958179873426
+      },
+      {
+       "t": 1980,
+       "v": 271.080945953678
+      },
+      {
+       "t": 1981,
+       "v": 274.964330768528
+      },
+      {
+       "t": 1982,
+       "v": 278.65038258267
+      },
+      {
+       "t": 1983,
+       "v": 295.999773299382
+      },
+      {
+       "t": 1984,
+       "v": 281.049867840717
+      },
+      {
+       "t": 1985,
+       "v": 300.928258576378
+      },
+      {
+       "t": 1986,
+       "v": 314.897116402542
+      },
+      {
+       "t": 1987,
+       "v": 344.941028293075
+      },
+      {
+       "t": 1988,
+       "v": 358.484539641693
+      },
+      {
+       "t": 1989,
+       "v": 349.915155021864
+      },
+      {
+       "t": 1990,
+       "v": 371.085936203765
+      },
+      {
+       "t": 1991,
+       "v": 305.574055928592
+      },
+      {
+       "t": 1992,
+       "v": 319.182472626315
+      },
+      {
+       "t": 1993,
+       "v": 302.884806246174
+      },
+      {
+       "t": 1994,
+       "v": 347.73421473994
+      },
+      {
+       "t": 1995,
+       "v": 375.17600537305
+      },
+      {
+       "t": 1996,
+       "v": 401.046754673579
+      },
+      {
+       "t": 1997,
+       "v": 416.228116203753
+      },
+      {
+       "t": 1998,
+       "v": 413.630864056851
+      },
+      {
+       "t": 1999,
+       "v": 441.927991436397
+      },
+      {
+       "t": 2000,
+       "v": 442.750218937263
+      },
+      {
+       "t": 2001,
+       "v": 450.357900514128
+      },
+      {
+       "t": 2002,
+       "v": 469.149928973927
+      },
+      {
+       "t": 2003,
+       "v": 544.143133545002
+      },
+      {
+       "t": 2004,
+       "v": 624.258826510066
+      },
+      {
+       "t": 2005,
+       "v": 710.488080408949
+      },
+      {
+       "t": 2006,
+       "v": 801.668353659022
+      },
+      {
+       "t": 2007,
+       "v": 1021.88707706826
+      },
+      {
+       "t": 2008,
+       "v": 992.519584923828
+      },
+      {
+       "t": 2009,
+       "v": 1094.94974598436
+      },
+      {
+       "t": 2010,
+       "v": 1347.51939071367
+      },
+      {
+       "t": 2011,
+       "v": 1445.46127486037
+      },
+      {
+       "t": 2012,
+       "v": 1429.32199520032
+      },
+      {
+       "t": 2013,
+       "v": 1432.84397512195
+      },
+      {
+       "t": 2014,
+       "v": 1553.88396075118
+      },
+      {
+       "t": 2015,
+       "v": 1583.99815907985
+      },
+      {
+       "t": 2016,
+       "v": 1707.50892912243
+      },
+      {
+       "t": 2017,
+       "v": 1950.10468280866
+      },
+      {
+       "t": 2018,
+       "v": 1966.25455171679
+      },
+      {
+       "t": 2019,
+       "v": 2041.42863698585
+      },
+      {
+       "t": 2020,
+       "v": 1907.04251637669
+      },
+      {
+       "t": 2021,
+       "v": 2239.61384367482
+      },
+      {
+       "t": 2022,
+       "v": 2285.16465192042
+      },
+      {
+       "t": 2023,
+       "v": 2441.95535031146
+      },
+      {
+       "t": 2024,
+       "v": 2591.27580724352
+      },
+      {
+       "t": 2025,
+       "v": 2670.30209540351
+      }
+     ],
+     "source_url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=IN",
+     "api_url": "https://api.worldbank.org/v2/country/IND/indicator/NY.GDP.PCAP.CD?format=json&per_page=70"
+    },
+    {
+     "code": "IT.NET.USER.ZS",
+     "label": "Individuals using the Internet",
+     "unit": "% of population",
+     "wb_name": "Individuals using the Internet (% of population)",
+     "points": [
+      {
+       "t": 1990,
+       "v": 0
+      },
+      {
+       "t": 1992,
+       "v": 0.0001113077
+      },
+      {
+       "t": 1993,
+       "v": 0.0002181757
+      },
+      {
+       "t": 1994,
+       "v": 0.0010695624
+      },
+      {
+       "t": 1995,
+       "v": 0.0262288788
+      },
+      {
+       "t": 1996,
+       "v": 0.0463339767
+      },
+      {
+       "t": 1997,
+       "v": 0.0707678487
+      },
+      {
+       "t": 1998,
+       "v": 0.1390273288
+      },
+      {
+       "t": 1999,
+       "v": 0.2732242767
+      },
+      {
+       "t": 2000,
+       "v": 0.5275324499
+      },
+      {
+       "t": 2001,
+       "v": 0.660146377
+      },
+      {
+       "t": 2002,
+       "v": 1.5378755818
+      },
+      {
+       "t": 2003,
+       "v": 1.6864899706
+      },
+      {
+       "t": 2004,
+       "v": 1.9761364919
+      },
+      {
+       "t": 2005,
+       "v": 2.388099909
+      },
+      {
+       "t": 2006,
+       "v": 2.8054998653
+      },
+      {
+       "t": 2007,
+       "v": 3.95
+      },
+      {
+       "t": 2008,
+       "v": 4.38
+      },
+      {
+       "t": 2009,
+       "v": 5.12
+      },
+      {
+       "t": 2010,
+       "v": 7.5
+      },
+      {
+       "t": 2011,
+       "v": 10.07
+      },
+      {
+       "t": 2012,
+       "v": 11.10000038
+      },
+      {
+       "t": 2013,
+       "v": 12.30000019
+      },
+      {
+       "t": 2014,
+       "v": 13.5
+      },
+      {
+       "t": 2015,
+       "v": 14.89999962
+      },
+      {
+       "t": 2016,
+       "v": 16.5
+      },
+      {
+       "t": 2017,
+       "v": 18.20000076
+      },
+      {
+       "t": 2018,
+       "v": 20.0813000379
+      },
+      {
+       "t": 2019,
+       "v": 29.52350044
+      },
+      {
+       "t": 2020,
+       "v": 43.40544313
+      },
+      {
+       "t": 2021,
+       "v": 49.2580986
+      },
+      {
+       "t": 2022,
+       "v": 55.9
+      },
+      {
+       "t": 2023,
+       "v": 60.25230026
+      },
+      {
+       "t": 2024,
+       "v": 64.9434967
+      },
+      {
+       "t": 2025,
+       "v": 70
+      }
+     ],
+     "source_url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=IN",
+     "api_url": "https://api.worldbank.org/v2/country/IND/indicator/IT.NET.USER.ZS?format=json&per_page=70"
+    },
+    {
+     "code": "NE.EXP.GNFS.ZS",
+     "label": "Exports of goods & services",
+     "unit": "% of GDP",
+     "wb_name": "Exports of goods and services (% of GDP)",
+     "points": [
+      {
+       "t": 1960,
+       "v": 4.46315645554752
+      },
+      {
+       "t": 1961,
+       "v": 4.30358618999823
+      },
+      {
+       "t": 1962,
+       "v": 4.16897528321772
+      },
+      {
+       "t": 1963,
+       "v": 4.28050338490125
+      },
+      {
+       "t": 1964,
+       "v": 3.72555117263129
+      },
+      {
+       "t": 1965,
+       "v": 3.30747278088062
+      },
+      {
+       "t": 1966,
+       "v": 4.14255065953483
+      },
+      {
+       "t": 1967,
+       "v": 4.03444499534157
+      },
+      {
+       "t": 1968,
+       "v": 4.03877100579767
+      },
+      {
+       "t": 1969,
+       "v": 3.71384282048158
+      },
+      {
+       "t": 1970,
+       "v": 3.78282506202996
+      },
+      {
+       "t": 1971,
+       "v": 3.66720521706169
+      },
+      {
+       "t": 1972,
+       "v": 4.02748926155276
+      },
+      {
+       "t": 1973,
+       "v": 4.20876319232872
+      },
+      {
+       "t": 1974,
+       "v": 4.83132100337
+      },
+      {
+       "t": 1975,
+       "v": 5.64706215785578
+      },
+      {
+       "t": 1976,
+       "v": 6.68651286166981
+      },
+      {
+       "t": 1977,
+       "v": 6.38317181373801
+      },
+      {
+       "t": 1978,
+       "v": 6.3148252345082
+      },
+      {
+       "t": 1979,
+       "v": 6.74963815730053
+      },
+      {
+       "t": 1980,
+       "v": 6.13955113216183
+      },
+      {
+       "t": 1981,
+       "v": 5.93602662657806
+      },
+      {
+       "t": 1982,
+       "v": 5.98329984863978
+      },
+      {
+       "t": 1983,
+       "v": 5.83762942427856
+      },
+      {
+       "t": 1984,
+       "v": 6.28340139288612
+      },
+      {
+       "t": 1985,
+       "v": 5.25455499628708
+      },
+      {
+       "t": 1986,
+       "v": 5.19622166035989
+      },
+      {
+       "t": 1987,
+       "v": 5.60458088400396
+      },
+      {
+       "t": 1988,
+       "v": 6.03521975491128
+      },
+      {
+       "t": 1989,
+       "v": 7.01613027794311
+      },
+      {
+       "t": 1990,
+       "v": 7.05335023414457
+      },
+      {
+       "t": 1991,
+       "v": 8.49424077053547
+      },
+      {
+       "t": 1992,
+       "v": 8.84292692502088
+      },
+      {
+       "t": 1993,
+       "v": 9.83421745486326
+      },
+      {
+       "t": 1994,
+       "v": 9.8880849164454
+      },
+      {
+       "t": 1995,
+       "v": 10.8439680350622
+      },
+      {
+       "t": 1996,
+       "v": 10.3851692716063
+      },
+      {
+       "t": 1997,
+       "v": 10.690717318379
+      },
+      {
+       "t": 1998,
+       "v": 11.0184691793102
+      },
+      {
+       "t": 1999,
+       "v": 11.4520646128009
+      },
+      {
+       "t": 2000,
+       "v": 12.9972363113479
+      },
+      {
+       "t": 2001,
+       "v": 12.5583796339108
+      },
+      {
+       "t": 2002,
+       "v": 14.2643839243147
+      },
+      {
+       "t": 2003,
+       "v": 14.9479138581734
+      },
+      {
+       "t": 2004,
+       "v": 17.8591249630479
+      },
+      {
+       "t": 2005,
+       "v": 19.6052466948335
+      },
+      {
+       "t": 2006,
+       "v": 21.2679414221966
+      },
+      {
+       "t": 2007,
+       "v": 20.7996997489032
+      },
+      {
+       "t": 2008,
+       "v": 24.0973572601391
+      },
+      {
+       "t": 2009,
+       "v": 20.4005193743564
+      },
+      {
+       "t": 2010,
+       "v": 22.4009332487945
+      },
+      {
+       "t": 2011,
+       "v": 24.5404113195713
+      },
+      {
+       "t": 2012,
+       "v": 24.534430661418
+      },
+      {
+       "t": 2013,
+       "v": 25.430861300519
+      },
+      {
+       "t": 2014,
+       "v": 22.9679630081172
+      },
+      {
+       "t": 2015,
+       "v": 19.8131891564045
+      },
+      {
+       "t": 2016,
+       "v": 19.1582349105946
+      },
+      {
+       "t": 2017,
+       "v": 18.7917648392982
+      },
+      {
+       "t": 2018,
+       "v": 19.9278285988562
+      },
+      {
+       "t": 2019,
+       "v": 18.664264897257
+      },
+      {
+       "t": 2020,
+       "v": 18.6824769296756
+      },
+      {
+       "t": 2021,
+       "v": 21.3991583305515
+      },
+      {
+       "t": 2022,
+       "v": 23.9856438848418
+      },
+      {
+       "t": 2023,
+       "v": 22.2860785803656
+      },
+      {
+       "t": 2024,
+       "v": 22.0777871635234
+      },
+      {
+       "t": 2025,
+       "v": 22.2061915674267
+      }
+     ],
+     "source_url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=IN",
+     "api_url": "https://api.worldbank.org/v2/country/IND/indicator/NE.EXP.GNFS.ZS?format=json&per_page=70"
+    },
+    {
+     "code": "BX.KLT.DINV.CD.WD",
+     "label": "FDI, net inflows",
+     "unit": "current US$",
+     "wb_name": "Foreign direct investment, net inflows (BoP, current US$)",
+     "points": [
+      {
+       "t": 1970,
+       "v": 45460000
+      },
+      {
+       "t": 1971,
+       "v": 47659999.9
+      },
+      {
+       "t": 1972,
+       "v": 17789999.9
+      },
+      {
+       "t": 1973,
+       "v": 37909999.9
+      },
+      {
+       "t": 1974,
+       "v": 56969999.9
+      },
+      {
+       "t": 1975,
+       "v": -10326246.7051639
+      },
+      {
+       "t": 1976,
+       "v": -7706430.54257424
+      },
+      {
+       "t": 1977,
+       "v": -36060000
+      },
+      {
+       "t": 1978,
+       "v": 18090000
+      },
+      {
+       "t": 1979,
+       "v": 48570000
+      },
+      {
+       "t": 1980,
+       "v": 79159999.9
+      },
+      {
+       "t": 1981,
+       "v": 91920000
+      },
+      {
+       "t": 1982,
+       "v": 72079999.9
+      },
+      {
+       "t": 1983,
+       "v": 5639999.9
+      },
+      {
+       "t": 1984,
+       "v": 19239999.9
+      },
+      {
+       "t": 1985,
+       "v": 106090000
+      },
+      {
+       "t": 1986,
+       "v": 117730000
+      },
+      {
+       "t": 1987,
+       "v": 212319999.9
+      },
+      {
+       "t": 1988,
+       "v": 91250000
+      },
+      {
+       "t": 1989,
+       "v": 252099999.9
+      },
+      {
+       "t": 1990,
+       "v": 236690000
+      },
+      {
+       "t": 1991,
+       "v": 73537638.388533
+      },
+      {
+       "t": 1992,
+       "v": 276512438.973893
+      },
+      {
+       "t": 1993,
+       "v": 550370024.929383
+      },
+      {
+       "t": 1994,
+       "v": 973271468.722873
+      },
+      {
+       "t": 1995,
+       "v": 2143628110.28391
+      },
+      {
+       "t": 1996,
+       "v": 2426057021.91092
+      },
+      {
+       "t": 1997,
+       "v": 3577330042.34585
+      },
+      {
+       "t": 1998,
+       "v": 2634651657.7714
+      },
+      {
+       "t": 1999,
+       "v": 2168591054.37924
+      },
+      {
+       "t": 2000,
+       "v": 3584217307.18755
+      },
+      {
+       "t": 2001,
+       "v": 5128093561.62688
+      },
+      {
+       "t": 2002,
+       "v": 5208967106.27894
+      },
+      {
+       "t": 2003,
+       "v": 3681984671.43428
+      },
+      {
+       "t": 2004,
+       "v": 5429250989.85717
+      },
+      {
+       "t": 2005,
+       "v": 7269407225.61438
+      },
+      {
+       "t": 2006,
+       "v": 20029119267.1396
+      },
+      {
+       "t": 2007,
+       "v": 25227740886.6819
+      },
+      {
+       "t": 2008,
+       "v": 43406277075.8108
+      },
+      {
+       "t": 2009,
+       "v": 35581372929.6641
+      },
+      {
+       "t": 2010,
+       "v": 27396885033.7838
+      },
+      {
+       "t": 2011,
+       "v": 36498654597.8589
+      },
+      {
+       "t": 2012,
+       "v": 23995685014.2141
+      },
+      {
+       "t": 2013,
+       "v": 28153031270.3202
+      },
+      {
+       "t": 2014,
+       "v": 34576643694.1382
+      },
+      {
+       "t": 2015,
+       "v": 44009492129.5319
+      },
+      {
+       "t": 2016,
+       "v": 44458571545.798
+      },
+      {
+       "t": 2017,
+       "v": 39966091358.7384
+      },
+      {
+       "t": 2018,
+       "v": 42117450737.2644
+      },
+      {
+       "t": 2019,
+       "v": 50610647353.5911
+      },
+      {
+       "t": 2020,
+       "v": 64362364994.3754
+      },
+      {
+       "t": 2021,
+       "v": 44727277562.881
+      },
+      {
+       "t": 2022,
+       "v": 49940258404.2659
+      },
+      {
+       "t": 2023,
+       "v": 28086193530.3979
+      },
+      {
+       "t": 2024,
+       "v": 27139853378.1402
+      },
+      {
+       "t": 2025,
+       "v": 40791693366.9814
+      }
+     ],
+     "source_url": "https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD?locations=IN",
+     "api_url": "https://api.worldbank.org/v2/country/IND/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=70"
+    },
+    {
+     "code": "SL.TLF.CACT.FE.ZS",
+     "label": "Female labour force participation (ILO est.)",
+     "unit": "% of female pop. 15+",
+     "wb_name": "Labor force participation rate, female (% of female population ages 15+) (modeled ILO estimate)",
+     "points": [
+      {
+       "t": 1990,
+       "v": 30.257
+      },
+      {
+       "t": 1991,
+       "v": 30.361
+      },
+      {
+       "t": 1992,
+       "v": 30.476
+      },
+      {
+       "t": 1993,
+       "v": 30.595
+      },
+      {
+       "t": 1994,
+       "v": 30.736
+      },
+      {
+       "t": 1995,
+       "v": 31.331
+      },
+      {
+       "t": 1996,
+       "v": 31.934
+      },
+      {
+       "t": 1997,
+       "v": 32.542
+      },
+      {
+       "t": 1998,
+       "v": 33.157
+      },
+      {
+       "t": 1999,
+       "v": 33.775
+      },
+      {
+       "t": 2000,
+       "v": 34.397
+      },
+      {
+       "t": 2001,
+       "v": 34.483
+      },
+      {
+       "t": 2002,
+       "v": 34.57
+      },
+      {
+       "t": 2003,
+       "v": 34.66
+      },
+      {
+       "t": 2004,
+       "v": 34.753
+      },
+      {
+       "t": 2005,
+       "v": 34.852
+      },
+      {
+       "t": 2006,
+       "v": 33.499
+      },
+      {
+       "t": 2007,
+       "v": 32.179
+      },
+      {
+       "t": 2008,
+       "v": 30.892
+      },
+      {
+       "t": 2009,
+       "v": 29.641
+      },
+      {
+       "t": 2010,
+       "v": 28.425
+      },
+      {
+       "t": 2011,
+       "v": 27.583
+      },
+      {
+       "t": 2012,
+       "v": 26.764
+      },
+      {
+       "t": 2013,
+       "v": 26.669
+      },
+      {
+       "t": 2014,
+       "v": 26.607
+      },
+      {
+       "t": 2015,
+       "v": 26.582
+      },
+      {
+       "t": 2016,
+       "v": 26.575
+      },
+      {
+       "t": 2017,
+       "v": 26.578
+      },
+      {
+       "t": 2018,
+       "v": 26.568
+      },
+      {
+       "t": 2019,
+       "v": 26.539
+      },
+      {
+       "t": 2020,
+       "v": 25.998
+      },
+      {
+       "t": 2021,
+       "v": 27.724
+      },
+      {
+       "t": 2022,
+       "v": 29.348
+      },
+      {
+       "t": 2023,
+       "v": 30.984
+      },
+      {
+       "t": 2024,
+       "v": 32.415
+      },
+      {
+       "t": 2025,
+       "v": 32.425
+      }
+     ],
+     "source_url": "https://data.worldbank.org/indicator/SL.TLF.CACT.FE.ZS?locations=IN",
+     "api_url": "https://api.worldbank.org/v2/country/IND/indicator/SL.TLF.CACT.FE.ZS?format=json&per_page=70"
+    },
+    {
+     "code": "SH.XPD.CHEX.GD.ZS",
+     "label": "Current health expenditure",
+     "unit": "% of GDP",
+     "wb_name": "Current health expenditure (% of GDP)",
+     "points": [
+      {
+       "t": 2000,
+       "v": 4.10568476
+      },
+      {
+       "t": 2001,
+       "v": 4.33754253
+      },
+      {
+       "t": 2002,
+       "v": 4.31453371
+      },
+      {
+       "t": 2003,
+       "v": 4.07877731
+      },
+      {
+       "t": 2004,
+       "v": 4.02679491
+      },
+      {
+       "t": 2005,
+       "v": 3.85508275
+      },
+      {
+       "t": 2006,
+       "v": 3.66901541
+      },
+      {
+       "t": 2007,
+       "v": 3.58103991
+      },
+      {
+       "t": 2008,
+       "v": 3.58856082
+      },
+      {
+       "t": 2009,
+       "v": 3.54637694
+      },
+      {
+       "t": 2010,
+       "v": 3.33625913
+      },
+      {
+       "t": 2011,
+       "v": 3.24634218
+      },
+      {
+       "t": 2012,
+       "v": 3.32935286
+      },
+      {
+       "t": 2013,
+       "v": 3.74944186
+      },
+      {
+       "t": 2014,
+       "v": 3.61956549
+      },
+      {
+       "t": 2015,
+       "v": 3.59565973
+      },
+      {
+       "t": 2016,
+       "v": 3.50430417
+      },
+      {
+       "t": 2017,
+       "v": 2.93597651
+      },
+      {
+       "t": 2018,
+       "v": 2.8584938
+      },
+      {
+       "t": 2019,
+       "v": 2.95299792
+      },
+      {
+       "t": 2020,
+       "v": 3.34146094
+      },
+      {
+       "t": 2021,
+       "v": 3.34680939
+      },
+      {
+       "t": 2022,
+       "v": 3.39623499
+      },
+      {
+       "t": 2023,
+       "v": 3.33944035
+      }
+     ],
+     "source_url": "https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?locations=IN",
+     "api_url": "https://api.worldbank.org/v2/country/IND/indicator/SH.XPD.CHEX.GD.ZS?format=json&per_page=70"
+    },
+    {
+     "code": "EG.ELC.ACCS.ZS",
+     "label": "Access to electricity",
+     "unit": "% of population",
+     "wb_name": "Access to electricity (% of population)",
+     "points": [
+      {
+       "t": 1993,
+       "v": 50.9
+      },
+      {
+       "t": 1994,
+       "v": 49.8113098144531
+      },
+      {
+       "t": 1995,
+       "v": 51.4087753295898
+      },
+      {
+       "t": 1996,
+       "v": 53.0035209655762
+      },
+      {
+       "t": 1997,
+       "v": 54.5948638916016
+      },
+      {
+       "t": 1998,
+       "v": 56.1821327209473
+      },
+      {
+       "t": 1999,
+       "v": 60.1
+      },
+      {
+       "t": 2000,
+       "v": 60.3
+      },
+      {
+       "t": 2001,
+       "v": 62
+      },
+      {
+       "t": 2002,
+       "v": 62.3
+      },
+      {
+       "t": 2003,
+       "v": 65.4
+      },
+      {
+       "t": 2004,
+       "v": 64.4
+      },
+      {
+       "t": 2005,
+       "v": 68.8
+      },
+      {
+       "t": 2006,
+       "v": 67.9
+      },
+      {
+       "t": 2007,
+       "v": 72.3
+      },
+      {
+       "t": 2008,
+       "v": 74.1
+      },
+      {
+       "t": 2009,
+       "v": 75
+      },
+      {
+       "t": 2010,
+       "v": 76.3
+      },
+      {
+       "t": 2011,
+       "v": 79.5
+      },
+      {
+       "t": 2012,
+       "v": 79.9
+      },
+      {
+       "t": 2013,
+       "v": 83.1
+      },
+      {
+       "t": 2014,
+       "v": 85.1
+      },
+      {
+       "t": 2015,
+       "v": 88
+      },
+      {
+       "t": 2016,
+       "v": 89.6
+      },
+      {
+       "t": 2017,
+       "v": 91.8
+      },
+      {
+       "t": 2018,
+       "v": 95.7
+      },
+      {
+       "t": 2019,
+       "v": 95.9
+      },
+      {
+       "t": 2020,
+       "v": 96.5
+      },
+      {
+       "t": 2021,
+       "v": 99.6
+      },
+      {
+       "t": 2022,
+       "v": 99.2
+      },
+      {
+       "t": 2023,
+       "v": 99.5
+      },
+      {
+       "t": 2024,
+       "v": 99.9
+      }
+     ],
+     "source_url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=IN",
+     "api_url": "https://api.worldbank.org/v2/country/IND/indicator/EG.ELC.ACCS.ZS?format=json&per_page=70"
+    }
+   ]
+  }
+ },
+ "errors": [
+  {
+   "series": "worldbank:BX.TRF.PWKR.CD.DT",
+   "error": "wb_BX.TRF.PWKR.CD.DT: Command ['curl', '-sS', '--fail', '-m', '90', '-A', 'Mozilla/5.0 (IndiaDataAtlas build script)', '-H', 'Accept: application/json', 'https://api.worldbank.org/v2/country/IND/indic"
+  }
+ ]
+}

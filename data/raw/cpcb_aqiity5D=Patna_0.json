@@ -1,0 +1,174 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 6,
+    "count": 6,
+    "limit": "10",
+    "offset": "0",
+    "records": [
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Patna",
+            "station": "DRM Office Danapur, Patna - BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "25.586562",
+            "longitude": "85.043586",
+            "pollutant_id": "PM2.5",
+            "min_value": "107",
+            "max_value": "283",
+            "avg_value": "212"
+        },
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Patna",
+            "station": "Samanpura, Patna - BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "25.596727",
+            "longitude": "85.085624",
+            "pollutant_id": "PM2.5",
+            "min_value": "139",
+            "max_value": "198",
+            "avg_value": "168"
+        },
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Patna",
+            "station": "Rajbansi Nagar, Patna - BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "25.599486",
+            "longitude": "85.113666",
+            "pollutant_id": "PM2.5",
+            "min_value": "35",
+            "max_value": "82",
+            "avg_value": "59"
+        },
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Patna",
+            "station": "IGSC Planetarium Complex, Patna - BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "25.610369",
+            "longitude": "85.132568",
+            "pollutant_id": "PM2.5",
+            "min_value": "67",
+            "max_value": "154",
+            "avg_value": "104"
+        },
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Patna",
+            "station": "Govt. High School Shikarpur, Patna - BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "25.592539",
+            "longitude": "85.227158",
+            "pollutant_id": "PM2.5",
+            "min_value": "80",
+            "max_value": "149",
+            "avg_value": "118"
+        },
+        {
+            "country": "India",
+            "state": "Bihar",
+            "city": "Patna",
+            "station": "Muradpur, Patna - BSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "25.619651",
+            "longitude": "85.147382",
+            "pollutant_id": "PM2.5",
+            "min_value": "120",
+            "max_value": "159",
+            "avg_value": "138"
+        }
+    ]
+}

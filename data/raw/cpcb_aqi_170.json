@@ -1,0 +1,226 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 571,
+    "count": 10,
+    "limit": "10",
+    "offset": "170",
+    "records": [
+        {
+            "country": "India",
+            "state": "Rajasthan",
+            "city": "Sirohi",
+            "station": "Vedhaynath Colony, Sirohi - RSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "24.885261",
+            "longitude": "72.857549",
+            "pollutant_id": "PM2.5",
+            "min_value": "15",
+            "max_value": "190",
+            "avg_value": "67"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Vasai-Virar",
+            "station": "Bolinj, Vasai-Virar - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "19.445821",
+            "longitude": "72.7988231",
+            "pollutant_id": "PM2.5",
+            "min_value": "NA",
+            "max_value": "NA",
+            "avg_value": "NA"
+        },
+        {
+            "country": "India",
+            "state": "Mizoram",
+            "city": "Aizawl",
+            "station": "Sikulpuikawn, Aizawl - Mizoram PCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "23.7176342",
+            "longitude": "92.7192841",
+            "pollutant_id": "PM2.5",
+            "min_value": "3",
+            "max_value": "32",
+            "avg_value": "13"
+        },
+        {
+            "country": "India",
+            "state": "Punjab",
+            "city": "Jalandhar",
+            "station": "Civil Line, Jalandhar - PPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "31.321907",
+            "longitude": "75.578914",
+            "pollutant_id": "PM2.5",
+            "min_value": "81",
+            "max_value": "207",
+            "avg_value": "137"
+        },
+        {
+            "country": "India",
+            "state": "Punjab",
+            "city": "Patiala",
+            "station": "Model Town, Patiala - PPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "30.349388",
+            "longitude": "76.366642",
+            "pollutant_id": "PM2.5",
+            "min_value": "36",
+            "max_value": "58",
+            "avg_value": "43"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Pune",
+            "station": "Panchawati_Pashan, Pune - IITM",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "18.536457",
+            "longitude": "73.805454",
+            "pollutant_id": "PM2.5",
+            "min_value": "58",
+            "max_value": "205",
+            "avg_value": "96"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Pune",
+            "station": "Dhankawadi, Pune - IITM",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "18.459883",
+            "longitude": "73.852193",
+            "pollutant_id": "PM2.5",
+            "min_value": "77",
+            "max_value": "256",
+            "avg_value": "124"
+        },
+        {
+            "country": "India",
+            "state": "Maharashtra",
+            "city": "Solapur",
+            "station": "Dnyaneshwar Nagar, Solapur - MPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "17.6336264",
+            "longitude": "75.9132495",
+            "pollutant_id": "PM2.5",
+            "min_value": "20",
+            "max_value": "69",
+            "avg_value": "45"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Kanpur",
+            "station": "Nehru Nagar, Kanpur - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.4703136",
+            "longitude": "80.3229863",
+            "pollutant_id": "PM2.5",
+            "min_value": "28",
+            "max_value": "248",
+            "avg_value": "126"
+        },
+        {
+            "country": "India",
+            "state": "Uttar Pradesh",
+            "city": "Kanpur",
+            "station": "FTI Kidwai Nagar, Kanpur - UPPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.428282",
+            "longitude": "80.327067",
+            "pollutant_id": "PM2.5",
+            "min_value": "2",
+            "max_value": "271",
+            "avg_value": "100"
+        }
+    ]
+}

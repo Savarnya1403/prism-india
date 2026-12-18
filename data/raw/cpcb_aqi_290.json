@@ -1,0 +1,226 @@
+{
+    "index_name": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69",
+    "title": "Real time Air Quality Index from various locations",
+    "desc": "Real time Air Quality Index from various locations",
+    "org_type": "Central",
+    "org": [
+        "Ministry of Environment, Forest and Climate Change",
+        "Central Pollution Control Board"
+    ],
+    "sector": [
+        "Environment and Forest",
+        "Industrial Air Pollution",
+        "Residential Air Pollution",
+        "Vehicular Air Pollution"
+    ],
+    "source": "data.gov.in",
+    "catalog_uuid": "a3e7afc6-b799-4ede-b143-8e074b27e062",
+    "visualizable": "1",
+    "active": "1",
+    "created": 1470249000,
+    "updated": 1797606142,
+    "created_date": "2016-04-08T00:00:00Z",
+    "updated_date": "2026-12-18T15:02:22Z",
+    "external_ws": 0,
+    "external_ws_url": "",
+    "target_bucket": {
+        "index": "air_quality",
+        "type": "3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69"
+    },
+    "field": [
+        {
+            "name": "country",
+            "id": "country",
+            "type": "keyword"
+        },
+        {
+            "name": "state",
+            "id": "state",
+            "type": "keyword"
+        },
+        {
+            "name": "city",
+            "id": "city",
+            "type": "keyword"
+        },
+        {
+            "name": "station",
+            "id": "station",
+            "type": "keyword"
+        },
+        {
+            "name": "last_update",
+            "id": "last_update",
+            "type": "keyword"
+        },
+        {
+            "name": "latitude",
+            "id": "latitude",
+            "type": "keyword"
+        },
+        {
+            "name": "longitude",
+            "id": "longitude",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_id",
+            "id": "pollutant_id",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_min",
+            "id": "min_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_max",
+            "id": "max_value",
+            "type": "keyword"
+        },
+        {
+            "name": "pollutant_avg",
+            "id": "avg_value",
+            "type": "keyword"
+        }
+    ],
+    "message": "Resource lists",
+    "version": "2.2.0",
+    "status": "ok",
+    "total": 571,
+    "count": 10,
+    "limit": "10",
+    "offset": "290",
+    "records": [
+        {
+            "country": "India",
+            "state": "Rajasthan",
+            "city": "Jaipur",
+            "station": "Gandhi Nagar, Jaipur-RSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.883708",
+            "longitude": "75.802868",
+            "pollutant_id": "PM2.5",
+            "min_value": "NA",
+            "max_value": "NA",
+            "avg_value": "NA"
+        },
+        {
+            "country": "India",
+            "state": "Rajasthan",
+            "city": "Jodhpur",
+            "station": "Collectorate, Jodhpur - RSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "26.268249",
+            "longitude": "73.0193853",
+            "pollutant_id": "PM2.5",
+            "min_value": "30",
+            "max_value": "151",
+            "avg_value": "72"
+        },
+        {
+            "country": "India",
+            "state": "Odisha",
+            "city": "Baripada",
+            "station": "Meher Colony, Baripada - OSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "21.941841",
+            "longitude": "86.728318",
+            "pollutant_id": "PM2.5",
+            "min_value": "197",
+            "max_value": "344",
+            "avg_value": "268"
+        },
+        {
+            "country": "India",
+            "state": "Odisha",
+            "city": "Bhubaneswar",
+            "station": "Lingraj Mandir, Bhubaneswar - OSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "20.24079",
+            "longitude": "85.836784",
+            "pollutant_id": "PM2.5",
+            "min_value": "60",
+            "max_value": "103",
+            "avg_value": "75"
+        },
+        {
+            "country": "India",
+            "state": "Odisha",
+            "city": "Bileipada",
+            "station": "Tata Township, Bileipada - OSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "22.06156703",
+            "longitude": "85.47409613",
+            "pollutant_id": "PM2.5",
+            "min_value": "54",
+            "max_value": "106",
+            "avg_value": "71"
+        },
+        {
+            "country": "India",
+            "state": "Odisha",
+            "city": "Byasanagar",
+            "station": "Ferro Chrome Colony, Byasanagar - OSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "20.94185",
+            "longitude": "86.1151",
+            "pollutant_id": "PM2.5",
+            "min_value": "55",
+            "max_value": "147",
+            "avg_value": "75"
+        },
+        {
+            "country": "India",
+            "state": "Odisha",
+            "city": "Cuttack",
+            "station": "CDA Area, Cuttack - OSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "20.48891",
+            "longitude": "85.84768",
+            "pollutant_id": "PM2.5",
+            "min_value": "NA",
+            "max_value": "NA",
+            "avg_value": "NA"
+        },
+        {
+            "country": "India",
+            "state": "Odisha",
+            "city": "Keonjhar",
+            "station": "Jagamohanpur, Keonjhar - OSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "21.6439",
+            "longitude": "85.599355",
+            "pollutant_id": "PM2.5",
+            "min_value": "46",
+            "max_value": "87",
+            "avg_value": "68"
+        },
+        {
+            "country": "India",
+            "state": "Odisha",
+            "city": "Rairangpur",
+            "station": "Divisional Forest Office, Rairangpur - OSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "22.265816",
+            "longitude": "86.174829",
+            "pollutant_id": "PM2.5",
+            "min_value": "70",
+            "max_value": "217",
+            "avg_value": "135"
+        },
+        {
+            "country": "India",
+            "state": "Odisha",
+            "city": "Suakati",
+            "station": "OMC Colony, Suakati - OSPCB",
+            "last_update": "18-12-2026 20:00:00",
+            "latitude": "21.606865",
+            "longitude": "85.510538",
+            "pollutant_id": "PM2.5",
+            "min_value": "91",
+            "max_value": "206",
+            "avg_value": "142"
+        }
+    ]
+}
