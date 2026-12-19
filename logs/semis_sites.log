@@ -1,0 +1,5 @@
+dholera 2019 {'year': 2019, 'scene': 'S2A_43QBE_20190403_1_L2A', 'date': '2019-04-03', 'cloud': 0.01, 'roof_share': 0.102, 'roof_km2': 0.068, 'veg_share': 0.88, 'valid_share': 100.0, 'n_scenes': 3, 'roof_share_range': [0.063, 0.109]}
+dholera 2020 {'year': 2020, 'scene': 'S2B_43QBE_20200123_1_L2A', 'date': '2020-01-23', 'cloud': 0.0, 'roof_share': 0.074, 'roof_km2': 0.049, 'veg_share': 30.39, 'valid_share': 100.0, 'n_scenes': 3, 'roof_share_range': [0.059, 0.478]}
+dholera 2021 {'year': 2021, 'scene': 'S2A_43QBE_20210201_1_L2A', 'date': '2021-02-01', 'cloud': 0.0, 'roof_share': 0.134, 'roof_km2': 0.089, 'veg_share': 22.69, 'valid_share': 100.0, 'n_scenes': 3, 'roof_share_range': [0.129, 0.24]}
+dholera 2022 {'year': 2022, 'scene': 'S2B_43QBE_20220211_0_L2A', 'date': '2022-02-11', 'cloud': 0.01, 'roof_share': 0.098, 'roof_km2': 0.065, 'veg_share': 21.82, 'valid_share': 100.0, 'n_scenes': 3, 'roof_share_range': [0.079, 0.139]}
+dholera 2023 {'year': 2023, 'scene': 'S2A_43QBE_20230102_0_L2A', 'date': '2023-01-02', 'cloud': 0.0, 'roof_share': 0.372, 'roof_km2': 0.248, 'veg_share': 25.07, 'valid_share': 100.0, 'n_scenes': 2, 'roof_share_range': [0.263, 0.372]}

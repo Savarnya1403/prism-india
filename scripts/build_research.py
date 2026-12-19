@@ -751,7 +751,226 @@ def longrun_note():
     return rep
 
 
-REPORTS = [r for r in [longrun_note(), derivs_note(), monsoon_note(), cpi_items_note(), states_note(), markets_note(), funds_note(), autos_note(), grid_note(), trade_note(), alt_note(), semis(), power(), prices(), digital(), macro(), health()] if r]
+# =============================================================== Semiconductor supply chain (site/db/semis.json)
+def semis_chain_note():
+    pth = os.path.join(ROOT, "site", "db", "semis.json")
+    if not os.path.exists(pth):
+        return None
+    exn[0] = 0
+    SM = json.load(open(pth)); R = SM["registry"]; T = SM["trade"]; M = [m for m in SM["minerals"] if m.get("top1")]
+    U = R["units"]; ly = T["latest"]
+    chipM = T["stage_series"]["Chips"]["M"]; chipX = T["stage_series"]["Chips"].get("X", {})
+    cp = T["partners"]["Chips"][:8]
+    lbl = lambda n: "Taiwan (Other Asia, nes)" if n == "Other Asia, nes" else n.replace("Rep. of Korea", "South Korea")
+    china = [m for m in M if m["top1"] == "China"]
+    mtop = sorted(M, key=lambda m: -m["top1_share"])[:10]
+    def months(u):
+        a = u["milestones"][0]["date"]; p_ = next((m["date"] for m in u["milestones"] if any(k in m["event"] for k in ("production", "commercial", "Inaugurated"))), None)
+        f = lambda d: dt.date.fromisoformat(d if len(d) == 10 else d + "-15")
+        return round((f(p_) - f(a)).days / 30.4) if p_ else None
+    prod = sorted([(u["short"], months(u)) for u in U if months(u)], key=lambda x: x[1])
+    kinds = {}
+    for e in R["edges"]:
+        kinds[e["kind"]] = kinds.get(e["kind"], 0) + 1
+    mou = sum(1 for e in R["edges"] if e["status"] == "mou")
+    rep = dict(slug="india-chip-supply-chain", short_title="India chip supply chain", section="Semiconductors",
+               title="India's chip units run on imported inputs and Chinese minerals",
+               dek=f"{len(U)} units, {len(R['edges'])} documented supplier links, chip imports of US${chipM[str(ly)] / 1000:.1f} bn in {ly}.",
+               tags=["Semiconductors", "Supply chain", "Critical minerals", "Fab Map"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="Units, suppliers, customers, trade and minerals behind India's semiconductor build-out, each fact tiered by source credibility.",
+                  byline=f"PRISM India Research · {TODAY} · Sources: PIB, PMO, company releases, UN Comtrade, USGS, SIA/BCG, ESA Sentinel-2", section="Semiconductors"))
+    P.append(dict(archetype="A2", section="Semiconductors", title="Packaging is producing; the fab and its inputs remain import-bound",
+                  answer=f"{sum(1 for u in U if u['status'] == 'Operational')} of {len(U)} units produce, all assembly, test or discretes. Chips, tools, gases and minerals still come from a few countries.",
+                  points=[
+                      ("Execution has been fast at the back end", f"{prod[0][0]} took {prod[0][1]} months from approval to production; {prod[-1][0]} took {prod[-1][1]}."),
+                      ("Chip imports dwarf exports", f"India imported US${chipM[str(ly)] / 1000:.1f} bn of integrated circuits in {ly}, {chipM[str(ly)] / max(1, chipX.get(str(ly), 1)):.0f}x its exports; {lbl(cp[0]['partner'])} supplied {cp[0]['share']:.0f}%."),
+                      ("Minerals concentrate in China", f"China is the largest producer of {len(china)} of {len(M)} tracked chip minerals (USGS {M[0]['year']}), and licenses exports of gallium, germanium, antimony, tungsten, indium and rare earths."),
+                      ("Most supplier links are still MoUs", f"{mou} of {len(R['edges'])} documented relationships are non-binding MoUs; contract values are not published."),
+                  ], source="Source: PIB; PMO; company releases; UN Comtrade; USGS MCS 2026; PRISM analysis"))
+    P.append(dict(archetype="A5", section="Semiconductors", exhibit_number=ex_no(),
+                  title=f"{lbl(cp[0]['partner']).split(' (')[0]} and {lbl(cp[1]['partner']).split(' (')[0]} supply {cp[0]['share'] + cp[1]['share']:.0f}% of India's chip imports",
+                  kicker=f"India's imports of integrated circuits (HS 8542) by partner, {ly}",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Share of import value", unit=f"%, {ly}"),
+                               categories=[lbl(x["partner"])[:26] for x in cp], series=[dict(name="s", values=[x["share"] for x in cp])], value_format="0.0", suffix="%", highlight=[lbl(cp[0]["partner"])[:26]], label_width=200),
+                  commentary=[f"Import concentration (HHI) is {T['hhi']['Chips']:,} across partners.", "UN code 490, 'Other Asia, nes', is the UN's reporting label used mainly for Taiwan.", "Imports include chips assembled into phones and PCs in India."],
+                  source="Source: UN Comtrade, reporter India; PRISM analysis"))
+    P.append(dict(archetype="A4", section="Semiconductors", exhibit_number=ex_no(),
+                  title=f"China leads output of {len(china)} of {len(M)} chip minerals tracked",
+                  kicker=f"Largest producer's share of world output, USGS {M[0]['year']}",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Largest producer's share", unit="% of world output"),
+                               categories=[f"{m['mineral']} ({m['top1']})"[:30] for m in mtop], series=[dict(name="s", values=[m["top1_share"] for m in mtop])], value_format="0.0", suffix="%",
+                               highlight=[f"{m['mineral']} ({m['top1']})"[:30] for m in mtop if m["top1"] == "China"], label_width=230),
+                  footnotes=["USGS publishes no country breakdown for germanium."], source="Source: USGS Mineral Commodity Summaries 2026 data release; PRISM analysis"))
+    rows = [[u["short"], u["segment"][:24], f"{u['place'].split(',')[0][:20]}, {u['state'][:14]}", u["milestones"][0]["date"][:7], str(months(u)) if months(u) else "–", u["status"]] for u in U]
+    P.append(dict(archetype="A13", section="Semiconductors", exhibit_number=ex_no(), title=f"{prod[0][0]} reached production {prod[0][1]} months after approval",
+                  kicker="Approval to commercial production, months, per PIB/PMO milestone dates",
+                  table=dict(columns=["Unit", "Segment", "Location", "Approved", "Months to output", "Status"], rows=rows, widths=[1.8, 2.6, 2.8, 1.2, 1.6, 1.8], align=["left", "left", "left", "left", "right", "left"],
+                             highlight_rows=[i for i, u in enumerate(U) if u["status"] == "Operational"]),
+                  source="Source: PIB and PMO releases per milestone; PRISM analysis"))
+    kk = sorted(kinds.items(), key=lambda x: -x[1])
+    P.append(dict(archetype="A5", section="Semiconductors", exhibit_number=ex_no(), title=f"{len(R['edges'])} supplier links are public; {mou} are non-binding MoUs",
+                  kicker="Documented relationships with Indian units, by type",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Relationships", unit="count"), categories=[k for k, _ in kk], series=[dict(name="n", values=[v for _, v in kk])], value_format="0", highlight=[kk[0][0]], label_width=150),
+                  commentary=["Tata Electronics carries most links: PSMC (technology), ASML and Tokyo Electron (tools), Merck, Fujifilm, JSR (materials).", "Gas suppliers have announced plants near Dholera and Sanand; no supply contract is published.", "Contract and tender values are not disclosed by companies or ISM."],
+                  source="Source: PIB; Tata group newsroom; Renesas; Micron; media where flagged tier C"))
+    P.append(dict(archetype="A14", section="Semiconductors", title="Sources and method",
+                  items=["Units, milestones, capacity, jobs: PIB Cabinet and event releases (tier A); PMO releases for Micron and CG Semi inaugurations (tier A).",
+                         "Partners and suppliers: Tata group newsroom (Apr 2026) and Tata-Intel release (tier B); Renesas release for CG Semi equity (tier B); media only where flagged (tier C).",
+                         "Trade: UN Comtrade public API, reporter India, HS 2017/2022 six-digit codes, 2019 to latest full year.",
+                         "Minerals: USGS Mineral Commodity Summaries 2026 data release (doi 10.5066/P1WKQ63T); largest producer's share of the world total.",
+                         "Funding split on the site is implied by published policy rates (Centre 50%, Gujarat 40% of central support), not disbursements.",
+                         "Months to output: first approval to the first production or commercial-production milestone."]))
+    return rep
+
+
+# =============================================================== Events & mobility (site/db/events.json)
+def events_note():
+    pth = os.path.join(ROOT, "site", "db", "events.json")
+    if not os.path.exists(pth):
+        return None
+    exn[0] = 0
+    E = json.load(open(pth)); G = E["gdelt"]; A = E["dgca"]; st = E["features"]["study"]
+    gc = G["daily_cols"]; D = G["daily"]
+    mon = {}
+    for r in D:
+        mon.setdefault(r[0][:7], 0); mon[r[0][:7]] += r[gc.index("protests")]
+    mk = sorted(mon)[-12:]
+    peak = max(mk, key=lambda m: mon[m])
+    months = sorted({r[0] for r in A["share"]})
+    sh = lambda al, m: next((r[2] for r in A["share"] if r[0] == m and r[1] == al), None)
+    ai = lambda m: sh("Air India Group", m) if sh("Air India Group", m) is not None else round(sum(x for x in (sh("Air India", m), sh("Vistara", m), sh("AIX Connect", m)) if x), 1)
+    lm = months[-1]
+    canc_m = A["cancel"][-1][0]
+    canc = sorted([r for r in A["cancel"] if r[0] == canc_m and r[1] != "All scheduled"], key=lambda r: -r[2])
+    states = G["by_state"][:10]
+    rep = dict(slug="india-events-mobility", short_title="Events and mobility", section="Alternative data",
+               title="India's disruption data work bottom-up, not at index level",
+               dek=f"{G['events']:,} news-coded events, DGCA airline statistics and live airspace; protest spikes do not predict next-day Nifty returns.",
+               tags=["Alternative data", "Events", "Aviation", "Protests"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="Protests, strikes and blockades from GDELT, airline traffic from DGCA and aircraft from OpenSky, tested against market returns.",
+                  byline=f"PRISM India Research · {TODAY} · Sources: GDELT, DGCA, OpenSky, USGS, GDACS, NSE", section="Alternative data"))
+    P.append(dict(archetype="A2", section="Alternative data", title="Event data sharpen sector calls; they do not time the index",
+                  answer=f"Protest spikes carry no next-day signal for the Nifty 50 (correlation {st['corr']}), but state- and sector-level disruption and airline data are usable inputs.",
+                  points=[
+                      ("Protest coverage is spiky, not trending", f"Protest events peaked in {ml(peak + '-01')} at {mon[peak]:,} in a month; the 12-month range runs from {min(mon[m] for m in mk):,} to {mon[peak]:,}."),
+                      ("Index-level tests are null", f"On {st['n_high']} high-protest days the next-day Nifty return averaged {st['mean_high']:+.3f}% (t = {st['t_high']}), against {st['mean_rest']:+.3f}% on other days."),
+                      ("Airline share keeps concentrating", f"IndiGo carried {sh('Indigo', lm)}% of domestic passengers in {ml(lm + '-01')}; SpiceJet fell to {sh('SpiceJet', lm)}%."),
+                      ("Reliability differs sharply by airline", f"{canc[0][1]} cancelled {canc[0][2]:.1f}% of flights in {ml(canc_m + '-01')}, against {canc[-1][2]:.2f}% at {canc[-1][1]}."),
+                  ], source="Source: GDELT 1.0 events; DGCA monthly reports; NSE; PRISM analysis"))
+    P.append(dict(archetype="A4", section="Alternative data", exhibit_number=ex_no(), title=f"Protest events peaked in {ml(peak + '-01')} at {mon[peak]:,}",
+                  kicker="Protest events located in India by month, CAMEO 14x, distinct GDELT events",
+                  exhibit=dict(type="bar-vertical", subtitle=dict(metric="Protest events", unit="count per month"), categories=[ms(m + "-01") for m in mk],
+                               series=[dict(name="Protests", values=[mon[m] for m in mk])], value_format="0", highlight=ms(peak + "-01")),
+                  footnotes=["Machine-coded from news; counts move with media coverage. The latest month may be partial."],
+                  source="Source: GDELT 1.0 daily event files; PRISM analysis"))
+    P.append(dict(archetype="A5", section="Alternative data", exhibit_number=ex_no(), title=f"{states[0][0]} and {states[1][0]} led protest events in the last 30 days",
+                  kicker="Protest events by state, last 30 days of data",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Protest events", unit="count, last 30 days"), categories=[r[0][:26] for r in states],
+                               series=[dict(name="Protests", values=[r[1] for r in states])], value_format="0", highlight=[states[0][0][:26]], label_width=170),
+                  commentary=["National stories datelined New Delhi inflate Delhi's count.", "Use state shares with company plant and store locations to size local disruption risk.",
+                              "Blockades (CAMEO 144) are rarer and map most directly to logistics delays."],
+                  source="Source: GDELT 1.0 daily event files; PRISM analysis"))
+    P.append(dict(archetype="A5", section="Alternative data", exhibit_number=ex_no(), title=f"IndiGo's domestic share reached {sh('Indigo', lm)}% in {ml(lm + '-01')}",
+                  kicker="Domestic market share by passengers carried, monthly",
+                  exhibit=dict(type="line", subtitle=dict(metric="Market share", unit="% of domestic passengers"), categories=[ms(m + "-01") for m in months],
+                               series=[dict(name="IndiGo", values=[sh("Indigo", m) for m in months], color=X.BLUE), dict(name="Air India group", values=[ai(m) for m in months], color=X.NAVY)],
+                               value_format="0.0", suffix="%"),
+                  commentary=[f"Air India group, including Vistara and AIX Connect before the merger, held {ai(lm)}% in {ml(lm + '-01')}.",
+                              f"Akasa reached {sh('Akasa Air', lm)}%; SpiceJet {sh('SpiceJet', lm)}%.", "December 2025's IndiGo dip lines up with its schedule disruption that month."],
+                  source="Source: DGCA monthly domestic traffic reports; PRISM analysis"))
+    P.append(dict(archetype="A4", section="Alternative data", exhibit_number=ex_no(), title=f"{canc[0][1]} cancelled {canc[0][2]:.0f}% of flights in {ml(canc_m + '-01')}",
+                  kicker="Cancellation rate by airline, scheduled domestic flights",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Cancellation rate", unit=f"% of scheduled flights, {ml(canc_m + '-01')}"), categories=[r[1] for r in canc],
+                               series=[dict(name="Rate", values=[r[2] for r in canc])], value_format="0.00", suffix="%", highlight=[canc[0][1]], label_width=150),
+                  source="Source: DGCA monthly domestic traffic report"))
+    P.append(dict(archetype="A13", section="Alternative data", exhibit_number=ex_no(), title="Protest spikes do not predict next-day Nifty returns",
+                  kicker="Next-day Nifty 50 return on high-protest days vs other trading days",
+                  table=dict(columns=["Group", "Trading days", "Mean next-day return %", "t-stat"],
+                             rows=[["Top-decile protest z-score", str(st["n_high"]), f"{st['mean_high']:+.3f}", str(st["t_high"])], ["All other days", str(st["n_rest"]), f"{st['mean_rest']:+.3f}", "–"],
+                                   ["Difference", "", f"{st['diff']:+.3f}", ""], ["Correlation, z vs next-day return", "", f"{st['corr']:+.3f}", ""]],
+                             widths=[4, 2, 3, 2], align=["left", "right", "right", "right"]),
+                  source="Source: GDELT; NSE index closes; PRISM analysis. z-score vs trailing 60 trading days."))
+    P.append(dict(archetype="A14", section="Alternative data", title="Sources and method",
+                  items=["GDELT 1.0 daily event files: events whose action geography is India; CAMEO 14x protest, 143 strike, 144 blockade, 145 riot, 18-20 violence. Each event keeps its source URL.",
+                         "Transport disruption flag: protest events whose article URL names highways, railways, rail/rasta roko, chakka jam, truckers or transport strikes.",
+                         "DGCA monthly domestic traffic reports (public S3 mirror of dgca.gov.in), parsed for passengers, share, cancellations and on-time performance.",
+                         "OpenSky Network anonymous state vectors over India; airline from ICAO callsign prefix. USGS earthquake catalogue; GDACS alerts.",
+                         "Event study: trading days with protest-count z-score (vs trailing 60 days) in the top decile; next-day Nifty 50 close-to-close return.",
+                         "NTES live train status and NPCI/FASTag data are behind captchas or bot protection and are linked, not scraped."]))
+    return rep
+
+
+# =============================================================== Satellite signals (site/db/sat.json)
+def sat_note():
+    pth = os.path.join(ROOT, "site", "db", "sat.json")
+    if not os.path.exists(pth):
+        return None
+    exn[0] = 0
+    S = json.load(open(pth)); sites = S["sites"]
+    res = sorted([s for s in sites if s.get("cwc") and s["cwc"]["r"] is not None], key=lambda s: -s["cwc"]["r"])
+    rv = [s for s in sites if s["theme"] == "reservoir" and s["sig"].get("yoy_pct") is not None]
+    rv.sort(key=lambda s: s["sig"]["yoy_pct"])
+    kh = next(s for s in sites if s["id"] == "khavda"); pv = next(s for s in sites if s["id"] == "pavagada")
+    def dry(s, months=(12, 1, 2)):
+        se = s["series"]; return [(m, v) for m, v, q in zip(se["month"], se["panel_km2"], se["valid_share"]) if q >= 0.6 and int(m[5:]) in months and v is not None]
+    def season_max(pts):
+        out = {}
+        for m, v in pts:
+            yr = int(m[:4]) - (0 if int(m[5:]) == 12 else 1)  # season labelled by its December year: Dec 2026-Feb 2027 = 2026
+            out[yr] = max(out.get(yr, 0), v)
+        return out
+    khs, pvs = season_max(dry(kh)), season_max(dry(pv))
+    _lm = max(dry(kh))[0]; kh_last = f"{MON[int(_lm[5:]) - 1]} {_lm[:4]}"
+    yrs = sorted(set(khs) | set(pvs))
+    C = S["cwc"]; nat = C["national"][-1]
+    rep = dict(slug="india-satellite-signals", short_title="Satellite signals", section="Alternative data",
+               title="Satellite water area tracks official reservoir storage closely",
+               dek=f"{len(sites)} sites, {sum(s['n'] for s in sites):,} Sentinel-2 observations; reservoir area correlates with CWC storage at r up to {res[0]['cwc']['r']:.2f}.",
+               tags=["Alternative data", "Satellite", "Reservoirs", "Solar"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="Sentinel-2 imagery measured monthly at reservoirs, solar parks, mines, megaprojects and crop belts, validated against CWC bulletins.",
+                  byline=f"PRISM India Research · {TODAY} · Sources: ESA Copernicus Sentinel-2, CWC, NASA FIRMS", section="Alternative data"))
+    P.append(dict(archetype="A2", section="Alternative data", title="Reservoir area is a validated proxy; solar build-out shows clearly",
+                  answer=f"Open-water area tracks CWC live storage at r of {res[-1]['cwc']['r']:.2f} to {res[0]['cwc']['r']:.2f} across {len(res)} reservoirs, so it can fill gaps between weekly bulletins.",
+                  points=[
+                      ("Validation holds across basins", f"{res[0]['name'].split(',')[0]} reaches r = {res[0]['cwc']['r']:.3f}; steep gorge reservoirs score lower because area changes little with volume."),
+                      ("Storage is below last year", f"{rv[0]['name'].split(',')[0]} water area is {rv[0]['sig']['yoy_pct']:+.0f}% year on year; CWC shows {nat[4]}% of live capacity on {nat[0]}."),
+                      ("Khavda's panels are visible from orbit", f"Panel-like area at Khavda rose from {khs.get(yrs[0], 0):.0f} km² to {khs[max(khs)]:.0f} km² by {kh_last}."),
+                      ("Mature parks stay flat", f"Pavagada, finished by 2020, has held near {pvs[max(pvs)]:.0f} km² each dry season since, a built-in control."),
+                  ], source="Source: ESA Sentinel-2 via Earth Search; CWC weekly bulletins; PRISM analysis"))
+    P.append(dict(archetype="A5", section="Alternative data", exhibit_number=ex_no(), title=f"Water area tracks CWC storage at r up to {res[0]['cwc']['r']:.3f}",
+                  kicker="Correlation of satellite open-water area with CWC live storage, by reservoir",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Pearson correlation", unit="r, scenes within 7 days of a bulletin"),
+                               categories=[s["name"].split(",")[0][:26] for s in res], series=[dict(name="r", values=[s["cwc"]["r"] for s in res])], value_format="0.000",
+                               highlight=[res[0]["name"].split(",")[0][:26]], label_width=190),
+                  commentary=["High r means the satellite series can stand in between weekly bulletins and for unmonitored lakes.", "Gorge reservoirs (Sardar Sarovar, Mettur) change area less per unit of volume.",
+                              f"Pairs per reservoir range from {min(len(s['cwc']['pairs']) for s in res)} to {max(len(s['cwc']['pairs']) for s in res)}; CWC history starts mid-2025."],
+                  source="Source: ESA Sentinel-2; Central Water Commission weekly bulletins; PRISM analysis"))
+    P.append(dict(archetype="A4", section="Alternative data", exhibit_number=ex_no(), title=f"{rv[0]['name'].split(',')[0]} shows the largest year-on-year fall in water area",
+                  kicker="Open-water area, latest clear month vs same month a year earlier",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Change in water area", unit="% year on year"), categories=[s["name"].split(",")[0][:26] for s in rv],
+                               series=[dict(name="YoY", values=[s["sig"]["yoy_pct"] for s in rv])], value_format="0.0", suffix="%", highlight=[rv[0]["name"].split(",")[0][:26]], label_width=190),
+                  source="Source: ESA Sentinel-2; PRISM analysis"))
+    P.append(dict(archetype="A5", section="Alternative data", exhibit_number=ex_no(), title=f"Khavda's panel area rose to {khs[max(khs)]:.0f} km² by {kh_last}",
+                  kicker="Peak panel-like area in each Dec-Feb dry season",
+                  exhibit=dict(type="line", subtitle=dict(metric="Panel-like surface", unit="km², dry-season peak"), categories=[f"{y}-{str(y + 1)[2:]}" for y in yrs],
+                               series=[dict(name="Khavda", values=[khs.get(y) for y in yrs], color=X.BLUE), dict(name="Pavagada", values=[pvs.get(y) for y in yrs], color=X.NAVY)], value_format="0"),
+                  commentary=["Khavda is a lower bound: panels over bright desert sand are under-detected.", "Pavagada, complete since 2020, is the control: its flat line shows the measure is stable.",
+                              "Use the trend against company capacity disclosures, not the level."],
+                  source="Source: ESA Sentinel-2; PRISM analysis"))
+    P.append(dict(archetype="A14", section="Alternative data", title="Sources and method",
+                  items=["Imagery: ESA Copernicus Sentinel-2 L2A from the Earth Search STAC on AWS Open Data; clearest scene per month by the scene classification layer.",
+                         "Water: NDWI (green − NIR)/(green + NIR) > 0. Panels: NIR < 0.17, SWIR/NIR > 1.7, blue/red > 0.65, calibrated on Pavagada.",
+                         "Reflectance offset: removed only where the metadata flags it and the data agree (no pixel below 1,000 DN).",
+                         "Validation: CWC weekly bulletins (rsms.cwc.gov.in) parsed for live storage; Pearson r on scene-bulletin pairs within 7 days.",
+                         "Signals use months with at least 60% clear pixels; solar Dec-Feb only; mines Jan-Mar only and low confidence.",
+                         "Windows are analysis boxes around named features, checked visually; they are not plot boundaries."]))
+    return rep
+
+
+REPORTS = [r for r in [events_note(), sat_note(), semis_chain_note(), longrun_note(), derivs_note(), monsoon_note(), cpi_items_note(), states_note(), markets_note(), funds_note(), autos_note(), grid_note(), trade_note(), alt_note(), semis(), power(), prices(), digital(), macro(), health()] if r]
 os.makedirs(os.path.join(ROOT, "research"), exist_ok=True)
 for rep in REPORTS:
     check_titles(rep)

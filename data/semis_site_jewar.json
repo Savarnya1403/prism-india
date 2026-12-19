@@ -1,0 +1,132 @@
+{
+ "id": "jewar",
+ "name": "Jewar / YEIDA near Noida International Airport (UP)",
+ "lat": 28.195,
+ "lon": 77.6,
+ "km": 10,
+ "units": [
+  "HCL \u2013 Foxconn"
+ ],
+ "series": [
+  {
+   "year": 2019,
+   "scene": "S2B_43RGM_20190425_1_L2A",
+   "date": "2019-04-25",
+   "cloud": 0.0,
+   "roof_share": 0.003,
+   "roof_km2": 0.003,
+   "veg_share": 9.39,
+   "valid_share": 100.0,
+   "n_scenes": 4,
+   "roof_share_range": [
+    0.001,
+    0.026
+   ]
+  },
+  {
+   "year": 2020,
+   "scene": "S2B_43RGM_20200310_1_L2A",
+   "date": "2020-03-10",
+   "cloud": 0.0,
+   "roof_share": 0.021,
+   "roof_km2": 0.022,
+   "veg_share": 92.42,
+   "valid_share": 100.0,
+   "n_scenes": 4,
+   "roof_share_range": [
+    0.002,
+    0.037
+   ]
+  },
+  {
+   "year": 2021,
+   "scene": "S2A_43RGM_20210208_1_L2A",
+   "date": "2021-02-08",
+   "cloud": 0.0,
+   "roof_share": 0.004,
+   "roof_km2": 0.004,
+   "veg_share": 85.51,
+   "valid_share": 100.0,
+   "n_scenes": 4,
+   "roof_share_range": [
+    0.0,
+    0.032
+   ]
+  },
+  {
+   "year": 2022,
+   "scene": "S2A_43RGM_20220305_0_L2A",
+   "date": "2022-03-05",
+   "cloud": 0.0,
+   "roof_share": 0.037,
+   "roof_km2": 0.039,
+   "veg_share": 91.03,
+   "valid_share": 100.0,
+   "n_scenes": 4,
+   "roof_share_range": [
+    0.032,
+    0.357
+   ]
+  },
+  {
+   "year": 2023,
+   "scene": "S2A_43RGM_20230310_0_L2A",
+   "date": "2023-03-10",
+   "cloud": 0.0,
+   "roof_share": 0.248,
+   "roof_km2": 0.259,
+   "veg_share": 83.44,
+   "valid_share": 100.0,
+   "n_scenes": 4,
+   "roof_share_range": [
+    0.171,
+    0.357
+   ]
+  },
+  {
+   "year": 2024,
+   "scene": "S2A_43RGM_20240314_0_L2A",
+   "date": "2024-03-14",
+   "cloud": 0.22,
+   "roof_share": 0.4,
+   "roof_km2": 0.419,
+   "veg_share": 79.22,
+   "valid_share": 100.0,
+   "n_scenes": 4,
+   "roof_share_range": [
+    0.166,
+    0.672
+   ]
+  },
+  {
+   "year": 2025,
+   "scene": "S2B_43RGM_20250324_0_L2A",
+   "date": "2025-03-24",
+   "cloud": 0.0,
+   "roof_share": 0.994,
+   "roof_km2": 1.04,
+   "veg_share": 75.66,
+   "valid_share": 100.0,
+   "n_scenes": 4,
+   "roof_share_range": [
+    0.275,
+    2.535
+   ]
+  },
+  {
+   "year": 2026,
+   "scene": "S2A_43RGM_20260306_2_L2A",
+   "date": "2026-03-06",
+   "cloud": 0.0,
+   "roof_share": 1.072,
+   "roof_km2": 1.122,
+   "veg_share": 76.99,
+   "valid_share": 100.0,
+   "n_scenes": 4,
+   "roof_share_range": [
+    0.693,
+    1.075
+   ]
+  }
+ ]
+}

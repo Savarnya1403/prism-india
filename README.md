@@ -40,7 +40,16 @@ About 86.7M rows / 615M values in 22 Parquet tables, queryable with DuckDB. `scr
 - `misc_wh.py`: BSE bhavcopy, World Bank WDI bulk (1,400 indicators), MoSPI CPI/WPI items, NAS, PLFS, ASI.
 - `nfhs_wh.py`: NFHS-6 state fact sheets. `alt_wh.py`: Wikidata-verified Wikipedia attention, App Store India charts.
 
-## Setup
+## Semiconductor supply chain (scripts/semis/, Fab Map view)
+- `registry.py`: hand-curated units, milestones, ownership, 37 supplier/partner/customer links, China export controls and
+  known data gaps. Every fact carries a source URL and a credibility tier (A government/official statistics, B company primary,
+  C reputable media only where no A/B exists).
+- `trade.py`: UN Comtrade India imports/exports by HS6 x partner, 2019-2025, for chips, discretes, fab tools, wafers, gases, metals.
+- USGS Mineral Commodity Summaries 2026 data release: world production by country for 15 chip-critical minerals.
+- SIA/BCG (May 2024) Exhibit 2 regional value-added shares, parsed by label position (ambiguous rows left out).
+- `site_change.py`: Sentinel-2 L2A (AWS Open Data) dry-season roof-like surface around Dholera, Sanand, Jagiroad, Jewar, 2019-2026.
+- `derive.py`: joins the above with NSE prices (event study for CG Power, Kaynes) into `site/db/semis.json`.
+
     git clone https://github.com/Savarnya1403/prism-india && cd prism-india
     ./setup.sh       # Python environment (the only thing not committed)
     ./serve.sh       # http://localhost:8790

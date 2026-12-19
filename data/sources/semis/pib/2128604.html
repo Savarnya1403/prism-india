@@ -1,0 +1,1175 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Cabinet approves semiconductor unit in Uttar Pradesh" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=2128604" /><meta property="og:description" content="The Union Cabinet chaired by the Prime Minister Shri Narendra Modi today approved the establishment of one more semiconductor unit under India Semiconductor Mission. 
+
+Already five semiconductor uni" /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="zx7khuqxh5kjg2zfxrda-f-3e043f9bb-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":48,"ak.ipv":4,"ak.proto":"h2","ak.rid":"11ce96fd","ak.r":43830,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":49612,"ak.gh":"23.63.84.157","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1797635142","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==BXjlA/QEjyOWITYRr5Y7D/gV97KypxRzqXDDpbV9Iy2YJnGf/eQ8mfXx2mqf0oCIB2I+7WXaukqY1Waduw5I3OZKKy7VvnIJ4G/kI7mTkMeMfoumH+n6NRV2R5WDBqo6AxGprdsCnKXguwlz+tTABqE07lN4JHoLfCpuIKuNxgmzEjHMLEoq55H9Gmc49yQBLsBx23ZCytHT8UhZ1+eLEVF9U52smLga/+poy80Yy4EbcXxKhCY/hMezYPDzorthCUqB5yOds4EH1FooXJCsf6yxw0ttNYm85p4iuD+iIYA5ckdBXsY8LhTBYoCIfWhzQhHfgY1iEK+woNNKZBQT7LtSTGQR12SJgivvZx4ymdsGTbheUAzalkYjiQeVresvpVTGwCVWQlXXaF5bg1gSkM22C9nbUFhCPrj/n78mBcQ=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=2128604&amp;reg=48&amp;lang=2" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639191042600000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="G6qkUY363Q2w4a3tWabwagh5ayb8+oA8hJjwMD8uQmQB4nqZcZxi9CVi3IJOKu4naqsh04ZKwGffmzf1Z+6JqiYnXCy8IFsygUZxdYEVNLEhw7sCpjpyf2iWWUHARVnw8za15W8jjGEKbACKL+9HSSA3QZWgyQdeE7X2aEgDwcJSbD0LNm0MrB5du61vre6uHGqpu1FJfqtRhFUp1jKXXsNmnZydeVDw4huqH6uAs1jS5manTXtY6R9/lHwVO2XUg2IJX39B961Tm4SK4iWnjq76bRs=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="2128604" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Cabinet
+                </div>
+                <div id="lg_g"><div class='log_oo'>  <img src='https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9768_20260902_10000501.png' alt='azadi ka amrit mahotsav' /> </div></div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Cabinet approves semiconductor unit in Uttar Pradesh
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle"><br/>Semiconductor mission: Consistent momentum</span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              14 MAY 2025 3:06PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">The Union Cabinet chaired by the Prime Minister Shri Narendra Modi today approved the establishment of one more semiconductor unit under India Semiconductor Mission. </span></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">Already five semiconductor units are in advanced stages of construction.&nbsp; With this sixth unit, Bharat moves forward in its journey to develop the strategically vital semiconductor industry.&nbsp; </span></span></span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">The unit approved today is a joint venture of HCL and Foxconn.&nbsp; HCL has a long history of developing and manufacturing hardware.&nbsp; Foxconn is a global major in electronics manufacturing.&nbsp; Together they will set up a plant near Jewar airport in Yamuna Expressway Industrial Development Authority or YEIDA.</span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">This plant will manufacture display driver chips for mobile phones, laptops, automobiles, PCs, and myriad of other devices that have display.</span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">The plant is designed for 20,000 wafers per month.&nbsp; The design output capacity is 36 million units per month.</span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">Semiconductor industry is now shaping up across the country.&nbsp; World class design facilities have come up in many states across the country.&nbsp; State governments are vigorously pursuing the design firms.&nbsp;</span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">Students and entrepreneurs in 270 academic institutions and 70 startups are working on world class latest design technologies for developing new products. &nbsp;20 products developed by the students of these academic students have been taped out by SCL Mohali.</span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">The new semiconductor unit approved today will attract investment of Rs 3,700 crore.</span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">As the country moves forward in semiconductor journey, the eco system partners have also established their facilities in India.&nbsp; Applied Materials and Lam Research are two of the largest equipment manufacturers.&nbsp; Both have a presence in India now.&nbsp; Merck, Linde, Air Liquide, Inox, and many other gas and chemical suppliers are gearing up for growth of our semiconductor industry.</span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">With the demand for semiconductor increasing with the rapid growth of laptop, mobile phone, server, medical device, power electronics, defence equipment, and consumer electronics manufacturing in Bharat, this new unit will further add to Prime Minister Shri Narendra Modiji&rsquo;s vision of Atmanirbhar Bharat.</span></p>
+
+<p style="text-align:center"><strong><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">***</span></strong></p>
+
+<p style="text-align:justify"><strong><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">MJPS/SKS</span></strong></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 2128604)</span>
+                <span id="lblViews">Visitor Counter : 4409</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2128629' target="_blank">
+                            Urdu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2128665' target="_blank">
+                            Marathi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2128636' target="_blank">
+                            हिन्दी </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2128643' target="_blank">
+                            Nepali </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2128640' target="_blank">
+                            Manipuri </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2128778' target="_blank">
+                            Bengali </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2128631' target="_blank">
+                            Assamese </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2128720' target="_blank">
+                            Punjabi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2128619' target="_blank">
+                            Gujarati </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2128676' target="_blank">
+                            Odia </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2128635' target="_blank">
+                            Tamil </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2128686' target="_blank">
+                            Telugu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2128639' target="_blank">
+                            Kannada </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2128642' target="_blank">
+                            Malayalam </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2128604"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2128604"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2128604"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2128604"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2128604"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Cabinet
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Cabinet approves semiconductor unit in Uttar Pradesh
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            <div style='height:30px;width:100%;'></div>Semiconductor mission: Consistent momentum
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          14 MAY 2025 3:06PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">The Union Cabinet chaired by the Prime Minister Shri Narendra Modi today approved the establishment of one more semiconductor unit under India Semiconductor Mission. </span></span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="color:black">Already five semiconductor units are in advanced stages of construction.&nbsp; With this sixth unit, Bharat moves forward in its journey to develop the strategically vital semiconductor industry.&nbsp; </span></span></span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">The unit approved today is a joint venture of HCL and Foxconn.&nbsp; HCL has a long history of developing and manufacturing hardware.&nbsp; Foxconn is a global major in electronics manufacturing.&nbsp; Together they will set up a plant near Jewar airport in Yamuna Expressway Industrial Development Authority or YEIDA.</span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">This plant will manufacture display driver chips for mobile phones, laptops, automobiles, PCs, and myriad of other devices that have display.</span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">The plant is designed for 20,000 wafers per month.&nbsp; The design output capacity is 36 million units per month.</span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">Semiconductor industry is now shaping up across the country.&nbsp; World class design facilities have come up in many states across the country.&nbsp; State governments are vigorously pursuing the design firms.&nbsp;</span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">Students and entrepreneurs in 270 academic institutions and 70 startups are working on world class latest design technologies for developing new products. &nbsp;20 products developed by the students of these academic students have been taped out by SCL Mohali.</span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">The new semiconductor unit approved today will attract investment of Rs 3,700 crore.</span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">As the country moves forward in semiconductor journey, the eco system partners have also established their facilities in India.&nbsp; Applied Materials and Lam Research are two of the largest equipment manufacturers.&nbsp; Both have a presence in India now.&nbsp; Merck, Linde, Air Liquide, Inox, and many other gas and chemical suppliers are gearing up for growth of our semiconductor industry.</span></p>
+
+<p style="text-align:justify"><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">With the demand for semiconductor increasing with the rapid growth of laptop, mobile phone, server, medical device, power electronics, defence equipment, and consumer electronics manufacturing in Bharat, this new unit will further add to Prime Minister Shri Narendra Modiji&rsquo;s vision of Atmanirbhar Bharat.</span></p>
+
+<p style="text-align:center"><strong><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">***</span></strong></p>
+
+<p style="text-align:justify"><strong><span style="color:black; font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">MJPS/SKS</span></strong></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 2128604)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2128604' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2128604&text=Cabinet approves semiconductor unit in Uttar Pradesh' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2128604' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Cabinet approves semiconductor unit in Uttar Pradesh&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2128604&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2128604&title=Cabinet approves semiconductor unit in Uttar Pradesh&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2128604' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2128604&text=Cabinet approves semiconductor unit in Uttar Pradesh' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2128604' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Cabinet approves semiconductor unit in Uttar Pradesh&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2128604&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2128604&title=Cabinet approves semiconductor unit in Uttar Pradesh&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Cabinet approves semiconductor unit in Uttar Pradesh" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" value="&lt;br/>Semiconductor mission: Consistent momentum" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:black&quot;>The Union Cabinet chaired by the Prime Minister Shri Narendra Modi today approved the establishment of one more semiconductor unit under India Semiconductor Mission. &lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;color:black&quot;>Already five semiconductor units are in advanced stages of construction.&amp;nbsp; With this sixth unit, Bharat moves forward in its journey to develop the strategically vital semiconductor industry.&amp;nbsp; &lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;color:black; font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>The unit approved today is a joint venture of HCL and Foxconn.&amp;nbsp; HCL has a long history of developing and manufacturing hardware.&amp;nbsp; Foxconn is a global major in electronics manufacturing.&amp;nbsp; Together they will set up a plant near Jewar airport in Yamuna Expressway Industrial Development Authority or YEIDA.&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;color:black; font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>This plant will manufacture display driver chips for mobile phones, laptops, automobiles, PCs, and myriad of other devices that have display.&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;color:black; font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>The plant is designed for 20,000 wafers per month.&amp;nbsp; The design output capacity is 36 million units per month.&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;color:black; font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>Semiconductor industry is now shaping up across the country.&amp;nbsp; World class design facilities have come up in many states across the country.&amp;nbsp; State governments are vigorously pursuing the design firms.&amp;nbsp;&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;color:black; font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>Students and entrepreneurs in 270 academic institutions and 70 startups are working on world class latest design technologies for developing new products. &amp;nbsp;20 products developed by the students of these academic students have been taped out by SCL Mohali.&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;color:black; font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>The new semiconductor unit approved today will attract investment of Rs 3,700 crore.&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;color:black; font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>As the country moves forward in semiconductor journey, the eco system partners have also established their facilities in India.&amp;nbsp; Applied Materials and Lam Research are two of the largest equipment manufacturers.&amp;nbsp; Both have a presence in India now.&amp;nbsp; Merck, Linde, Air Liquide, Inox, and many other gas and chemical suppliers are gearing up for growth of our semiconductor industry.&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;color:black; font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>With the demand for semiconductor increasing with the rapid growth of laptop, mobile phone, server, medical device, power electronics, defence equipment, and consumer electronics manufacturing in Bharat, this new unit will further add to Prime Minister Shri Narendra Modiji&amp;rsquo;s vision of Atmanirbhar Bharat.&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;strong>&lt;span style=&quot;color:black; font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>***&lt;/span>&lt;/strong>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;strong>&lt;span style=&quot;color:black; font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>MJPS/SKS&lt;/span>&lt;/strong>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+<input type="hidden" name="__ncforminfo" value="h-C6-tkS4sgKBtspelJXS0282AfzVVDoHBEfh7gHqtGM934VujiNMV2yap_-z9WQ-wMMYxkncFucWgSOsotvFdHRB0dnBbfOrLKkraE8kG7czR1Y0MBA-A=="/></form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>

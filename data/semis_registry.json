@@ -1,0 +1,1067 @@
+{
+ "sources": {
+  "pib_micron": {
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1983128",
+   "tier": "A",
+   "title": "PIB, 6 Dec 2023: Micron project on fast track"
+  },
+  "pib_feb24": {
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2010132",
+   "tier": "A",
+   "title": "PIB, 29 Feb 2024: Cabinet approves three units"
+  },
+  "pib_found": {
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2014078",
+   "tier": "A",
+   "title": "PIB, 13 Mar 2024: PM lays foundation stones"
+  },
+  "pib_kaynes": {
+   "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2050859",
+   "tier": "A",
+   "title": "PIB, 2 Sep 2024: Cabinet approves Kaynes unit"
+  },
+  "pib_hcl": {
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2128604",
+   "tier": "A",
+   "title": "PIB, 14 May 2025: Cabinet approves HCL-Foxconn unit"
+  },
+  "pib_aug25": {
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2155456",
+   "tier": "A",
+   "title": "PIB, 12 Aug 2025: Cabinet approves four units"
+  },
+  "pib_cgpilot": {
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2161666",
+   "tier": "A",
+   "title": "PIB, 28 Aug 2025: CG Semi OSAT pilot line inaugurated"
+  },
+  "pmo_micron": {
+   "url": "https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-micron-technologys-semiconductor-assembly-test-and-packaging-atmp-facility-in-sanandgujarat/",
+   "tier": "A",
+   "title": "PMO, 28 Feb 2026: PM inaugurates Micron ATMP"
+  },
+  "pib_kaynesop": {
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247278",
+   "tier": "A",
+   "title": "PIB, 31 Mar 2026: PM inaugurates Kaynes plant"
+  },
+  "pib_may26": {
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2258119",
+   "tier": "A",
+   "title": "PIB, 5 May 2026: Cabinet approves two units"
+  },
+  "pmo_cg": {
+   "url": "https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-the-cg-semi-outsourced-semiconductor-assembly-and-test-osat-facility-in-sanand-gujarat/",
+   "tier": "A",
+   "title": "PMO, 4 Jul 2026: PM inaugurates CG Semi OSAT"
+  },
+  "pmo_ism2": {
+   "url": "https://www.pmindia.gov.in/?p=16882929",
+   "tier": "A",
+   "title": "PMO, 15 Jul 2026: Cabinet approves Semicon 2.0 (Rs 1,27,500 crore)"
+  },
+  "pib_sep26": {
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2311726",
+   "tier": "A",
+   "title": "PIB, 17 Sep 2026: SEMICON India 2026"
+  },
+  "gj_policy": {
+   "url": "https://gsem.gujarat.gov.in/Home/GujaratSemiconductorPolicy",
+   "tier": "A",
+   "title": "Gujarat Semiconductor Policy 2022-27 (Govt of Gujarat)"
+  },
+  "tata_partners": {
+   "url": "https://www.tata.com/newsroom/business/tata-electronics-business-partners",
+   "tier": "B",
+   "title": "Tata group newsroom, Apr 2026: Tata Electronics partnerships"
+  },
+  "tata_intel": {
+   "url": "https://tata.com/newsroom/business/tata-intel-alliance-silicon-compute-ecosystem",
+   "tier": "B",
+   "title": "Tata group newsroom, Dec 2025: Tata-Intel alliance"
+  },
+  "renesas_cg": {
+   "url": "https://www.renesas.com/en/about/newsroom/cg-power-and-industrial-solutions-limited-renesas-and-stars-microelectronics-jointly-build",
+   "tier": "B",
+   "title": "Renesas press release, 29 Feb 2024: CG Semi JV"
+  },
+  "micron_open": {
+   "url": "https://www.techpowerup.com/346914/micron-celebrates-opening-of-indias-first-semiconductor-assembly-and-test-facility",
+   "tier": "B",
+   "title": "Micron press release (republished), 28 Feb 2026"
+  },
+  "c_tataprojects": {
+   "url": "https://www.autocarpro.in/news/tata-projects-to-construct-microns-advanced-semiconductor-facility-in-gujarat-116917",
+   "tier": "C",
+   "title": "Autocar Pro, Sep 2023: Tata Projects to construct Micron facility"
+  },
+  "c_aos": {
+   "url": "https://www.outlookbusiness.com/deeptech/kaynes-semicon-ships-indias-first-commercially-packaged-multi-chip-module-to-us-firm-aos",
+   "tier": "C",
+   "title": "Outlook Business, Oct 2025: Kaynes ships modules to AOS"
+  },
+  "c_linde_dholera": {
+   "url": "https://communicationstoday.co.in/linde-india-secures-8-acre-sanand-land-parcel-for-semiconductor-gas-facility",
+   "tier": "C",
+   "title": "Communications Today, Sep 2026: Linde India Sanand land; Dholera ASU"
+  },
+  "c_inox": {
+   "url": "https://deshgujarat.com/2025/10/06/inox-air-products-to-set-up-electronic-specialty-gas-hub-in-dholera-announces-₹500-cr-outlay/",
+   "tier": "C",
+   "title": "DeshGujarat, 6 Oct 2025: INOXAP Dholera gas hub"
+  },
+  "c_sez": {
+   "url": "https://www.tribuneindia.com/news/business/centre-nod-to-indias-1st-chip-fabrication-plant-at-dholera-sez/",
+   "tier": "C",
+   "title": "Tribune, Apr 2026: Dholera SEZ notified (66.166 ha)"
+  }
+ },
+ "units": [
+  {
+   "id": "micron",
+   "name": "Micron Technology",
+   "short": "Micron",
+   "segment": "ATMP",
+   "product": "DRAM and NAND assembly & test",
+   "state": "Gujarat",
+   "place": "Sanand",
+   "cost": 22516,
+   "capacity": "–",
+   "jobs_direct": 5000,
+   "jobs_indirect": 15000,
+   "jobs_src": "pib_micron",
+   "owner": "Private, foreign (100% Micron, US)",
+   "model": "Private + Centre 50% + State",
+   "partners": [],
+   "status": "Operational",
+   "lat": 22.99,
+   "lon": 72.38,
+   "precision": "town (Sanand); plant is in Sanand GIDC-II, plot not published by Government",
+   "milestones": [
+    {
+     "date": "2023-06",
+     "event": "Cabinet approval",
+     "src": "pib_micron"
+    },
+    {
+     "date": "2023-09",
+     "event": "Groundbreaking",
+     "src": "pib_micron"
+    },
+    {
+     "date": "2026-02-28",
+     "event": "Inaugurated; commercial production",
+     "src": "pmo_micron"
+    }
+   ]
+  },
+  {
+   "id": "tata_fab",
+   "name": "Tata Electronics – PSMC",
+   "short": "Tata fab",
+   "segment": "Fab (300 mm)",
+   "product": "28 nm+ logic, power management, display driver, MCU",
+   "state": "Gujarat",
+   "place": "Dholera",
+   "cost": 91000,
+   "capacity": "50,000 wafer starts / month",
+   "jobs_direct": null,
+   "jobs_indirect": null,
+   "jobs_src": "pib_feb24",
+   "jobs_note": "20,000 direct + ~60,000 indirect jobs for the three Feb-2024 units combined (PIB); not split by unit",
+   "owner": "Private, domestic (Tata Electronics)",
+   "model": "Private + Centre 50% + State",
+   "partners": [
+    "PSMC (Taiwan): Build-License-Transfer technology partner"
+   ],
+   "status": "Under construction",
+   "lat": 22.25,
+   "lon": 72.19,
+   "precision": "Dholera SIR; SEZ of 66.166 ha notified Apr 2026 (media), plot coordinates not published",
+   "milestones": [
+    {
+     "date": "2024-02-29",
+     "event": "Cabinet approval",
+     "src": "pib_feb24"
+    },
+    {
+     "date": "2024-03-13",
+     "event": "Foundation stone",
+     "src": "pib_found"
+    },
+    {
+     "date": "2024-09",
+     "event": "PSMC Build-License-Transfer agreement",
+     "src": "tata_partners"
+    },
+    {
+     "date": "2026-04-09",
+     "event": "SEZ notified (66.166 ha)",
+     "src": "c_sez"
+    },
+    {
+     "date": "2026-05",
+     "event": "ASML lithography MoU",
+     "src": "tata_partners"
+    },
+    {
+     "date": "2026-09-17",
+     "event": "Construction 'on track' (Tata Electronics CEO)",
+     "src": "pib_sep26"
+    }
+   ]
+  },
+  {
+   "id": "tsat",
+   "name": "Tata Semiconductor Assembly & Test (TSAT)",
+   "short": "Tata OSAT",
+   "segment": "ATMP",
+   "product": "Wire bond, flip chip, ISIP packaging",
+   "state": "Assam",
+   "place": "Jagiroad, Morigaon",
+   "cost": 27000,
+   "capacity": "48 million chips / day",
+   "jobs_direct": null,
+   "jobs_indirect": null,
+   "jobs_src": "pib_feb24",
+   "owner": "Private, domestic (Tata Electronics)",
+   "model": "Private + Centre 50% + State",
+   "partners": [],
+   "status": "Under construction",
+   "lat": 26.12,
+   "lon": 92.21,
+   "precision": "town (Jagiroad)",
+   "milestones": [
+    {
+     "date": "2024-02-29",
+     "event": "Cabinet approval",
+     "src": "pib_feb24"
+    },
+    {
+     "date": "2024-03-13",
+     "event": "Foundation stone",
+     "src": "pib_found"
+    },
+    {
+     "date": "2026-09-17",
+     "event": "Construction 'on track' (Tata Electronics CEO)",
+     "src": "pib_sep26"
+    }
+   ]
+  },
+  {
+   "id": "cg",
+   "name": "CG Power – Renesas – Stars (CG Semi)",
+   "short": "CG Semi",
+   "segment": "ATMP",
+   "product": "Legacy and advanced packages for consumer, industrial, auto, power",
+   "state": "Gujarat",
+   "place": "Sanand",
+   "cost": 7600,
+   "capacity": "15 million chips / day",
+   "jobs_direct": null,
+   "jobs_indirect": null,
+   "jobs_src": "pib_feb24",
+   "owner": "Private JV: CG Power 92.3%, Renesas (Japan) ~6.8%, Stars Microelectronics (Thailand) ~0.9%",
+   "model": "Private + Centre 50% + State",
+   "partners": [
+    "Renesas (Japan): technology",
+    "Stars Microelectronics (Thailand): legacy packages, training"
+   ],
+   "status": "Operational",
+   "listed": [
+    "CGPOWER"
+   ],
+   "lat": 22.99,
+   "lon": 72.38,
+   "precision": "town (Sanand)",
+   "milestones": [
+    {
+     "date": "2024-02-29",
+     "event": "Cabinet approval",
+     "src": "pib_feb24"
+    },
+    {
+     "date": "2024-03-13",
+     "event": "Foundation stone",
+     "src": "pib_found"
+    },
+    {
+     "date": "2025-08-28",
+     "event": "Pilot line inaugurated",
+     "src": "pib_cgpilot"
+    },
+    {
+     "date": "2026-07-04",
+     "event": "Commercial production inaugurated",
+     "src": "pmo_cg"
+    }
+   ]
+  },
+  {
+   "id": "kaynes",
+   "name": "Kaynes Semicon",
+   "short": "Kaynes",
+   "segment": "OSAT",
+   "product": "Intelligent power modules, wire-bond packages",
+   "state": "Gujarat",
+   "place": "Sanand",
+   "cost": 3300,
+   "capacity": "60 lakh chips / day",
+   "jobs_direct": null,
+   "jobs_indirect": null,
+   "jobs_src": "pib_kaynes",
+   "owner": "Private, domestic (subsidiary of Kaynes Technology)",
+   "model": "Private + Centre 50% + State",
+   "partners": [],
+   "status": "Operational",
+   "listed": [
+    "KAYNES"
+   ],
+   "lat": 22.99,
+   "lon": 72.38,
+   "precision": "town (Sanand); PIB says Sanand GIDC",
+   "milestones": [
+    {
+     "date": "2024-09-02",
+     "event": "Cabinet approval",
+     "src": "pib_kaynes"
+    },
+    {
+     "date": "2025-10",
+     "event": "First pilot shipment to Alpha & Omega Semiconductor (US)",
+     "src": "c_aos"
+    },
+    {
+     "date": "2026-03-31",
+     "event": "Inaugurated; commercial production",
+     "src": "pib_kaynesop"
+    }
+   ]
+  },
+  {
+   "id": "hcl",
+   "name": "HCL – Foxconn",
+   "short": "HCL-Foxconn",
+   "segment": "Display-driver chips",
+   "product": "Display driver chips",
+   "state": "Uttar Pradesh",
+   "place": "Jewar (YEIDA)",
+   "cost": 3700,
+   "capacity": "20,000 wafers / month; 36 million units / month",
+   "jobs_direct": null,
+   "jobs_indirect": null,
+   "jobs_src": "pib_hcl",
+   "owner": "Private JV (HCL group, India + Foxconn, Taiwan)",
+   "model": "Private + Centre 50% + State",
+   "partners": [
+    "Foxconn (Taiwan): JV partner"
+   ],
+   "status": "Approved",
+   "lat": 28.13,
+   "lon": 77.55,
+   "precision": "near Jewar airport, YEIDA (PIB)",
+   "milestones": [
+    {
+     "date": "2025-05-14",
+     "event": "Cabinet approval",
+     "src": "pib_hcl"
+    }
+   ]
+  },
+  {
+   "id": "sicsem",
+   "name": "SiCSem",
+   "short": "SiCSem",
+   "segment": "Compound fab (SiC)",
+   "product": "Silicon carbide devices",
+   "state": "Odisha",
+   "place": "Info Valley, Bhubaneswar",
+   "cost": null,
+   "capacity": "60,000 wafers / year; 96 million packaged units / year",
+   "jobs_direct": null,
+   "jobs_indirect": null,
+   "jobs_src": "pib_aug25",
+   "jobs_note": "2,034 jobs for the four Aug-2025 units combined (PIB)",
+   "owner": "Private, domestic",
+   "model": "Private + Centre 50% + State",
+   "partners": [
+    "Clas-SiC Wafer Fab (UK): technology collaboration"
+   ],
+   "status": "Approved",
+   "lat": 20.3,
+   "lon": 85.82,
+   "precision": "city (Bhubaneswar)",
+   "milestones": [
+    {
+     "date": "2025-08-12",
+     "event": "Cabinet approval",
+     "src": "pib_aug25"
+    }
+   ]
+  },
+  {
+   "id": "3dgs",
+   "name": "3D Glass Solutions",
+   "short": "3DGS",
+   "segment": "Advanced packaging",
+   "product": "Glass interposers, glass substrates, 3DHI modules",
+   "state": "Odisha",
+   "place": "Info Valley, Bhubaneswar",
+   "cost": null,
+   "capacity": "69,600 glass panels; 50 million units; 13,200 3DHI modules / year",
+   "jobs_direct": null,
+   "jobs_indirect": null,
+   "jobs_src": "pib_aug25",
+   "owner": "Private, foreign (3D Glass Solutions Inc., US)",
+   "model": "Private + Centre 50% + State",
+   "partners": [],
+   "status": "Approved",
+   "lat": 20.3,
+   "lon": 85.82,
+   "precision": "city (Bhubaneswar)",
+   "milestones": [
+    {
+     "date": "2025-08-12",
+     "event": "Cabinet approval",
+     "src": "pib_aug25"
+    }
+   ]
+  },
+  {
+   "id": "asip",
+   "name": "ASIP Technologies",
+   "short": "ASIP",
+   "segment": "OSAT",
+   "product": "System-in-package for phones, set-top boxes, auto",
+   "state": "Andhra Pradesh",
+   "place": "Andhra Pradesh (site not specified by PIB)",
+   "cost": null,
+   "capacity": "96 million units / year",
+   "jobs_direct": null,
+   "jobs_indirect": null,
+   "jobs_src": "pib_aug25",
+   "owner": "Private, domestic",
+   "model": "Private + Centre 50% + State",
+   "partners": [
+    "APACT (South Korea): technology tie-up"
+   ],
+   "status": "Approved",
+   "lat": null,
+   "lon": null,
+   "precision": "state only",
+   "milestones": [
+    {
+     "date": "2025-08-12",
+     "event": "Cabinet approval",
+     "src": "pib_aug25"
+    }
+   ]
+  },
+  {
+   "id": "cdil",
+   "name": "Continental Device India (CDIL)",
+   "short": "CDIL",
+   "segment": "Discretes (brownfield)",
+   "product": "MOSFETs, IGBTs, Schottky diodes, transistors (Si and SiC)",
+   "state": "Punjab",
+   "place": "Mohali",
+   "cost": null,
+   "capacity": "158.38 million units / year",
+   "jobs_direct": null,
+   "jobs_indirect": null,
+   "jobs_src": "pib_aug25",
+   "owner": "Private, domestic",
+   "model": "Private + Centre 50% + State",
+   "partners": [],
+   "status": "Operational",
+   "lat": 30.7,
+   "lon": 76.72,
+   "precision": "city (Mohali)",
+   "milestones": [
+    {
+     "date": "2025-08-12",
+     "event": "Cabinet approval",
+     "src": "pib_aug25"
+    },
+    {
+     "date": "2026-09-17",
+     "event": "Commercial line inaugurated",
+     "src": "pib_sep26"
+    }
+   ]
+  },
+  {
+   "id": "crystal",
+   "name": "Crystal Matrix",
+   "short": "Crystal Matrix",
+   "segment": "Compound fab (GaN) + ATMP",
+   "product": "Mini/Micro-LED display modules; GaN epitaxy on 6-inch wafers",
+   "state": "Gujarat",
+   "place": "Dholera",
+   "cost": null,
+   "capacity": "72,000 m² panels; 24,000 RGB epi-wafer sets / year",
+   "jobs_direct": null,
+   "jobs_indirect": null,
+   "jobs_src": "pib_may26",
+   "jobs_note": "2,230 jobs for the two May-2026 units combined (PIB)",
+   "owner": "Private, domestic",
+   "model": "Private + Centre 50% + State",
+   "partners": [],
+   "status": "Approved",
+   "lat": 22.25,
+   "lon": 72.19,
+   "precision": "Dholera SIR",
+   "milestones": [
+    {
+     "date": "2026-05-05",
+     "event": "Cabinet approval",
+     "src": "pib_may26"
+    }
+   ]
+  },
+  {
+   "id": "suchi",
+   "name": "Suchi Semicon",
+   "short": "Suchi",
+   "segment": "OSAT",
+   "product": "Discrete semiconductors; QFN packages",
+   "state": "Gujarat",
+   "place": "Surat",
+   "cost": null,
+   "capacity": "1,033.2 million chips / year",
+   "jobs_direct": null,
+   "jobs_indirect": null,
+   "jobs_src": "pib_may26",
+   "owner": "Private, domestic",
+   "model": "Private + Centre 50% + State",
+   "partners": [
+    "eInfochips: first commercial QFN chip"
+   ],
+   "status": "Operational",
+   "lat": 21.17,
+   "lon": 72.83,
+   "precision": "city (Surat)",
+   "milestones": [
+    {
+     "date": "2026-05-05",
+     "event": "Cabinet approval",
+     "src": "pib_may26"
+    },
+    {
+     "date": "2026-09-17",
+     "event": "Commercial line inaugurated",
+     "src": "pib_sep26"
+    }
+   ]
+  }
+ ],
+ "tranches": [
+  {
+   "label": "Aug 2025 tranche (SiCSem, 3DGS, ASIP, CDIL)",
+   "units": [
+    "sicsem",
+    "3dgs",
+    "asip",
+    "cdil"
+   ],
+   "cost": 4600,
+   "jobs": 2034,
+   "src": "pib_aug25"
+  },
+  {
+   "label": "May 2026 tranche (Crystal Matrix, Suchi)",
+   "units": [
+    "crystal",
+    "suchi"
+   ],
+   "cost": 3936,
+   "jobs": 2230,
+   "src": "pib_may26"
+  },
+  {
+   "label": "Feb 2024 tranche (Tata fab, TSAT, CG Semi)",
+   "units": [
+    "tata_fab",
+    "tsat",
+    "cg"
+   ],
+   "cost": 125600,
+   "jobs": 20000,
+   "jobs_indirect": 60000,
+   "src": "pib_feb24"
+  }
+ ],
+ "programme": [
+  {
+   "date": "2021-12-21",
+   "event": "Semicon India programme notified, Rs 76,000 crore",
+   "src": "pib_feb24"
+  },
+  {
+   "date": "2026-07-15",
+   "event": "Semicon 2.0 approved, Rs 1,27,500 crore",
+   "src": "pmo_ism2"
+  },
+  {
+   "date": "2026-09-17",
+   "event": "Semicon 1.0 funds committed in four of six years (MeitY Secretary)",
+   "src": "pib_sep26"
+  }
+ ],
+ "policy": {
+  "centre": "Centre: 50% of project cost, pari-passu (fabs and ATMP/OSAT under the Semicon India programme)",
+  "centre_src": "pib_micron",
+  "gujarat": "Gujarat: additional capital assistance of 40% of the central assistance (= 20% of project cost), 75% land subsidy for the first 200 acres, electricity duty exemption, Rs 2/unit power tariff subsidy",
+  "gujarat_src": "gj_policy",
+  "note": "Funding split shown is implied by published policy rates applied to approved project cost; it is not a disbursement figure. No unit is a PPP in the infrastructure-concession sense: all are privately owned and operated, co-funded by Centre and State capital grants. The only government-owned fab is SCL Mohali (MeitY), which fabricated 20 student-designed chips (PIB, 28 Aug 2025)."
+ },
+ "edges": [
+  {
+   "supplier": "PSMC",
+   "country": "Taiwan",
+   "unit": "tata_fab",
+   "kind": "technology",
+   "status": "agreement",
+   "what": "Build-License-Transfer: fab design & construction support, technology licences, training",
+   "src": "tata_partners"
+  },
+  {
+   "supplier": "ASML",
+   "country": "Netherlands",
+   "unit": "tata_fab",
+   "kind": "equipment",
+   "status": "mou",
+   "what": "Lithography tools and solutions for the Dholera fab",
+   "src": "tata_partners"
+  },
+  {
+   "supplier": "ASML",
+   "country": "Netherlands",
+   "unit": "tata_fab",
+   "kind": "equipment",
+   "status": "statement",
+   "what": "ASML EVP reiterated partnership for lithography at Dholera",
+   "src": "pib_sep26"
+  },
+  {
+   "supplier": "Tokyo Electron",
+   "country": "Japan",
+   "unit": "tata_fab",
+   "kind": "equipment",
+   "status": "mou",
+   "what": "Equipment infrastructure, training, R&D (fab and OSAT)",
+   "src": "tata_partners"
+  },
+  {
+   "supplier": "Tokyo Electron",
+   "country": "Japan",
+   "unit": "tsat",
+   "kind": "equipment",
+   "status": "mou",
+   "what": "Equipment infrastructure, training, R&D (fab and OSAT)",
+   "src": "tata_partners"
+  },
+  {
+   "supplier": "ASMPT",
+   "country": "Singapore",
+   "unit": "tsat",
+   "kind": "equipment",
+   "status": "mou",
+   "what": "Assembly equipment, automation, training",
+   "src": "tata_partners"
+  },
+  {
+   "supplier": "BESI",
+   "country": "Netherlands",
+   "unit": "tsat",
+   "kind": "equipment",
+   "status": "mou",
+   "what": "Advanced packaging (MoU announced at SEMICON India 2026)",
+   "src": "pib_sep26"
+  },
+  {
+   "supplier": "Synopsys",
+   "country": "US",
+   "unit": "tata_fab",
+   "kind": "design",
+   "status": "mou",
+   "what": "Process bring-up, PDKs, foundry design platform",
+   "src": "tata_partners"
+  },
+  {
+   "supplier": "Merck",
+   "country": "Germany",
+   "unit": "tata_fab",
+   "kind": "materials",
+   "status": "mou",
+   "what": "Materials, specialty chemical and gas distribution, sub-fab systems",
+   "src": "tata_partners"
+  },
+  {
+   "supplier": "Fujifilm",
+   "country": "Japan",
+   "unit": "tata_fab",
+   "kind": "materials",
+   "status": "mou",
+   "what": "Photoresists and advanced chemicals (MoU announced)",
+   "src": "pib_sep26"
+  },
+  {
+   "supplier": "JSR",
+   "country": "Japan",
+   "unit": "tata_fab",
+   "kind": "materials",
+   "status": "mou",
+   "what": "Photoresists and advanced chemicals (MoU announced)",
+   "src": "pib_sep26"
+  },
+  {
+   "supplier": "Linde",
+   "country": "Germany/US",
+   "unit": "tata_fab",
+   "kind": "gases",
+   "status": "investment",
+   "what": "Air separation unit at Dholera to serve the fab, expected H2 2027 (media)",
+   "src": "c_linde_dholera"
+  },
+  {
+   "supplier": "INOX Air Products",
+   "country": "India",
+   "unit": "tata_fab",
+   "kind": "gases",
+   "status": "investment",
+   "what": "Electronic specialty gas hub at Dholera, under Rs 500 crore; no chip customer named",
+   "src": "c_inox"
+  },
+  {
+   "supplier": "Linde India",
+   "country": "India",
+   "unit": "micron",
+   "kind": "gases",
+   "status": "investment",
+   "what": "8-acre Sanand parcel for packaging-gas facility; no supply contract published",
+   "src": "c_linde_dholera"
+  },
+  {
+   "supplier": "Nexperia",
+   "country": "Netherlands",
+   "unit": "tsat",
+   "kind": "customer",
+   "status": "mou",
+   "what": "MoU announced at SEMICON India 2026",
+   "src": "pib_sep26"
+  },
+  {
+   "supplier": "Intel",
+   "country": "US",
+   "unit": "tata_fab",
+   "kind": "customer",
+   "status": "mou",
+   "what": "Explore manufacturing and packaging of Intel products for local markets",
+   "src": "tata_intel"
+  },
+  {
+   "supplier": "Intel",
+   "country": "US",
+   "unit": "tsat",
+   "kind": "customer",
+   "status": "mou",
+   "what": "Explore manufacturing and packaging of Intel products for local markets",
+   "src": "tata_intel"
+  },
+  {
+   "supplier": "Analog Devices",
+   "country": "US",
+   "unit": "tata_fab",
+   "kind": "customer",
+   "status": "mou",
+   "what": "Explore manufacturing in India (with Tata Motors, Tejas Networks)",
+   "src": "tata_partners"
+  },
+  {
+   "supplier": "Himax",
+   "country": "Taiwan",
+   "unit": "tata_fab",
+   "kind": "customer",
+   "status": "mou",
+   "what": "Display and AI-sensing chips with PSMC and Tata",
+   "src": "tata_partners"
+  },
+  {
+   "supplier": "Bosch",
+   "country": "Germany",
+   "unit": "tsat",
+   "kind": "customer",
+   "status": "mou",
+   "what": "Chip packaging and manufacturing at Assam OSAT and Gujarat fab",
+   "src": "tata_partners"
+  },
+  {
+   "supplier": "ROHM",
+   "country": "Japan",
+   "unit": "tsat",
+   "kind": "customer",
+   "status": "mou",
+   "what": "Power semiconductors with Tata assembly & test",
+   "src": "tata_partners"
+  },
+  {
+   "supplier": "Qualcomm",
+   "country": "US",
+   "unit": "tsat",
+   "kind": "customer",
+   "status": "agreement",
+   "what": "Manufacture automotive modules on Tata's ISP platform",
+   "src": "tata_partners"
+  },
+  {
+   "supplier": "Bharat Electronics",
+   "country": "India",
+   "unit": "tata_fab",
+   "kind": "customer",
+   "status": "mou",
+   "what": "Explore indigenous chips for defence",
+   "src": "tata_partners"
+  },
+  {
+   "supplier": "Renesas",
+   "country": "Japan",
+   "unit": "cg",
+   "kind": "equity",
+   "status": "agreement",
+   "what": "~6.8% equity; advanced semiconductor technology",
+   "src": "renesas_cg"
+  },
+  {
+   "supplier": "Stars Microelectronics",
+   "country": "Thailand",
+   "unit": "cg",
+   "kind": "equity",
+   "status": "agreement",
+   "what": "~0.9% equity; legacy package technology, training",
+   "src": "renesas_cg"
+  },
+  {
+   "supplier": "CG Power",
+   "country": "India",
+   "unit": "cg",
+   "kind": "equity",
+   "status": "agreement",
+   "what": "92.3% equity",
+   "src": "renesas_cg"
+  },
+  {
+   "supplier": "Foxconn",
+   "country": "Taiwan",
+   "unit": "hcl",
+   "kind": "equity",
+   "status": "agreement",
+   "what": "Joint venture partner",
+   "src": "pib_hcl"
+  },
+  {
+   "supplier": "Clas-SiC Wafer Fab",
+   "country": "UK",
+   "unit": "sicsem",
+   "kind": "technology",
+   "status": "agreement",
+   "what": "SiC technology collaboration",
+   "src": "pib_aug25"
+  },
+  {
+   "supplier": "APACT",
+   "country": "South Korea",
+   "unit": "asip",
+   "kind": "technology",
+   "status": "agreement",
+   "what": "Packaging technology tie-up",
+   "src": "pib_aug25"
+  },
+  {
+   "supplier": "eInfochips",
+   "country": "India",
+   "unit": "suchi",
+   "kind": "design",
+   "status": "statement",
+   "what": "India's first commercial QFN chip with Suchi",
+   "src": "pib_sep26"
+  },
+  {
+   "supplier": "Tata Projects",
+   "country": "India",
+   "unit": "micron",
+   "kind": "construction",
+   "status": "agreement",
+   "what": "Construction of the Sanand ATMP facility (media)",
+   "src": "c_tataprojects"
+  },
+  {
+   "supplier": "Dell Technologies",
+   "country": "US",
+   "unit": "micron",
+   "kind": "customer",
+   "status": "statement",
+   "what": "First made-in-India memory modules shipped to Dell",
+   "src": "micron_open"
+  },
+  {
+   "supplier": "Alpha & Omega Semiconductor",
+   "country": "US",
+   "unit": "kaynes",
+   "kind": "customer",
+   "status": "agreement",
+   "what": "Intelligent power modules; first shipment Oct 2025 (media); PIB names a California-based customer",
+   "src": "c_aos"
+  },
+  {
+   "supplier": "Applied Materials",
+   "country": "US",
+   "unit": "ecosystem",
+   "kind": "equipment",
+   "status": "investment",
+   "what": "'India Vision 2035': US$5 bn over ten years, 10x India supply-chain capacity",
+   "src": "pib_sep26"
+  },
+  {
+   "supplier": "Lam Research",
+   "country": "US",
+   "unit": "ecosystem",
+   "kind": "equipment",
+   "status": "investment",
+   "what": "~Rs 10,000 crore silicon-component and ingot-processing plant",
+   "src": "pib_sep26"
+  },
+  {
+   "supplier": "Tokyo Electron",
+   "country": "Japan",
+   "unit": "ecosystem",
+   "kind": "equipment",
+   "status": "investment",
+   "what": "Semiconductor training centre in Gujarat (2027) with Govt of Japan",
+   "src": "pib_sep26"
+  },
+  {
+   "supplier": "Merck, Linde, Air Liquide, Inox",
+   "country": "–",
+   "unit": "ecosystem",
+   "kind": "gases",
+   "status": "statement",
+   "what": "Gas and chemical suppliers 'gearing up' (Government statement)",
+   "src": "pib_hcl"
+  }
+ ],
+ "listed": [
+  {
+   "symbol": "CGPOWER",
+   "company": "CG Power & Industrial Solutions",
+   "role": "92.3% owner of CG Semi (operational OSAT, Sanand)",
+   "src": "renesas_cg"
+  },
+  {
+   "symbol": "KAYNES",
+   "company": "Kaynes Technology India",
+   "role": "Parent of Kaynes Semicon (operational OSAT, Sanand)",
+   "src": "pib_kaynesop"
+  },
+  {
+   "symbol": "LINDEINDIA",
+   "company": "Linde India",
+   "role": "Sanand packaging-gas facility land (media); parent Linde building Dholera ASU",
+   "src": "c_linde_dholera"
+  },
+  {
+   "symbol": "TEJASNET",
+   "company": "Tejas Networks",
+   "role": "Party to Tata-Analog Devices manufacturing MoU",
+   "src": "tata_partners"
+  },
+  {
+   "symbol": "BEL",
+   "company": "Bharat Electronics",
+   "role": "MoU with Tata Electronics for defence chips",
+   "src": "tata_partners"
+  }
+ ],
+ "controls": [
+  {
+   "item": "Gallium, germanium (metals and compounds incl. GaN, GeO2)",
+   "measure": "Export licence required",
+   "since": "2023-08-01",
+   "ref": "MOFCOM/GAC Announcement No. 23 of 2023",
+   "tier": "A",
+   "url": "http://english.mofcom.gov.cn/"
+  },
+  {
+   "item": "Antimony",
+   "measure": "Export licence required",
+   "since": "2024-09-15",
+   "ref": "MOFCOM/GAC Announcement No. 33 of 2024",
+   "tier": "A",
+   "url": "http://english.mofcom.gov.cn/"
+  },
+  {
+   "item": "Gallium, germanium, antimony, superhard materials to the US",
+   "measure": "Ban in principle",
+   "since": "2024-12-03",
+   "ref": "MOFCOM Announcement No. 46 of 2024",
+   "tier": "A",
+   "url": "http://english.mofcom.gov.cn/",
+   "note": "US clause reported suspended to 27 Jan 2027 (secondary trackers, tier C)"
+  },
+  {
+   "item": "Tungsten, tellurium, bismuth, molybdenum, indium",
+   "measure": "Export licence required",
+   "since": "2025-02-04",
+   "ref": "MOFCOM/GAC Announcement No. 10 of 2025",
+   "tier": "A",
+   "url": "http://english.mofcom.gov.cn/"
+  },
+  {
+   "item": "Seven medium/heavy rare earths (Sm, Gd, Tb, Dy, Lu, Sc, Y)",
+   "measure": "Export licence required",
+   "since": "2025-04-04",
+   "ref": "MOFCOM/GAC Announcement No. 18 of 2025",
+   "tier": "A",
+   "url": "http://english.mofcom.gov.cn/"
+  },
+  {
+   "item": "Expanded rare-earth package (Oct 2025, Nos. 55-62)",
+   "measure": "Suspended",
+   "since": "2025-11",
+   "ref": "Reported suspension to ~10 Jan 2027",
+   "tier": "C",
+   "url": "https://casrai.org/news/china-mofcom-extends-gallium-germanium-antimony-us-export-suspension-jan-2027"
+  }
+ ],
+ "gaps": [
+  {
+   "item": "Plot-level coordinates",
+   "why": "No Government source publishes plot boundaries; satellite imagery cannot attribute buildings to a company. Pins are town/estate level, precision stated per unit."
+  },
+  {
+   "item": "Tender and contract values",
+   "why": "Supplier contract values (EPC, tools, gases) are not disclosed by companies or ISM. Only approved project cost is official."
+  },
+  {
+   "item": "Incentive disbursed per unit",
+   "why": "ISM releases incentives on milestones; per-unit disbursement is not published. Funding shown is implied by policy, not disbursed."
+  },
+  {
+   "item": "Real-estate prices near sites",
+   "why": "No credible public price series exists at Dholera/Sanand/Jagiroad micro-market level (RBI HPI and NHB RESIDEX are city-level, and RBI's site blocks scripts). Not shown rather than use listing-portal data."
+  },
+  {
+   "item": "Component-level market shares by company",
+   "why": "Vendor shares (e.g. by tool type) come from paid analyst databases (Gartner, TechInsights, Yole). We show SIA/BCG regional shares, which are public."
+  },
+  {
+   "item": "Employment actually hired",
+   "why": "Only announced job targets are public (PIB). EPFO payroll data is not plant-level."
+  },
+  {
+   "item": "Germanium world production",
+   "why": "USGS withholds a country breakdown for germanium."
+  }
+ ]
+}

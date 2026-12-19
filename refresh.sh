@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full refresh: warehouse → derived databases → research (validated) → PDFs → site.
-# Optional env: DATA_GOV_IN_KEY, SKIP_NEWS=1 (GDELT), NSE_EQ_START / NSE_FO_START / BSE_START, IMD_Y0 / IMD_Y1.
+# Optional env: SKIP_SAT=1 (Sentinel-2 site series, ~30 min), DATA_GOV_IN_KEY, SKIP_NEWS=1 (GDELT), NSE_EQ_START / NSE_FO_START / BSE_START, IMD_Y0 / IMD_Y1.
 set -e
 cd "$(dirname "$0")"
 PY=.venv/bin/python
@@ -15,6 +15,16 @@ python3 -I scripts/verify_links.py | tail -7
 # --- derived views
 python3 -I scripts/insights.py
 (cd scripts/wh && ../../$PY derive.py derivs monsoon bse micro wbank alt2 longrun catalog)
+# --- semiconductor supply chain (registry is hand-curated and source-linked; trade + satellite are fetched)
+$PY scripts/semis/registry.py && $PY scripts/semis/trade.py
+if [ -z "${SKIP_SAT:-}" ]; then for w in dholera sanand jagiroad jewar; do $PY scripts/semis/site_change.py $w & done; wait; $PY scripts/semis/site_change.py merge; fi
+$PY scripts/semis/derive.py
+# --- satellite alternative data (incremental): FIRMS fires (run daily to grow history), CWC weekly bulletins, Sentinel-2 site monitors
+$PY scripts/sat/fires.py; $PY scripts/sat/cwc.py
+if [ -z "${SKIP_SAT:-}" ]; then $PY scripts/sat/engine.py --workers=30; fi
+$PY scripts/sat/derive.py
+# --- events & mobility (incremental): OpenSky snapshot, NSE deals, mandi prices, USGS, GDACS, DGCA, GDELT daily files
+$PY scripts/events/fetch.py && $PY scripts/events/derive.py
 $PY scripts/build_research.py
 (cd research && ../$PY validate_layout.py india-*.html --json validation.json)
 $PY scripts/print_pdfs.py

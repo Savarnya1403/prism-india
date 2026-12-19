@@ -1,0 +1,74 @@
+{
+ "EDA & core IP": {
+  "USA": 68,
+  "EU": 25,
+  "Japan": 3,
+  "South Korea": 3,
+  "Taiwan": 0,
+  "Mainland China": 0,
+  "RoW": 0
+ },
+ "Logic design": {
+  "USA": 65,
+  "EU": 9,
+  "Japan": 4,
+  "South Korea": 3,
+  "Taiwan": 11,
+  "Mainland China": 5,
+  "RoW": 4
+ },
+ "DAO design": {
+  "USA": 41,
+  "EU": 17,
+  "Japan": 18,
+  "South Korea": 4,
+  "Taiwan": 5,
+  "Mainland China": 9,
+  "RoW": 6
+ },
+ "Memory design": {
+  "USA": 25,
+  "EU": 7,
+  "Japan": 60,
+  "South Korea": 4,
+  "Taiwan": 3,
+  "Mainland China": 0,
+  "RoW": 0
+ },
+ "Manufacturing equipment": {
+  "USA": 47,
+  "EU": 18,
+  "Japan": 26,
+  "South Korea": 3,
+  "Taiwan": 3,
+  "Mainland China": 2,
+  "RoW": 0
+ },
+ "Materials": {
+  "USA": 9,
+  "EU": 6,
+  "Japan": 12,
+  "South Korea": 18,
+  "Taiwan": 28,
+  "Mainland China": 18,
+  "RoW": 10
+ },
+ "Wafer fabrication": {
+  "USA": 10,
+  "EU": 8,
+  "Japan": 17,
+  "South Korea": 17,
+  "Taiwan": 18,
+  "Mainland China": 24,
+  "RoW": 7
+ },
+ "Assembly, test & packaging": {
+  "USA": 3,
+  "EU": 3,
+  "Japan": 6,
+  "South Korea": 9,
+  "Taiwan": 28,
+  "Mainland China": 30,
+  "RoW": 20
+ }
+}

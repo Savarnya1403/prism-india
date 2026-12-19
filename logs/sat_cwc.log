@@ -1,0 +1,146 @@
+found 26-12-2025 71
+found 01-01-2026 73
+found 22-01-2026 76
+found 29-01-2026 77
+found 05-02-2026 77
+found 12-02-2026 82
+found 19-02-2026 82
+found 26-02-2026 84
+found 12-03-2026 86
+found 19-03-2026 86
+found 27-03-2026 88
+found 02-04-2026 90
+found 09-04-2026 91
+found 16-04-2026 91
+found 23-04-2026 92
+found 30-04-2026 94
+found 07-05-2026 95
+found 14-05-2026 96
+found 21-05-2026 98
+found 29-05-2026 99
+found 04-06-2026 101
+found 11-06-2026 105
+found 18-06-2026 105
+found 25-06-2026 107
+found 02-07-2026 108
+found 09-07-2026 108
+found 16-07-2026 109
+found 23-07-2026 111
+found 30-07-2026 113
+found 06-08-2026 114
+found 13-08-2026 115
+found 20-08-2026 116
+found 27-08-2026 117
+found 03-09-2026 118
+found 10-09-2026 119
+found 24-09-2026 121
+found 01-10-2026 122
+found 08-10-2026 123
+found 15-10-2026 124
+found 22-10-2026 125
+found 29-10-2026 126
+found 05-11-2026 127
+found 12-11-2026 127
+found 19-11-2026 129
+found 26-11-2026 131
+found 03-12-2026 131
+found 10-12-2026 134
+found 17-12-2026 135
+found 18-12-2025 70
+found 11-12-2025 69
+found 04-12-2025 68
+found 27-11-2025 68
+found 20-11-2025 65
+found 13-11-2025 64
+found 06-11-2025 63
+found 30-10-2025 62
+found 23-10-2025 62
+found 16-10-2025 61
+found 09-10-2025 60
+found 02-10-2025 58
+found 25-09-2025 57
+found 18-09-2025 56
+found 11-09-2025 55
+found 04-09-2025 53
+found 28-08-2025 51
+found 21-08-2025 50
+found 14-08-2025 48
+found 07-08-2025 48
+found 31-07-2025 46
+found 24-07-2025 44
+found 17-07-2025 44
+found 10-07-2025 41
+found 03-07-2025 38
+found 26-06-2025 37
+found 19-06-2025 32
+found 12-06-2025 26
+parse error bulletin-01-01-2026-73.pdf could not convert string to float: '100.0070.47'
+parse error bulletin-01-10-2026-122.pdf could not convert string to float: '100.00106.49'
+parse error bulletin-02-07-2026-108.pdf could not convert string to float: '100.0035.72'
+parse error bulletin-02-10-2025-58.pdf could not convert string to float: '100.00105.27'
+parse error bulletin-03-07-2025-38.pdf could not convert string to float: '100.0078.53'
+parse error bulletin-03-09-2026-118.pdf could not convert string to float: '100.0086.99'
+parse error bulletin-03-12-2026-131.pdf could not convert string to float: '100.0085.54'
+parse error bulletin-04-06-2026-101.pdf could not convert string to float: '100.0055.98'
+parse error bulletin-04-09-2025-53.pdf could not convert string to float: '100.0067.33'
+parse error bulletin-04-12-2025-68.pdf could not convert string to float: '100.00105.99'
+parse error bulletin-05-02-2026-77.pdf could not convert string to float: '100.0066.87'
+parse error bulletin-05-11-2026-127.pdf could not convert string to float: '100.00104.25'
+parse error bulletin-06-08-2026-114.pdf could not convert string to float: '100.0047.21'
+parse error bulletin-06-11-2025-63.pdf could not convert string to float: '100.00103.05'
+parse error bulletin-07-08-2025-48.pdf could not convert string to float: '100.0062.29'
+parse error bulletin-08-10-2026-123.pdf could not convert string to float: '100.00105.00'
+parse error bulletin-09-04-2026-91.pdf could not convert string to float: '100.0025.17'
+parse error bulletin-09-07-2026-108.pdf could not convert string to float: '100.0040.07'
+parse error bulletin-09-10-2025-60.pdf could not convert string to float: '100.00102.27'
+parse error bulletin-10-07-2025-41.pdf could not convert string to float: '100.0079.37'
+parse error bulletin-10-09-2026-119.pdf could not convert string to float: '100.0089.22'
+parse error bulletin-10-12-2026-134.pdf could not convert string to float: '100.0070.84'
+parse error bulletin-11-06-2026-105.pdf could not convert string to float: '100.0050.38'
+parse error bulletin-11-09-2025-55.pdf could not convert string to float: '100.0089.60'
+parse error bulletin-11-12-2025-69.pdf could not convert string to float: '100.0074.47'
+parse error bulletin-12-02-2026-82.pdf could not convert string to float: '100.0066.57'
+parse error bulletin-12-03-2026-86.pdf could not convert string to float: '100.0079.08'
+parse error bulletin-12-06-2025-26.pdf could not convert string to float: '100.0075.17'
+parse error bulletin-12-11-2026-127.pdf could not convert string to float: '100.00103.03'
+parse error bulletin-13-08-2026-115.pdf could not convert string to float: '100.0066.47'
+parse error bulletin-13-11-2025-64.pdf could not convert string to float: '100.00101.33'
+parse error bulletin-14-08-2025-48.pdf could not convert string to float: '100.0064.12'
+parse error bulletin-15-10-2026-124.pdf could not convert string to float: '100.0097.21'
+parse error bulletin-16-07-2026-109.pdf could not convert string to float: '100.0040.92'
+parse error bulletin-16-10-2025-61.pdf could not convert string to float: '100.00103.71'
+parse error bulletin-17-07-2025-44.pdf could not convert string to float: '100.0080.15'
+parse error bulletin-17-12-2026-135.pdf could not convert string to float: '100.0069.53'
+parse error bulletin-18-09-2025-56.pdf could not convert string to float: '100.00100.22'
+parse error bulletin-18-12-2025-70.pdf could not convert string to float: '100.0079.45'
+parse error bulletin-19-02-2026-82.pdf could not convert string to float: '100.0078.60'
+parse error bulletin-19-03-2026-86.pdf could not convert string to float: '100.0078.72'
+parse error bulletin-19-06-2025-32.pdf could not convert string to float: '100.0078.39'
+parse error bulletin-19-11-2026-129.pdf could not convert string to float: '100.00100.99'
+parse error bulletin-20-08-2026-116.pdf could not convert string to float: '100.0067.38'
+parse error bulletin-20-11-2025-65.pdf could not convert string to float: '100.0099.00'
+parse error bulletin-21-05-2026-98.pdf could not convert string to float: '100.0052.88'
+parse error bulletin-21-08-2025-50.pdf could not convert string to float: '100.0064.24'
+parse error bulletin-22-01-2026-76.pdf could not convert string to float: '100.0067.33'
+parse error bulletin-22-10-2026-125.pdf could not convert string to float: '100.00104.83'
+parse error bulletin-23-07-2026-111.pdf could not convert string to float: '100.0040.93'
+parse error bulletin-23-10-2025-62.pdf could not convert string to float: '100.00103.70'
+parse error bulletin-24-07-2025-44.pdf could not convert string to float: '100.0080.53'
+parse error bulletin-24-09-2026-121.pdf could not convert string to float: '100.0095.42'
+parse error bulletin-25-06-2026-107.pdf could not convert string to float: '100.0040.55'
+parse error bulletin-25-09-2025-57.pdf could not convert string to float: '100.0094.72'
+parse error bulletin-26-02-2026-84.pdf could not convert string to float: '100.0079.83'
+parse error bulletin-26-06-2025-37.pdf could not convert string to float: '100.0078.63'
+parse error bulletin-26-11-2026-131.pdf could not convert string to float: '100.0098.01'
+parse error bulletin-26-12-2025-71.pdf could not convert string to float: '100.0079.45'
+parse error bulletin-27-03-2026-88.pdf could not convert string to float: '100.0088.04'
+parse error bulletin-27-08-2026-117.pdf could not convert string to float: '100.0084.79'
+parse error bulletin-27-11-2025-68.pdf could not convert string to float: '100.00114.01'
+parse error bulletin-28-08-2025-51.pdf could not convert string to float: '100.0063.47'
+parse error bulletin-29-01-2026-77.pdf could not convert string to float: '100.0067.10'
+parse error bulletin-29-05-2026-99.pdf could not convert string to float: '100.0051.90'
+parse error bulletin-29-10-2026-126.pdf could not convert string to float: '100.00104.67'
+parse error bulletin-30-07-2026-113.pdf could not convert string to float: '100.0056.17'
+parse error bulletin-30-10-2025-62.pdf could not convert string to float: '100.00103.59'
+parse error bulletin-31-07-2025-46.pdf could not convert string to float: '100.0065.47'
+cwc rows 2307 bulletins 76 reservoirs 160

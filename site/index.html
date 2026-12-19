@@ -199,6 +199,16 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   nav.main{gap:14px;font-size:13px}
 }
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+.tier{display:inline-block;min-width:16px;padding:0 4px;font-size:11px;line-height:16px;text-align:center;font-weight:500;color:#FFFFFF;background:var(--navy)}
+.tier.tB{background:var(--blue)}.tier.tC{background:#F4F6F8;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:10px;height:10px;display:inline-block}
+.lead-s{color:var(--navy2);margin:0 0 12px}.h3s{font-size:15px;margin:0 0 8px}
+.grid2.wide{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+#casc h3{font-size:15px;margin:0 0 6px}#casc p,#casc li{font-size:13px}#casc ul{padding-left:18px;margin:6px 0}
+.sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.sites > *{min-width:0}.site h3{font-size:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.pair figure{margin:0}.pair img{width:100%;display:block}.pair figcaption{font-size:12px;color:var(--muted)}
+.gaps{padding-left:18px}.gaps li{margin-bottom:8px;font-size:14px}
+@media (max-width:960px){.grid2.wide,.sites{grid-template-columns:1fr}}
 </style>
 
 <header class="mast">
@@ -220,6 +230,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <a href="#alt" data-nav="alt">Alt Data</a>
       <a href="#models" data-nav="models">Models</a>
       <a href="#fabmap" data-nav="fabmap">Fab Map</a>
+      <a href="#sat" data-nav="sat">Satellite</a>
+      <a href="#events" data-nav="events">Events</a>
       <a href="#data" data-nav="data">Data Library</a>
       <a href="#warehouse" data-nav="warehouse">Warehouse</a>
       <a href="#method" data-nav="method">Method</a>
@@ -244,6 +256,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <section class="view" id="v-models" hidden></section>
   <section class="view" id="v-model" hidden></section>
   <section class="view" id="v-fabmap" hidden></section>
+  <section class="view" id="v-sat" hidden></section>
+  <section class="view" id="v-events" hidden></section>
   <section class="view" id="v-data" hidden></section>
   <section class="view" id="v-asset" hidden></section>
   <section class="view" id="v-method" hidden></section>
@@ -439,22 +453,355 @@ function viewModel(id){
   $("#v-model").innerHTML = `<div class="pagehead"><span class="eyebrow"><a href="#models">Models</a> · ${esc(sectorOf(m))}</span><h1>${esc(m.title)}</h1>
     <p>${esc(m.period)}${asset?` · Catalog entry: <a href="#asset-${asset.id}">${esc(asset.name)}</a>`:""}</p></div>${modelBody(m)}`;
 }
-function viewFab(){
-  const u = FAB.units, sm = FAB.summary, st = {};
-  u.forEach(x=>(st[x.state] ??= []).push(x));
-  const pill = s => `<span class="pill ${s==="Operational"?"op":s==="Under construction"?"uc":"ap"}">${esc(s)}</span>`;
-  const ranked = [...u.filter(x=>x.investment_crore).map(x=>[x.name.split(" (")[0].replace("Tata Semiconductor Assembly & Test","Tata TSAT"), x.investment_crore]), ...FAB.tranches.map(t=>[t.label.split(" (")[0], t.investment_crore])].sort((a,b)=>b[1]-a[1]);
-  $("#v-fabmap").innerHTML = `<div class="pagehead"><span class="eyebrow">Fab Map</span><h1>India has approved ${sm.approved_units} chip units; ${sm.operational_units} are producing</h1>
-    <p>Every unit under the India Semiconductor Mission, from PIB Cabinet releases, with status as reported by PIB on 17 Sep 2026.</p></div>
-    <div class="kpis"><div class="kpi"><div class="v">${sm.approved_units}</div><div class="u">approved units</div><div class="d">${ext(sm.source_total,"PIB, 5 May 2026")}</div></div>
-      <div class="kpi"><div class="v">₹1.64L cr</div><div class="u">cumulative investment</div><div class="d">"around ₹1.64 lakh crore"</div></div>
-      <div class="kpi"><div class="v">${sm.operational_units}</div><div class="u">operational ATMP units</div><div class="d">${ext(sm.source_status,"PIB, 17 Sep 2026")}</div></div>
-      <div class="kpi"><div class="v">${st.Gujarat.length}</div><div class="u">units in Gujarat</div><div class="d">of ${u.length} approved</div></div></div>
-    <div class="states">${Object.entries(st).sort((a,b)=>b[1].length-a[1].length).map(([s,xs])=>`<div class="state"><h3>${esc(s)}<span>${xs.length}</span></h3><ul>${xs.map(x=>`<li>${esc(x.name.split(" (")[0])} · ${esc(x.place.split(" (")[0])} ${pill(x.status)}</li>`).join("")}</ul></div>`).join("")}</div>
-    <div class="two"><div>${exhibit("Exhibit 1",`Tata–PSMC's Dholera fab is ${Math.round(91000/1640)}% of approved investment`,"Approved investment","₹ crore", barH(ranked.map(r=>r[0]), ranked.map(r=>r[1]), {fmt:0, hl:[ranked[0][0]], lab:250}), "Source: PIB Cabinet approval releases; tranches are reported only as combined amounts")}</div>
-      ${sourcePanel([["Programme outlay",`₹76,000 crore at launch (${ext(sm.source_outlay,"PIB")})`],["Status source",ext(sm.source_status,"PIB release 2311726")],["Status legend",`${pill("Operational")} commercial production per PIB · ${pill("Under construction")} construction reported on track · ${pill("Approved")} not named as operational`]])}</div>
-    <div class="sec"><h2>All approved units</h2>${table(["Unit","Type","Location","Approved","₹ crore","Capacity","Status","Source"], u.map(x=>[esc(x.name), esc(x.type)+`<span class="sub">${esc(x.product)}</span>`, esc(x.place+", "+x.state), esc(x.approved), x.investment_crore??"in tranche", esc(x.capacity), pill(x.status)+`<span class="sub">${esc(x.status_note)}</span>`, ext(x.source,"PIB")]),[4])}</div>`;
+/* ================= FAB MAP: India semiconductor supply chain ================= */
+let SEMI = null;
+const SITE_Q = {dholera:"Clean signal: a steady rise from 2023 as the activation area fills in.", jewar:"Clean signal: Noida International Airport and YEIDA sectors appear from 2023 on former farmland.",
+  jagiroad:"Inconclusive: the TSAT site is not clearly identifiable in this window at 10 m resolution (hills, haze, low-sun shading), so the small 2026 rise is not evidence of construction progress.", sanand:"Low confidence year to year: bright dry-season soil around the estate inflates single scenes and some years have only 1-2 clean scenes. The image pair (estate densification 2019 to 2026) is the reliable read."};
+const tw_ = n => n==="Other Asia, nes" ? "Taiwan (Other Asia, nes)" : n==="Rep. of Korea" ? "South Korea" : n;
+const CTRY = {"US":"USA","Taiwan":"Other Asia, nes","South Korea":"Rep. of Korea","UK":"United Kingdom","Germany/US":"Germany"};
+const USGS_C = {"US":"United States","South Korea":"Korea","Taiwan":"Taiwan"};
+function stack100(rows, keys, cols, {w=760, lab=200, labels=true}={}){
+  const rh=30, h=rows.length*rh+8, x0=lab+10, x1=w-8, W=x1-x0;
+  let g="";
+  rows.forEach((r,i)=>{ let acc=0; const cy=4+rh*(i+.5);
+    g += `<text x="${lab}" y="${cy+4}" text-anchor="end">${esc(r.label)}</text>`;
+    keys.forEach((k,j)=>{ const v=r.v[k]||0; if(!v) return; const x=x0+acc/100*W, ww=v/100*W; acc+=v;
+      g += `<rect x="${x}" y="${cy-10}" width="${Math.max(0.5,ww-1)}" height="20" fill="${cols[j]}"><title>${esc(r.label)} · ${esc(k)}: ${v}%</title></rect>`;
+      const dark = ["#051C2C","#0A2A43","#2251FF","#E0002A"].includes(cols[j]);
+      if (labels && ww>=30) g += `<text x="${x+ww/2}" y="${cy+4}" text-anchor="middle" style="fill:${dark?"#FFFFFF":"#051C2C"}">${v}%</text>`; }); });
+  return `<svg viewBox="0 0 ${w} ${h}" role="img">${g}</svg>`;
 }
+const legendRow = (keys, cols) => `<div class="legend">${keys.map((k,j)=>`<span><i style="background:${cols[j]}"></i>${esc(k)}</span>`).join("")}</div>`;
+
+function fabMap(S){
+  const U=S.registry.units, G=S.grid, k=11, lo0=67.5, la0=37.6, cosf=0.93;
+  const X = lon => (lon-lo0)*k*cosf + 10, Y = lat => (la0-lat)*k + 10;
+  const mw = X(97.6)+10, mh = Y(6.5)+10, W = mw + 300;
+  let g = G.map(([la,lo])=>`<rect x="${X(lo-0.125).toFixed(1)}" y="${Y(la+0.125).toFixed(1)}" width="${(0.25*k*cosf+0.3).toFixed(1)}" height="${(0.25*k+0.3).toFixed(1)}" fill="#E6EAF0"/>`).join("");
+  const places = {};
+  U.filter(u=>u.lat!=null).forEach(u=>{ const key=/Bhubaneswar/.test(u.place)?"Bhubaneswar":u.place.split(",")[0].split(" (")[0]; (places[key] ??= {lat:u.lat, lon:u.lon, units:[]}).units.push(u); });
+  const P = Object.entries(places).map(([n,p])=>({n, ...p, y:Y(p.lat), x:X(p.lon)})).sort((a,b)=>a.y-b.y);
+  const col = s => s==="Operational" ? "#2251FF" : s==="Under construction" ? "#051C2C" : "#858C96";
+  const gap = (mh-40)/Math.max(1,P.length);
+  P.forEach((p,i)=>{ const ly = 30 + i*gap + gap/2;
+    g += `<polyline points="${p.x},${p.y} ${mw-10},${ly} ${mw+6},${ly}" fill="none" stroke="#858C96" stroke-width="0.8"/>`;
+    g += `<text x="${mw+10}" y="${ly-4}" style="font-weight:500;fill:#051C2C">${esc(p.n)}</text>`;
+    g += `<text x="${mw+10}" y="${ly+11}" style="fill:#6B7280">${esc(p.units.map(u=>u.short).join(" · "))}</text>`; });
+  P.forEach(p=>{ p.units.forEach((u,j)=>{ const r = u.cost ? Math.max(4, Math.sqrt(u.cost)/16) : 4;
+    g += `<circle cx="${p.x + j*3}" cy="${p.y - j*3}" r="${r}" fill="${col(u.status)}" fill-opacity="1" stroke="#FFFFFF" stroke-width="1.2"><title>${esc(u.name)} · ${esc(u.status)} · ${u.cost?("₹"+nf(u.cost,0)+" crore"):"cost in tranche"} · location precision: ${esc(u.precision)}</title></circle>`; }); });
+  return `<svg viewBox="0 0 ${W} ${mh}" role="img" aria-label="Map of approved semiconductor units on IMD's India land grid">${g}</svg>`;
+}
+
+function gantt(units, {w=1100, t0="2023-01-01", t1="2027-06-30"}={}){
+  const lab=190, x0=lab+10, x1=w-20, rh=46, top=26, h=top+units.length*rh+6;
+  const d0=new Date(t0), d1=new Date(t1), X=d=>x0+(new Date(d)-d0)/(d1-d0)*(x1-x0), today=new Date().toISOString().slice(0,10);
+  let g="";
+  for (let y=2023; y<=2027; y++){ const x=X(`${y}-01-01`); g += `<line x1="${x}" x2="${x}" y1="${top-6}" y2="${h}" stroke="#D9DDE2"/><text x="${x+3}" y="${top-12}">${y}</text>`; }
+  g += `<line x1="${X(today)}" x2="${X(today)}" y1="${top-6}" y2="${h}" stroke="#E0002A" stroke-dasharray="3 3"/><text x="${X(today)-4}" y="${top-12}" text-anchor="end" style="fill:#E0002A">today</text>`;
+  units.forEach((u,i)=>{ const cy=top+rh*i+rh/2, ms=u.milestones.map(m=>({...m, d:m.date.length===7?m.date+"-15":m.date}));
+    const a=ms[0].d, prod=ms.find(m=>/production|commercial|Inaugurated/i.test(m.event));
+    g += `<text x="${lab}" y="${cy+4}" text-anchor="end" style="fill:#1A1A1A;font-weight:500">${esc(u.short)}</text>`;
+    const endBuild = prod ? prod.d : today;
+    g += `<rect x="${X(a)}" y="${cy-6}" width="${Math.max(2,X(endBuild)-X(a))}" height="12" fill="${prod?"#051C2C":"#A7B9FF"}"><title>${esc(u.short)}: approval to ${prod?"production":"today"}</title></rect>`;
+    if (prod) g += `<rect x="${X(prod.d)}" y="${cy-6}" width="${Math.max(2,X(today)-X(prod.d))}" height="12" fill="#2251FF"><title>${esc(u.short)}: producing since ${esc(prod.date)}</title></rect>`;
+    ms.forEach(m=>{ const x=X(m.d); g += `<path d="M${x},${cy-11} l5,5 l-5,5 l-5,-5 z" fill="#FFFFFF" stroke="#051C2C" stroke-width="1.2"><title>${esc(m.date)}: ${esc(m.event)}</title></path>`; });
+    const days = prod ? Math.round((new Date(prod.d)-new Date(a))/864e5) : null;
+    g += `<text x="${X(a)}" y="${cy+20}" style="fill:#6B7280">${days?`${Math.round(days/30.4)} months approval → production`:`${Math.round((new Date(today)-new Date(a))/864e5/30.4)} months since approval, no production yet`}</text>`; });
+  return `<svg viewBox="0 0 ${w} ${h}" role="img">${g}</svg>`;
+}
+
+function network(S, sel){
+  const R=S.registry, U=R.units, E=R.edges.filter(e=>e.unit!=="ecosystem");
+  const left=[...new Set(E.filter(e=>e.kind!=="customer").map(e=>e.supplier))], right=[...new Set(E.filter(e=>e.kind==="customer").map(e=>e.supplier))];
+  const uids=[...new Set(E.map(e=>e.unit))], mid=U.filter(u=>uids.includes(u.id));
+  const kindOf = n => (E.find(e=>e.supplier===n)||{}).kind;
+  const order = ["technology","equity","equipment","design","materials","gases","construction"];
+  left.sort((a,b)=>order.indexOf(kindOf(a))-order.indexOf(kindOf(b)) || a.localeCompare(b));
+  const w=1100, rh=22, n=Math.max(left.length,right.length), h=n*rh+40, xl=250, xm1=480, xm2=640, xr=880;
+  const ly=i=>30+i*rh, my=i=>30+(i+.5)*(n*rh)/mid.length-rh/2, ry=i=>30+(i+.5)*(n*rh)/right.length-rh/2;
+  const pos={}; left.forEach((s,i)=>pos["L"+s]=ly(i)); right.forEach((s,i)=>pos["R"+s]=ry(i)); mid.forEach((u,i)=>pos["M"+u.id]=my(i));
+  const KC={technology:"#051C2C",equity:"#051C2C",equipment:"#2251FF",design:"#2251FF",materials:"#00A9F4",gases:"#00A9F4",construction:"#858C96",customer:"#00A88F"};
+  const hit = e => !sel || e.supplier===sel || e.unit===sel;
+  let g=`<text x="${xl}" y="14" text-anchor="end" style="font-weight:500;fill:#051C2C">Suppliers & partners</text><text x="${(xm1+xm2)/2}" y="14" text-anchor="middle" style="font-weight:500;fill:#051C2C">Indian units</text><text x="${xr}" y="14" style="font-weight:500;fill:#051C2C">Customers & offtake</text>`;
+  E.forEach(e=>{ const on=hit(e), cust=e.kind==="customer";
+    const ya = cust ? pos["M"+e.unit] : pos["L"+e.supplier], yb = cust ? pos["R"+e.supplier] : pos["M"+e.unit];
+    const xa = cust ? xm2 : xl+6, xb = cust ? xr-6 : xm1;
+    g += `<path d="M${xa},${ya} C${(xa+xb)/2},${ya} ${(xa+xb)/2},${yb} ${xb},${yb}" fill="none" stroke="${on?KC[e.kind]:"#E6EAF0"}" stroke-width="${on?1.6:1}" ${e.status==="mou"?'stroke-dasharray="4 3"':""} ${e.status==="investment"||e.status==="statement"?'stroke-dasharray="1 3"':""}><title>${esc(e.supplier)} → ${esc(e.unit)} · ${esc(e.kind)} · ${esc(e.status)}: ${esc(e.what)}</title></path>`; });
+  left.forEach(s=>{ const on=!sel||sel===s||E.some(e=>e.supplier===s&&e.unit===sel); g += `<text class="nn" data-n="${esc(s)}" x="${xl}" y="${pos["L"+s]+4}" text-anchor="end" style="fill:${on?"#1A1A1A":"#B8BEC6"};cursor:pointer">${esc(s)} <tspan style="fill:#6B7280">· ${esc(kindOf(s))}</tspan></text>`; });
+  right.forEach(s=>{ const on=!sel||sel===s||E.some(e=>e.supplier===s&&e.unit===sel); g += `<text class="nn" data-n="${esc(s)}" x="${xr}" y="${pos["R"+s]+4}" style="fill:${on?"#1A1A1A":"#B8BEC6"};cursor:pointer">${esc(s)}</text>`; });
+  mid.forEach(u=>{ const on=!sel||sel===u.id||E.some(e=>e.unit===u.id&&e.supplier===sel); const y=pos["M"+u.id];
+    g += `<rect class="nn" data-n="${esc(u.id)}" x="${xm1}" y="${y-10}" width="${xm2-xm1}" height="20" fill="${on?(u.status==="Operational"?"#2251FF":u.status==="Under construction"?"#051C2C":"#858C96"):"#E6EAF0"}" style="cursor:pointer"/><text class="nn" data-n="${esc(u.id)}" x="${(xm1+xm2)/2}" y="${y+4}" text-anchor="middle" style="fill:#FFFFFF;cursor:pointer;font-weight:500">${esc(u.short)}</text>`; });
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Supplier network">${g}</svg>`;
+}
+
+function cascade(S, sel){
+  const R=S.registry, U=R.units, E=R.edges, uById=Object.fromEntries(U.map(u=>[u.id,u]));
+  if (!sel) return `<p class="muted">Select a supplier, partner, customer or unit in the network to trace what depends on it.</p>`;
+  const src = k => { const s=R.sources[k]; return s?`${ext(s.url,"source")} <span class="tier t${s.tier}">${s.tier}</span>`:""; };
+  if (uById[sel]){ const u=uById[sel], ins=E.filter(e=>e.unit===sel);
+    const listed=(R.listed||[]).filter(l=>(u.listed||[]).includes(l.symbol));
+    return `<h3>${esc(u.name)}</h3><p>${esc(u.segment)} · ${esc(u.place)}, ${esc(u.state)} · <b>${esc(u.status)}</b> · ${u.cost?"₹"+nf(u.cost,0)+" crore":"cost reported in tranche"}</p>
+      <p><b>Ownership:</b> ${esc(u.owner)}</p>
+      <p><b>If this unit is disrupted:</b> ${ins.filter(e=>e.kind==="customer").map(e=>esc(e.supplier)).join(", ")||"no named customers in public sources"} lose a documented supply route${listed.length?`; listed exposure: ${listed.map(l=>`<a href="#stock-${l.symbol}">${l.symbol}</a>`).join(", ")}`:""}.</p>
+      <p><b>Depends on (${ins.filter(e=>e.kind!=="customer").length}):</b></p><ul>${ins.filter(e=>e.kind!=="customer").map(e=>`<li>${esc(e.supplier)} (${esc(e.country)}) · ${esc(e.kind)}, ${esc(e.status)}: ${esc(e.what)} ${src(e.src)}</li>`).join("")||"<li>No supplier relationship is published.</li>"}</ul>`; }
+  const out=E.filter(e=>e.supplier===sel), units=[...new Set(out.map(e=>e.unit))].filter(x=>uById[x]);
+  const custOf = id => E.filter(e=>e.unit===id && e.kind==="customer" && e.supplier!==sel).map(e=>e.supplier);
+  const listed = (R.listed||[]).filter(l=>units.some(id=>(uById[id].listed||[]).includes(l.symbol)));
+  const cost = units.reduce((a,id)=>a+(uById[id].cost||0),0);
+  return `<h3>If ${esc(sel)} is disrupted</h3>
+    <p><b>Directly exposed Indian units (${units.length}):</b> ${units.map(id=>`${esc(uById[id].short)} <span class="muted">(${esc(uById[id].status)})</span>`).join(", ")||"none"}${cost?` · ₹${nf(cost,0)} crore of approved investment`:""}</p>
+    <p><b>Second-order:</b> ${units.map(id=>custOf(id)).flat().length?[...new Set(units.map(id=>custOf(id)).flat())].map(esc).join(", ")+" have documented customer or offtake links with those units (status per link below; most are non-binding MoUs).":"no further documented customer links."}${listed.length?` Listed exposure: ${listed.map(l=>`<a href="#stock-${l.symbol}">${l.symbol}</a>`).join(", ")}.`:""}</p>
+    <ul>${out.map(e=>`<li>${esc(e.unit==="ecosystem"?"India ecosystem":uById[e.unit]?.short||e.unit)} · ${esc(e.kind)}, ${esc(e.status)}: ${esc(e.what)} ${src(e.src)}</li>`).join("")}</ul>`;
+}
+
+function shock(S, c){
+  const R=S.registry, T=S.trade, uById=Object.fromEntries(R.units.map(u=>[u.id,u]));
+  const links=R.edges.filter(e=>e.country===c || e.country.includes(c));
+  const tn = CTRY[c] || c, row = T.matrix[tn] || {};
+  const um = USGS_C[c] || c;
+  const mins = S.minerals.filter(m=>m.top && m.top.some(([n])=>n.startsWith(um))).map(m=>[m.mineral, m.top.find(([n])=>n.startsWith(um))[1], m.top1===m.top.find(([n])=>n.startsWith(um))[0]]);
+  const stages = Object.keys(T.partners);
+  return `<div class="grid2"><div><h3>Documented links to Indian units (${links.length})</h3><ul>${links.map(e=>`<li><b>${esc(e.supplier)}</b> → ${esc(e.unit==="ecosystem"?"India ecosystem":uById[e.unit]?.short||e.unit)} · ${esc(e.kind)}, ${esc(e.status)}</li>`).join("")||"<li>None published.</li>"}</ul>
+      <h3>Mineral production share (USGS ${S.minerals.find(m=>m.year)?.year})</h3><ul>${mins.map(([m,s,t])=>`<li>${esc(m)}: ${nf(s,1)}% of world${t?" · <b>largest producer</b>":""}</li>`).join("")||"<li>Not a top-5 producer of the tracked minerals.</li>"}</ul>
+      ${c==="China"?`<p><b>Export controls:</b> ${R.controls.length} MOFCOM measures on chip-relevant minerals; see the minerals section.</p>`:""}</div>
+    <div><h3>Share of India's ${T.latest} imports from ${esc(c)}</h3>${barH(stages, stages.map(s=>row[s]||0), {fmt:1, suffix:"%", lab:210, w:620})}
+      <p class="ex-src">UN Comtrade, reporter India, partner ${esc(tn)}. Share of each stage's import value.</p></div></div>`;
+}
+
+async function viewFab(){
+  const el=$("#v-fabmap"); loading(el);
+  SEMI ??= await (await fetch("db/semis.json")).json();
+  const S=SEMI, R=S.registry, U=R.units, T=S.trade;
+  const src = k => { const s=R.sources[k]; return s?`${ext(s.url, esc(s.title.split(":")[0]))} <span class="tier t${s.tier}">${s.tier}</span>`:""; };
+  const op=U.filter(u=>u.status==="Operational"), costs=U.reduce((a,u)=>a+(u.cost||0),0)+R.tranches.filter(t=>t.label.startsWith("Aug")||t.label.startsWith("May")).reduce((a,t)=>a+t.cost,0);
+  const groups = [["Wafer fabs and compound semiconductors", ["tata_fab","sicsem","crystal","hcl"]], ["Assembly & test units now producing", ["micron","cg","kaynes","cdil","suchi"]], ["Assembly, test & advanced packaging pipeline", ["tsat","asip","3dgs"]]];
+  const prodMonths = op.map(u=>{ const a=u.milestones[0].date, p=u.milestones.find(m=>/production|commercial|Inaugurated/i.test(m.event)); return p?[u.short, Math.round((new Date(p.date.length===7?p.date+"-15":p.date)-new Date(a.length===7?a+"-15":a))/864e5/30.4)]:null; }).filter(Boolean);
+  const fastest = prodMonths.sort((a,b)=>a[1]-b[1])[0];
+  // funding implied by policy
+  const fund = U.filter(u=>u.cost).map(u=>{ const gj=u.state==="Gujarat"; return {label:u.short, v: gj?{"Centre (50%)":50,"State (20%)":20,"Company (30%)":30}:{"Centre (50%)":50,"State + company (split not published)":50}, cost:u.cost, gj}; });
+  const fkeys=["Centre (50%)","State (20%)","Company (30%)","State + company (split not published)"], fcols=["#051C2C","#2251FF","#A7B9FF","#D9DDE2"];
+  const centreImplied = U.reduce((a,u)=>a+(u.cost||0)*0.5,0) + R.tranches.filter(t=>!t.label.startsWith("Feb")).reduce((a,t)=>a+t.cost*0.5,0);
+  // SIA
+  const sk=["USA","EU","Japan","South Korea","Taiwan","Mainland China","RoW"], scol=["#051C2C","#0A2A43","#2251FF","#7A97FF","#00A9F4","#E0002A","#D9DDE2"];
+  const siaRows=[...S.sia.rows.filter(r=>r.complete).map(r=>({label:r.activity, v:r.shares})), {label:"Overall value chain", v:S.sia.overall}];
+  // minerals
+  const M=S.minerals.filter(m=>m.top1);
+  const mtop=[...M].sort((a,b)=>b.top1_share-a.top1_share);
+  const chinaLead=M.filter(m=>m.top1==="China");
+  // trade
+  const ys=T.years, st=Object.keys(T.stage_series);
+  const chips = T.stage_series["Chips"]||{}, chipM=chips.M||{}, chipX=chips.X||{};
+  const lastY=T.latest, firstY=ys[0];
+  const tw = T.partners["Chips"]?.[0];
+  // sites
+  const SW=(S.sites&&S.sites.windows)||[];
+  const E=S.equities, evs=E.events;
+  const C=[...new Set(R.edges.map(e=>e.country).filter(c=>c && c!=="–" && !c.includes("/")))].sort();
+  const ctryOpts = ["Taiwan","China","Japan","US","Netherlands","South Korea","Germany","Singapore","Thailand","UK"].filter((v,i,a)=>a.indexOf(v)===i);
+
+  el.innerHTML = `<div class="pagehead"><span class="eyebrow">Fab Map · India semiconductor supply chain</span>
+    <h1>India has ${U.length} approved chip units; ${op.length} produce, and all depend on imported inputs</h1>
+    <p>Every unit, milestone, partner, supplier and customer below is linked to its source, with a credibility tier: <span class="tier tA">A</span> Government or official statistics, <span class="tier tB">B</span> company primary, <span class="tier tC">C</span> reputable media (used only where no A/B source exists).</p></div>
+    <div class="kpis"><div class="kpi"><div class="v">${U.length}</div><div class="u">approved units · ${src("pib_may26")}</div></div>
+      <div class="kpi"><div class="v">₹${nf(costs/1e5,2)}L cr</div><div class="u">approved investment (PIB: "around ₹1.64 lakh crore")</div></div>
+      <div class="kpi"><div class="v">${op.length}</div><div class="u">producing · ${src("pib_sep26")}</div></div>
+      <div class="kpi"><div class="v">₹1.275L cr</div><div class="u">Semicon 2.0 outlay · ${src("pmo_ism2")}</div></div></div>
+
+    ${sec("Where the units are", `<div class="grid2"><div>${exhibit("Exhibit 1", `${U.filter(u=>u.state==="Gujarat").length} of ${U.length} units are in Gujarat; Sanand alone hosts three producers`, "Approved units", "bubble area ∝ approved cost; outline is IMD's official 0.25° land grid", fabMap(S), `Source: PIB Cabinet releases; IMD gridded rainfall land mask. ${legendRow(["Operational","Under construction","Approved"],["#2251FF","#051C2C","#858C96"])}`)}</div>
+      <div>${sourcePanel([["Location precision","Pins are town or estate level. No Government source publishes plot boundaries, and 10 m satellite imagery cannot attribute a building to a company, so no plot-level pin is claimed."],["Dholera","Tata fab SEZ of 66.166 ha notified 9 Apr 2026 "+src("c_sez")],["Sanand","Micron, CG Semi and Kaynes are in Sanand GIDC estates "+src("pib_kaynesop")],["Jewar","HCL-Foxconn is near Jewar airport in YEIDA "+src("pib_hcl")],["ASIP","PIB names Andhra Pradesh only; not plotted"]])}</div></div>`)}
+
+    ${sec("Execution timeline", `<p class="lead-s">${(()=>{ const pm=Object.fromEntries(prodMonths); return `Smaller lines moved fastest: Suchi took ${pm.Suchi} months and CDIL ${pm.CDIL} (a brownfield expansion); Micron took ${pm.Micron}, CG Semi ${pm["CG Semi"]} and Kaynes ${pm.Kaynes}. No fab has reached production.`; })()} The red line is today; hover a diamond for the milestone and its date.</p>
+      ${groups.map(([t,ids],i)=>exhibit(`Exhibit ${2+i}`, t, "Milestones", "approval → construction (light) → production (blue)", gantt(ids.map(id=>U.find(u=>u.id===id))), "Source: PIB, PMO and company releases per milestone (table below)")).join("")}
+      <div id="msTable"></div>`)}
+
+    ${sec("Who pays: ownership and funding structure", `<div class="grid2"><div>${exhibit("Exhibit 5", "Public money covers 50-70% of each unit's capex", "Implied funding split", "% of approved project cost, by published policy rate", stack100(fund, fkeys, fcols, {lab:120, w:620}), "Source: Semicon India programme (Centre 50% pari-passu); Gujarat Semiconductor Policy 2022-27 (40% of central support). Implied, not disbursed. "+legendRow(fkeys,fcols))}</div>
+      <div>${sourcePanel([["Model","All twelve units are privately owned and operated. None is a PPP concession; the public role is capital co-funding by Centre and State. "+src("pib_micron")],["Government-owned","SCL Mohali (MeitY) is the only government fab; it fabricated 20 student-designed chips "+src("pib_cgpilot")],["Gujarat package","40% of central support, 75% land subsidy on first 200 acres, electricity-duty exemption, ₹2/unit power subsidy "+src("gj_policy")],["Centre's implied share","₹"+nf(centreImplied,0)+" crore (50% of ₹"+nf(costs,0)+" crore approved), against a ₹76,000 crore Semicon 1.0 outlay. MeitY says Semicon 1.0 funds were committed within four of six years "+src("pib_sep26")],["Not published","Incentive actually disbursed per unit, and supplier contract or tender values"]])}</div></div>
+      <div id="ownTable"></div>`)}
+
+    ${sec("Supplier, partner and customer network", `<p class="lead-s">${R.edges.length} documented relationships. Solid lines are agreements, dashed are non-binding MoUs, dotted are announced investments or statements. Click any name to trace what depends on it.</p>
+      <div class="grid2 wide"><div id="net">${network(S,null)}</div><div class="panelbox" id="casc">${cascade(S,null)}</div></div>
+      <div id="edgeTable"></div>`)}
+
+    ${sec("Country shock simulator", `<p class="lead-s">Pick a country to see every documented link, India's import exposure by supply-chain stage, and its weight in chip-critical minerals.</p>
+      <div class="tools"><select id="shockC" aria-label="Country">${ctryOpts.map(c=>`<option>${esc(c)}</option>`).join("")}</select></div><div id="shockOut"></div>`)}
+
+    ${sec("Global concentration: where each stage of the chain sits", exhibit("Exhibit 6", "Mainland China and Taiwan hold 58% of assembly and test capacity", "Value added by activity and region", "% of global, 2022", stack100(siaRows, sk, scol, {lab:200, w:1150}), `Source: ${ext(S.sia.source,"SIA/BCG, Emerging Resilience in the Semiconductor Supply Chain (May 2024), Exhibit 2")} <span class="tier tB">B</span>. EDA & core IP (USA 68%), memory design and equipment (USA 47%) omitted because zero-width segments make the regional split ambiguous in the published chart. ${legendRow(sk,scol)}`))}
+
+    ${sec("Critical minerals: the raw-material chokepoints", `<div class="grid2"><div>${exhibit("Exhibit 7", `China is the largest producer of ${chinaLead.length} of ${M.length} tracked chip minerals`, "Largest producer's share of world output", `%, USGS ${M[0]?.year}`, barH(mtop.map(m=>`${m.mineral} (${m.top1})`), mtop.map(m=>m.top1_share), {fmt:1, suffix:"%", lab:250, hl:mtop.filter(m=>m.top1==="China").map(m=>`${m.mineral} (${m.top1})`), w:620}), `Source: ${ext(S.minerals_source,"USGS Mineral Commodity Summaries 2026 data release")} <span class="tier tA">A</span>. Germanium: USGS publishes no country breakdown.`)}</div>
+      <div><h3 class="h3s">China's export-control regime</h3>${table(["Item","Measure","Since","Reference"], R.controls.map(c=>[esc(c.item), esc(c.measure)+(c.note?`<span class="sub">${esc(c.note)}</span>`:""), esc(c.since), esc(c.ref)+` <span class="tier t${c.tier}">${c.tier}</span>`]))}<p class="ex-src">Licensing measures from MOFCOM/GAC announcements (${ext("http://english.mofcom.gov.cn/","MOFCOM")}). Suspension status after Nov 2026 is from secondary trackers (tier C) and should be re-checked at renewal in Jan 2027.</p></div></div>
+      <div id="minTable"></div>`)}
+
+    ${sec("Imported or made in India: trade by stage", `<div class="grid2"><div>${exhibit("Exhibit 8", `India imported US$${nf((chipM[lastY]||0)/1000,1)} bn of chips in ${lastY}, ${nf((chipM[lastY]||0)/Math.max(1,chipX[lastY]||1),0)}x what it exported`, "Imports by supply-chain stage", "US$ million", lineChart(ys.map(String), st.map(s=>({name:s.replace("Discretes, LEDs & solar PV","Discretes/LED/PV"), values:ys.map(y=>T.stage_series[s].M?.[y]??null)})).sort((a,b)=>(b.values.at(-1)||0)-(a.values.at(-1)||0)).slice(0,4), {fmt:0, w:620}), `Source: ${ext(T.source,"UN Comtrade")} <span class="tier tA">A</span>, reporter India. Top four stages shown; all stages in the table.`)}</div>
+      <div><div class="tools"><select id="stSel" aria-label="Stage">${Object.keys(T.partners).map(s=>`<option>${esc(s)}</option>`).join("")}</select></div><div id="stOut"></div></div></div>
+      <p class="lead-s">Price per kg compares what India paid per kilogram in ${lastY} with 2019 for the same HS code, a direct read on import prices for wafers, gases and metals.</p><div id="hsTable"></div><p class="ex-src">${esc(T.note)}</p>`)}
+
+    ${sec("Satellite: how fast the land around each estate is building up", SW.length?`<div class="sites">${SW.map(w=>{ const s=w.series||[], a=s[0], b=s.at(-1);
+        return `<div class="site"><h3>${esc(w.name)}</h3><p class="muted small">${esc(w.units.join(", "))} · ${w.km}×${w.km} km window</p>
+        <div class="pair"><figure><img src="semis/${w.id}_2019.jpg" alt="${esc(w.name)} 2019"><figcaption>${esc(a?.date||"2019")}</figcaption></figure><figure><img src="semis/${w.id}_2026.jpg" alt="${esc(w.name)} 2026"><figcaption>${esc(b?.date||"2026")}</figcaption></figure></div>
+        ${s.length>2?lineChart(s.map(x=>String(x.year)), [{name:"Roof-like, ha", values:s.map(x=>Math.round(x.roof_km2*100))}], {fmt:0, w:600, h:220}):""}
+        <p class="small">Roof-like surface ${a&&b?`${nf(a.roof_km2*100,0)} → ${nf(b.roof_km2*100,0)} hectares (${a.year}→${b.year})`:"–"} · clean scenes per year: ${s.map(x=>x.n_scenes).join(", ")}</p>
+        <p class="small muted">${esc(SITE_Q[w.id]||"")}</p></div>`; }).join("")}</div>
+      <p class="ex-src">ESA Copernicus Sentinel-2 L2A via ${ext("https://registry.opendata.aws/sentinel-2-l2a-cogs/","AWS Open Data / Earth Search")} <span class="tier tA">A</span>. Median of up to four cloud-free scenes, 1 Jan–30 Apr each year. Roof-like = mean visible reflectance > 0.25 and NDVI < 0.15 (bright roofs, concrete, paved yards), checked visually against Dholera imagery. An indicator of new structures in the window, not a land-use map and not attributable to any one company.</p>`:`<p class="muted">Satellite series not built yet.</p>`)}
+
+    ${sec("Listed equities with a documented role", `<div class="grid2"><div>${exhibit("Exhibit 9", "CG Power and Kaynes against the Nifty 50 since 2023", "Price, rebased", "1 Jan 2023 or listing = 100", eqChart(E), "Source: NSE bhavcopy; splits/bonuses adjusted from the inferred-actions audit table")}</div>
+      <div>${table(["Event","Day 0","Intraday high","Close day 0","vs Nifty","5-day","vs Nifty"], evs.map(e=>[`<a href="#stock-${e.symbol}">${e.symbol}</a> · ${esc(e.event)} ${ext(e.src,"src")}`, esc(e.day0), `<span class="${sgn(e.hi0)}">${pct(e.hi0,1)}%</span>`, `<span class="${sgn(e.r0)}">${pct(e.r0,1)}%</span>`, `<span class="${sgn(e.ar0)}">${pct(e.ar0,1)}%</span>`, `<span class="${sgn(e.r5)}">${pct(e.r5,1)}%</span>`, `<span class="${sgn(e.ar5)}">${pct(e.ar5,1)}%</span>`]))}
+      <p class="ex-src">${esc(E.note)} Day 0 is the first session after a post-15:30 announcement.</p>
+      ${table(["NSE","Company","Documented role"], R.listed.map(l=>[`<a href="#stock-${l.symbol}">${l.symbol}</a>`, esc(l.company), esc(l.role)+" "+src(l.src)]))}</div></div>`)}
+
+    ${sec("Credibility register and known gaps", `<div class="grid2"><div><h3 class="h3s">Sources (${Object.keys(R.sources).length})</h3>${table(["Tier","Source"], Object.values(R.sources).sort((a,b)=>a.tier.localeCompare(b.tier)).map(s=>[`<span class="tier t${s.tier}">${s.tier}</span>`, ext(s.url, esc(s.title))]))}</div>
+      <div><h3 class="h3s">What is not shown, and why</h3><ul class="gaps">${R.gaps.map(g=>`<li><b>${esc(g.item)}.</b> ${esc(g.why)}</li>`).join("")}</ul></div></div>`)}`;
+
+  // milestone table
+  DT($("#msTable"), {cols:[{label:"Unit",i:0},{label:"Date",i:1},{label:"Milestone",i:2},{label:"Source",i:3,fmt:v=>v}], rows:U.flatMap(u=>u.milestones.map(m=>[u.short, m.date, m.event, src(m.src)])), search:"Search milestones", searchIdx:[0,2], sortBy:1, desc:true, pageSize:12});
+  DT($("#ownTable"), {cols:[{label:"Unit",i:0},{label:"Segment",i:1},{label:"Location",i:2},{label:"Ownership",i:3},{label:"₹ crore",i:4,num:true,d:0},{label:"Capacity",i:5},{label:"Jobs (announced)",i:6},{label:"Status",i:7}],
+    rows:U.map(u=>[u.name, u.segment, `${u.place}, ${u.state}`, u.owner, u.cost, u.capacity, u.jobs_direct?`${nf(u.jobs_direct,0)} direct + ${nf(u.jobs_indirect,0)} indirect`:(u.jobs_note||"see tranche"), u.status]), search:"Search units", searchIdx:[0,1,2,3], sortBy:4, desc:true, pageSize:12});
+  DT($("#edgeTable"), {cols:[{label:"Supplier / partner",i:0},{label:"Country",i:1},{label:"Unit",i:2},{label:"Kind",i:3},{label:"Status",i:4},{label:"What",i:5},{label:"Source",i:6,fmt:v=>v}],
+    rows:R.edges.map(e=>[e.supplier, e.country, e.unit==="ecosystem"?"India ecosystem":U.find(u=>u.id===e.unit)?.short, e.kind, e.status, e.what, src(e.src)]), search:"Search relationships", searchIdx:[0,1,2,3,5],
+    filters:[{label:"Kind", options:[...new Set(R.edges.map(e=>e.kind))].map(k=>[k,k]), test:(r,v)=>r[3]===v},{label:"Status", options:[...new Set(R.edges.map(e=>e.status))].map(k=>[k,k]), test:(r,v)=>r[4]===v}], pageSize:12});
+  DT($("#minTable"), {cols:[{label:"Mineral",i:0},{label:"Role in chipmaking",i:1},{label:"Largest producer",i:2},{label:"Share %",i:3,num:true,d:1},{label:"China %",i:4,num:true,d:1},{label:"HHI",i:5,num:true,d:0},{label:"India",i:6},{label:"Top producers",i:7}],
+    rows:S.minerals.map(m=>[m.mineral, m.role, m.top1||"–", m.top1_share??null, m.china_share??null, m.hhi??null, m.india!=null?`${nf(m.india,0)} ${m.unit} (${nf(m.india_share,1)}%)`:(m.note||"not a listed producer"), (m.top||[]).map(([c,s])=>`${c} ${s}%`).join(", ")]), search:"Search minerals", searchIdx:[0,1,2], sortBy:3, desc:true, pageSize:16});
+  DT($("#hsTable"), {cols:[{label:"HS6",i:0},{label:"Stage",i:1},{label:"Description",i:2},{label:`Imports ${lastY} US$m`,i:3,num:true,d:1},{label:`Exports ${lastY} US$m`,i:4,num:true,d:1},{label:"Imports 2019 US$m",i:5,num:true,d:1},{label:`$/kg ${lastY}`,i:6,num:true,d:2},{label:"$/kg 2019",i:7,num:true,d:2},{label:"Top supplier",i:8},{label:"Share %",i:9,num:true,d:1}],
+    rows:T.hs.map(h=>[h.hs6, h.stage, h.description.replace(/^\d+ - /,""), h.imports_usd_m, h.exports_usd_m, h.imports_2019_usd_m, h.usd_per_kg, h.usd_per_kg_2019, tw_(h.top_partner), h.top_share]), search:"Search HS codes", searchIdx:[0,1,2,8],
+    filters:[{label:"Stage", options:Object.keys(T.partners).map(s=>[s,s]), test:(r,v)=>r[1]===v}], sortBy:3, desc:true, pageSize:15});
+  const renderStage = () => { const s=$("#stSel").value, p=T.partners[s]||[]; $("#stOut").innerHTML = exhibit("Exhibit 8b", `${tw_(p[0]?.partner)} supplies ${nf(p[0]?.share,0)}% of India's ${s.toLowerCase()} imports`, "Share of import value by partner", `%, ${lastY}; HHI ${nf(T.hhi[s],0)}`, barH(p.map(x=>tw_(x.partner)), p.map(x=>x.share), {fmt:1, suffix:"%", lab:190, w:600, hl:[tw_(p[0]?.partner)]}), "Source: UN Comtrade, reporter India"); };
+  $("#stSel").addEventListener("change", renderStage); renderStage();
+  const renderShock = () => { $("#shockOut").innerHTML = shock(S, $("#shockC").value); };
+  $("#shockC").addEventListener("change", renderShock); renderShock();
+  let sel=null;
+  $("#net").addEventListener("click", e=>{ const n=e.target.closest(".nn"); if (!n) return; sel = sel===n.dataset.n ? null : n.dataset.n; $("#net").innerHTML=network(S,sel); $("#casc").innerHTML=cascade(S,sel); });
+}
+function eqChart(E){
+  const syms=Object.keys(E.series).filter(s=>["CGPOWER","KAYNES"].includes(s));
+  const dates=E.nifty.map(r=>r[0]).filter((_,i,a)=>i%5===0||i===a.length-1);
+  const reb = rows => { const m=Object.fromEntries(rows); const base=rows.find(r=>r[0]>=dates[0])?.[1]; let first=null; return dates.map(d=>{ const v=m[d]; if (v==null) return null; first ??= v; return v/first*100; }); };
+  return lineChart(dates.map(d=>d.slice(0,7)), [...syms.map(s=>({name:s, values:reb(E.series[s])})), {name:"Nifty 50", values:reb(E.nifty), color:"#858C96"}], {fmt:0, w:620, zero:false});
+}
+
+/* CSV saving: the artifact viewer's downloads capability when present, a plain file link when the site is served locally */
+let DLNS; const dlReady = (async()=>{ try { DLNS = window.claude?.use ? await window.claude.use("downloads") : null; } catch { DLNS = null; } return DLNS; })();
+const inArtifact = !!window.claude?.use;
+async function saveCSV(filename, text, btn){
+  if (inArtifact){ const d = DLNS ?? await dlReady; if (!d){ if (btn) btn.hidden = true; return; }
+    try { await d.save({filename, data:text}); } catch(e){ if (btn && e?.code && !["declined","rate_limited"].includes(e.code)) { btn.disabled = true; btn.textContent = "Download not available here"; } } return; }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:"text/csv"})); a.download=filename; a.click();
+}
+/* ================= SATELLITE: Sentinel-2 site monitors, CWC reservoirs, FIRMS fires ================= */
+let SAT = null;
+const SAT_IDEAS = [
+  ["Reservoir water area vs hydro output", "reservoir", "Year-on-year change in open-water area at the ten reservoirs, cross-checked against CWC live storage.", "CEA generation by source (Sectors → Power); NHPC, SJVN, NTPC (owner of 74.5% of THDC, which runs Tehri).", "Monsoon months have few cloud-free scenes; use CWC weekly storage to fill gaps."],
+  ["Crop vigour vs rural demand", "crop", "Seasonal NDVI z-score per belt (latest month vs the same month in earlier years).", "FADA tractor and two-wheeler retail (Sectors → Autos); CPI food items (Macro).", "NDVI depends on sowing dates; compare like-for-like months only."],
+  ["Panel build-out vs capacity reports", "solar", "Panel-like area growth at Khavda; mature parks (Pavagada, NP Kunta, Rewa) act as controls that should stay flat.", "Company capacity disclosures and CEA installed-capacity reports.", "Lower bound on bright desert; trend, not level, is the signal."],
+  ["Mine footprint vs coal output", "mine", "Dark exposed ground (coal faces, fresh dumps) at Gevra-Kusmunda, Singrauli, Talcher, Jharia.", "Ministry of Coal monthly production; Coal India and NMDC releases.", "Captures footprint, not tonnes; dust and shadows add noise."],
+  ["Construction pace at megaprojects", "build", "Roof-like surface growth at Navi Mumbai airport, Jamnagar, Mundra, GIFT City.", "Company project updates; cement and construction volumes.", "Bright new roofs register fastest; paved yards also count."],
+  ["Fire counts: crop burning and industry", "fires", "Daily VIIRS fire detections by state; repeat detections at one spot flag likely flares, kilns or coal-seam fires.", "Paddy harvest pace (Punjab, Haryana in Oct-Nov); air quality (PRISM AQI series).", "History starts on the first run; FIRMS's public feed covers only the last 7 days."],
+];
+function viewSat(){ return (async()=>{
+  const el=$("#v-sat"); loading(el);
+  SAT ??= await (await fetch("db/sat.json")).json();
+  const S=SAT, TH=S.themes, sites=S.sites, F=S.fires||{}, C=S.cwc||{};
+  const nObs=sites.reduce((a,s)=>a+s.n,0), last=sites.map(s=>s.sig?.date).filter(Boolean).sort().pop();
+  const valid = sites.filter(s=>s.cwc&&s.cwc.r!=null);
+  const fmtV = (s,v)=> v==null?"–": s.metric==="ndvi_mean"? nf(v,2) : nf(v, v<10?2:1);
+  const card = s => { const se=s.series, ok=se.month.map((x,i)=>se.valid_share[i]>=0.6 && (!s.months || s.months.includes(+x.slice(5)))), m=s.metric;
+    const cats=se.month.filter((_,i)=>ok[i]), vals=se[m].filter((_,i)=>ok[i]); const g=s.sig||{};
+    return `<div class="site"><h3>${esc(s.name)}</h3><p class="muted small">${s.km}×${s.km} km · ${s.n_good} clear months of ${s.n} observed · ${ext(s.stac,"live STAC query")}</p>
+      <div class="pair">${["first","last"].map(t=>s.img[t]?`<figure><img src="sat/${s.id}_${t}.jpg" alt="${esc(s.name)} ${s.img[t]}"><figcaption>${esc(s.img[t])}</figcaption></figure>`:`<figure><figcaption>no fully clear scene</figcaption></figure>`).join("")}</div>
+      ${vals.length>2?lineChart(cats, [{name:TH[s.theme].unit.split(" (")[0].replace("km² of ","").replace("mean ",""), values:vals}], {fmt:m==="ndvi_mean"?2:1, w:600, h:200, zero:m!=="ndvi_mean"}):""}
+      <p class="small">Latest ${esc(g.month||"–")}: <b>${fmtV(s,g.latest)}</b> ${esc(s.unit.split(" (")[0])} · YoY ${g.yoy_pct!=null?`<span class="${sgn(g.yoy_pct)}">${pct(g.yoy_pct,1)}%</span>`:"–"} · seasonal z ${g.z!=null?`<span class="${sgn(g.z)}">${pct(g.z,2)}</span>`:"–"}${s.cwc&&s.cwc.r!=null?` · r vs CWC storage <b>${nf(s.cwc.r,2)}</b> (n=${s.cwc.pairs.length})`:""}</p></div>`; };
+  const tabs = Object.entries(TH).map(([k,t])=>`<button class="chip" data-th="${k}" aria-pressed="${k==="reservoir"}">${esc(t.label)} (${sites.filter(s=>s.theme===k).length})</button>`).join("");
+  const best = valid.sort((a,b)=>b.cwc.r-a.cwc.r)[0];
+  el.innerHTML = `<div class="pagehead"><span class="eyebrow">Satellite · alternative data</span>
+    <h1>${sites.length} sites watched from orbit, with every image measured</h1>
+    <p>Each site has before/after imagery, a monthly measured series stored in the warehouse, a trader signal, and the live API query that refreshes it. Sources are keyless public archives: ESA Sentinel-2 (via AWS Open Data), NASA FIRMS, and CWC's weekly reservoir bulletins.</p></div>
+    <div class="kpis"><div class="kpi"><div class="v">${nf(nObs,0)}</div><div class="u">site-month observations</div></div>
+      <div class="kpi"><div class="v">${esc(last||"–")}</div><div class="u">latest scene measured</div></div>
+      <div class="kpi"><div class="v">${nf(F.n||0,0)}</div><div class="u">VIIRS fire detections stored (${esc(F.first||"")} → ${esc(F.last||"")})</div></div>
+      <div class="kpi"><div class="v">${nf(C.n_bulletins||0,0)}</div><div class="u">CWC bulletins parsed · ${nf(C.n_rows||0,0)} reservoir-weeks</div></div></div>
+    ${sec("Signals board", `<p class="lead-s">Latest clear observation per site against the same month in earlier years. Click a row to jump to its theme.</p><div id="satSig"></div>`)}
+    ${sec("Site monitors", `<div class="chips" id="satTabs">${tabs}</div><p class="lead-s" id="satWhy"></p><div class="sites" id="satGrid"></div>`)}
+    ${sec("Ground truth: satellite water area vs CWC live storage", best?`<div class="grid2"><div>${exhibit("Exhibit S1", `${best.name.split(",")[0]}: water area tracks CWC storage, r = ${nf(best.cwc.r,2)}`, "Open-water area vs CWC live storage", "km² (satellite) and % of live capacity (CWC)", scatter(best.cwc.pairs), `Source: ESA Sentinel-2; ${ext(C.source,"CWC weekly bulletins")} <span class="tier tA">A</span>. Scene and bulletin within 7 days.`)}</div>
+      <div>${table(["Reservoir","CWC name","Pairs","Pearson r"], valid.map(s=>[esc(s.name), esc(s.cwc.name||"–"), s.cwc.pairs.length, s.cwc.r]), [2,3])}
+      <p class="ex-src">A high r means the satellite measure is a usable weekly-to-monthly proxy between bulletins and for reservoirs CWC does not publish. Steep-sided gorge reservoirs change area little with volume, so r is lower there.</p></div></div>`:`<p class="muted">CWC pairs not available yet.</p>`)}
+    ${sec("CWC national reservoir storage", (C.national||[]).length?`<div class="grid2"><div>${exhibit("Exhibit S2", `Monitored reservoirs held ${nf(C.national.at(-1)[4],1)}% of live capacity on ${C.national.at(-1)[0]}`, "Live storage", "% of live capacity, sum of parsed reservoirs", lineChart(C.national.map(r=>r[0].slice(2)), [{name:"Live storage", values:C.national.map(r=>r[4])}], {fmt:1, w:620, zero:false}), `Source: ${ext(C.source,"Central Water Commission, weekly bulletins")} <span class="tier tA">A</span>. Rows kept only when % = live ÷ capacity.`)}</div><div id="cwcTable"></div></div>`:`<p class="muted">No bulletins parsed yet.</p>`)}
+    ${sec("Active fires (NASA FIRMS VIIRS)", F.n?`<div class="grid2"><div>${exhibit("Exhibit S3", `${esc(F.last7[0][0])} had the most fire detections in the last 7 days`, "Fire detections", "count, last 7 days of data, by state", barH(F.last7.slice(0,12).map(r=>r[0]), F.last7.slice(0,12).map(r=>r[1]), {fmt:0, lab:180, w:620, hl:[F.last7[0][0]]}), `Source: ${ext(F.source,"NASA FIRMS")} <span class="tier tA">A</span>, NOAA-20 and NOAA-21 VIIRS 375 m. States from Natural Earth polygons (grouping only).`)}</div>
+      <div><h3 class="h3s">Persistent hotspots (same ~1 km cell on 3+ days)</h3>${table(["Lat","Lon","State","Days","Detections","Mean FRP MW"], F.hotspots.slice(0,12).map(h=>[h[0],h[1],esc(h[2]),h[3],h[4],h[5]]), [0,1,3,4,5])}
+      <p class="ex-src">Repeat detections at a fixed spot are usually gas flares, steel or kiln operations, or coal-seam fires (Jharia), not crop burning. Coordinates only; no plant is named without a source. Fires inside watched sites: ${(F.in_site||[]).map(x=>`${esc(x[1])} ${x[2]}`).join(", ")||"none"}.</p></div></div>`:`<p class="muted">No fire data yet.</p>`)}
+    ${sec("Query the data", `<p class="lead-s">Every observation, every metric. Filter, sort, then download the filtered rows as CSV. The same table is <code>warehouse/sat_obs/*.parquet</code> in DuckDB.</p><div id="satFlat"></div><button class="btn ghost" id="satCsv">Download filtered CSV</button>`)}
+    ${sec("Strategy ideas to test", `<div class="tablewrap"><table><thead><tr><th>Idea</th><th>Signal</th><th>Test against</th><th>Caveat</th></tr></thead><tbody>${SAT_IDEAS.map(i=>`<tr><td><b>${esc(i[0])}</b></td><td>${esc(i[2])}</td><td>${esc(i[3])}</td><td class="muted">${esc(i[4])}</td></tr>`).join("")}</tbody></table></div><p class="ex-src">Hypotheses, not results. None is investment advice.</p>`)}
+    ${sec("Method and automation", `<div class="grid2"><div>${sourcePanel([["Imagery","ESA Copernicus Sentinel-2 L2A, "+ext("https://earth-search.aws.element84.com/v1","Earth Search STAC")+" on AWS Open Data. Keyless; each site card links its live query."],["Picking scenes","Clearest scene per month (quarterly 2019-21) by the scene classification layer; areas scaled to the window when some pixels are cloudy; signals use months with ≥60% clear pixels."],["Water","NDWI = (green − NIR)/(green + NIR) > 0"],["Roofs","Mean visible reflectance > 0.25 and NDVI < 0.15"],["Panels","NIR < 0.17, SWIR/NIR > 1.7, blue/red > 0.65; calibrated on Pavagada; a lower bound on desert sand"],["Dark ground","Mean visible < 0.08, NDVI < 0.15, not water (coal, fresh pits)"],["Crops","Mean NDVI of clear land pixels"],["Validation","Water area checked against CWC live storage (table above); thresholds checked visually against imagery"]])}</div>
+      <div>${sourcePanel([["Refresh everything","<code>./refresh.sh</code> (incremental; only new months are fetched)"],["Satellite only","<code>.venv/bin/python scripts/sat/engine.py --workers=30</code>"],["Fires (run daily to build history)","<code>.venv/bin/python scripts/sat/fires.py</code>"],["CWC bulletins (weekly)","<code>.venv/bin/python scripts/sat/cwc.py</code>"],["Rebuild this page","<code>.venv/bin/python scripts/sat/derive.py && .venv/bin/python scripts/build.py</code>"],["Cron example","<code>0 6 * * * cd ~/IndiaDataAtlas && .venv/bin/python scripts/sat/fires.py && .venv/bin/python scripts/sat/engine.py && .venv/bin/python scripts/sat/derive.py</code>"],["Add a site","One line in <code>scripts/sat/sites.py</code> (id, theme, name, lat, lon, window km)"]])}</div></div>`)}`;
+  const grid = th => { $("#satGrid").innerHTML = sites.filter(s=>s.theme===th).map(card).join(""); $("#satWhy").textContent = `${TH[th].label}: ${TH[th].why} Headline metric: ${TH[th].unit}.`;
+    $("#satTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.th===th)); };
+  $("#satTabs").addEventListener("click", e=>{ const b=e.target.closest("button[data-th]"); if (b) grid(b.dataset.th); }); grid("reservoir");
+  DT($("#satSig"), {cols:[{label:"Site",i:0},{label:"Theme",i:1},{label:"Metric",i:2},{label:"Latest month",i:3},{label:"Latest",i:4,num:true,d:2},{label:"YoY %",i:5,num:true,sign:true},{label:"Seasonal z",i:6,num:true,sign:true,d:2},{label:"Change since first",i:7,num:true,sign:true,d:2},{label:"First month",i:8}],
+    rows:sites.map(s=>[s.name, TH[s.theme].label, s.metric, s.sig?.month, s.sig?.latest, s.sig?.yoy_pct, s.sig?.z, s.sig?.since_first, s.sig?.first_month]), search:"Search sites", searchIdx:[0,1],
+    filters:[{label:"Theme", options:Object.values(TH).map(t=>[t.label,t.label]), test:(r,v)=>r[1]===v}], sortBy:6, desc:true, pageSize:12, key:1, onRow:k=>{ const th=Object.keys(TH).find(x=>TH[x].label===k); grid(th); $("#satTabs").scrollIntoView({behavior:"smooth"}); }});
+  if ($("#cwcTable")) DT($("#cwcTable"), {cols:[{label:"Reservoir",i:0},{label:"% live",i:1,num:true,d:1},{label:"Last year %",i:2,num:true,d:1},{label:"Normal %",i:3,num:true,d:1},{label:"Live BCM",i:4,num:true,d:3},{label:"Capacity BCM",i:5,num:true,d:3}],
+    rows:C.latest, search:"Search reservoirs", searchIdx:[0], sortBy:1, desc:false, pageSize:10});
+  const cols=S.flat_cols; let filtered=S.flat;
+  DT($("#satFlat"), {cols:cols.map((c,i)=>({label:c, i, num:i>=4, d:i>=4?(c==="ndvi_mean"||c==="veg_share"||c==="valid_share"?3:2):undefined})), rows:S.flat, search:"Search site or month", searchIdx:[0,2],
+    filters:[{label:"Theme", options:Object.entries(TH).map(([k,t])=>[k,t.label]), test:(r,v)=>r[1]===v},{label:"Site", options:sites.map(s=>[s.id,s.name]), test:(r,v)=>r[0]===v}], pageSize:12});
+  $("#satCsv").addEventListener("click", ()=>{ const q=($("#satFlat input[type=search]")?.value||"").toLowerCase(), sel=[...$("#satFlat").querySelectorAll("select")].map(x=>x.value);
+    const rows=S.flat.filter(r=>(!q||String(r[0]).toLowerCase().includes(q)||String(r[2]).includes(q))&&(!sel[0]||r[1]===sel[0])&&(!sel[1]||r[0]===sel[1]));
+    const csv=[cols.join(","), ...rows.map(r=>r.map(v=>v==null?"":v).join(","))].join("\n"); saveCSV("prism_satellite_obs.csv", csv, $("#satCsv")); });
+})(); }
+function scatter(pairs, {w=620, h=300}={}){
+  const pl=52, pr=16, pt=12, pb=40, xs=pairs.map(p=>p[0]), ys=pairs.map(p=>p[1]);
+  const X=nice(Math.min(...xs), Math.max(...xs)), Y=nice(0, Math.max(100, ...ys));
+  const x=v=>pl+(v-X.lo)/(X.hi-X.lo)*(w-pl-pr), y=v=>pt+(Y.hi-v)/(Y.hi-Y.lo)*(h-pt-pb);
+  let g=Y.ticks.map(t=>`<line x1="${pl}" x2="${w-pr}" y1="${y(t)}" y2="${y(t)}" stroke="#D9DDE2"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end">${nf(t,0)}</text>`).join("");
+  g+=X.ticks.map(t=>`<text x="${x(t)}" y="${h-22}" text-anchor="middle">${nf(t,0)}</text>`).join("");
+  g+=`<text x="${(pl+w-pr)/2}" y="${h-4}" text-anchor="middle">Satellite open-water area, km²</text><text x="12" y="${pt+4}" transform="rotate(90 12 ${pt+4})">CWC % live</text>`;
+  g+=pairs.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="#2251FF"><title>${p[2]}: ${p[0]} km² · CWC ${p[3]}: ${p[1]}%</title></circle>`).join("");
+  return `<svg viewBox="0 0 ${w} ${h}" role="img">${g}</svg>`;
+}
+
+/* ================= EVENTS & MOBILITY ================= */
+let EVT = null;
+const CAMEO = {"141":"Demonstration","1411":"Demonstration","1412":"Demonstration","142":"Hunger strike","143":"Strike / boycott","1431":"Strike / boycott","1432":"Strike / boycott","144":"Blockade / obstruction","1441":"Blockade / obstruction","1442":"Blockade / obstruction","145":"Violent protest / riot","1451":"Violent protest / riot","140":"Protest"};
+function ma(arr, k=7){ return arr.map((_,i)=> i<k-1 ? null : arr.slice(i-k+1,i+1).reduce((a,b)=>a+(b||0),0)/k); }
+function viewEvents(){ return (async()=>{
+  const el=$("#v-events"); loading(el);
+  EVT ??= await (await fetch("db/events.json")).json();
+  const E=EVT, G=E.gdelt||{}, F=E.features||{}, A=E.dgca||{}, O=E.opensky||{}, Q=E.quakes||{}, X=E.gdacs||{}, DL=E.deals||{}, M=E.mandi||{};
+  const gc=G.daily_cols||[], gi=k=>gc.indexOf(k), dly=G.daily||[];
+  const last30 = k => dly.slice(-30).reduce((a,r)=>a+(r[gi(k)]||0),0), prev30 = k => dly.slice(-60,-30).reduce((a,r)=>a+(r[gi(k)]||0),0);
+  const months=[...new Set((A.share||[]).map(r=>r[0]))].sort();
+  const shareOf = (al) => months.map(m=>{ const r=(A.share||[]).find(x=>x[0]===m && x[1]===al); return r?r[2]:null; });
+  const lastM=months.at(-1), lastShare=(A.share||[]).filter(r=>r[0]===lastM).sort((a,b)=>b[2]-a[2]);
+  const canc=(A.cancel||[]).filter(r=>r[0]===(A.cancel||[]).at(-1)?.[0] && r[1]!=="All scheduled").sort((a,b)=>b[2]-a[2]);
+  const otpp=(A.otp_airport||[]).filter(r=>r[0]===(A.otp_airport||[]).at(-1)?.[0]).sort((a,b)=>b[2]-a[2]);
+  const st=F.study||{}, snaps=O.snapshots||[], lastSnap=snaps.at(-1);
+  const dates=dly.map(r=>r[0].slice(5));
+  el.innerHTML = `<div class="pagehead"><span class="eyebrow">Events & mobility · alternative data</span>
+    <h1>${nf(G.events||0,0)} India events, airline traffic and live airspace in one feed</h1>
+    <p>Protests, strikes and blockades coded from news by GDELT (every event links to its article), DGCA's monthly airline statistics, live aircraft over India from OpenSky, USGS earthquakes, GDACS disaster alerts, NSE bulk and block deals, and Agmarknet mandi prices. All keyless, all stored in the warehouse, all refreshable.</p></div>
+    <div class="kpis"><div class="kpi"><div class="v">${nf(last30("protests"),0)}</div><div class="u">protest events, last 30 days (${pct((last30("protests")/Math.max(1,prev30("protests"))-1)*100,0)}% vs prior 30)</div></div>
+      <div class="kpi"><div class="v">${nf(last30("blockades"),0)}</div><div class="u">blockade events, last 30 days</div></div>
+      <div class="kpi"><div class="v">${lastShare[0]?nf(lastShare[0][2],1)+"%":"–"}</div><div class="u">${esc(lastShare[0]?.[1]||"")} domestic share, ${esc(lastM||"")} (DGCA)</div></div>
+      <div class="kpi"><div class="v">${lastSnap?nf(lastSnap[2],0):"–"}</div><div class="u">aircraft airborne over India at ${esc((O.latest||"").slice(0,16))} UTC</div></div></div>
+
+    ${sec("Protests, strikes and blockades", `<div class="grid2"><div>${exhibit("Exhibit E1", `${nf(last30("protests"),0)} protest events were coded in India in the last 30 days`, "Events located in India", "count per day, 7-day average", lineChart(dates, [{name:"Protests", values:ma(dly.map(r=>r[gi("protests")]))},{name:"Strikes", values:ma(dly.map(r=>r[gi("strikes")]))},{name:"Blockades", values:ma(dly.map(r=>r[gi("blockades")]))}], {fmt:0, w:620}), `Source: ${ext(G.source||"#","GDELT 1.0 daily event files")} <span class="tier tC">C</span> machine-coded from news; CAMEO 14x. Levels carry media-coverage bias: read changes, not levels.`)}</div>
+      <div>${table(["State","Protests 30d","Prior 30d","Blockades","Strikes","Violence"], (G.by_state||[]).slice(0,12).map(r=>[esc(r[0]), r[1], r[5]??"–", r[2], r[3], r[4]]), [1,2,3,4,5])}<p class="ex-src">National stories datelined New Delhi inflate Delhi's count; GDELT places them at the capital.</p></div></div>`)}
+    ${sec("Transport disruptions: road and rail blockades in the news", `<p class="lead-s">Protest events whose source article is about highways, railways, rail/rasta roko, chakka jam or transport strikes, last 30 days, most-reported first. Live train running status (NTES) is behind a captcha, so it is linked (${ext("https://enquiry.indianrail.gov.in/mntes/","NTES")}), not scraped.</p>
+      ${table(["Date","Type","State","Articles","Source article"], (G.top_transport||[]).slice(0,15).map(r=>[r[0], esc(CAMEO[r[1]]||r[1]), esc(r[2]||"–"), r[3], ext(r[4], esc(r[4].replace(/^https?:\/\/(www\.)?/,"").slice(0,70))+"…")]), [3])}`)}
+    ${sec("Do protest spikes move the market?", `<div class="grid2"><div>${sourcePanel([["Test","Trading days where protest count is in the top decile of its trailing-60-day z-score, vs all other days; next-day Nifty 50 return"],["High-protest days",`${st.n_high??"–"} days, mean next-day return ${pct(st.mean_high,3)}% (t = ${st.t_high??"–"})`],["Other days",`${st.n_rest??"–"} days, mean ${pct(st.mean_rest,3)}%`],["Correlation","z-score vs next-day return: "+(st.corr??"–")],["Read","No reliable link at index level. Protest data are more useful bottom-up: state, sector and company exposure (logistics through blockaded corridors, local retail, mining regions)."]])}</div>
+      <div><p class="lead-s">The daily feature table joins events, hazards, fires and Nifty returns for your own models: <code>warehouse/events_daily/all.parquet</code>.</p><div id="featTable"></div><button class="btn ghost" id="featCsv">Download feature table CSV</button></div></div>`)}
+    ${sec("Aviation: airline share, punctuality and cancellations (DGCA)", months.length?`<div class="grid2"><div>${exhibit("Exhibit E2", `IndiGo held ${nf(lastShare[0]?.[2],1)}% of domestic passengers in ${lastM}`, "Domestic market share", "% of passengers carried, monthly", lineChart(months.map(m=>m.slice(2)), [{name:"IndiGo", values:shareOf("Indigo")},{name:"Air India", values:months.map(m=>{const g=(A.share||[]).find(x=>x[0]===m&&x[1]==="Air India Group"); if(g) return g[2]; const a=(A.share||[]).filter(x=>x[0]===m&&["Air India","Vistara","AIX Connect"].includes(x[1])); return a.length?+a.reduce((s,x)=>s+x[2],0).toFixed(1):null;})},{name:"Akasa", values:shareOf("Akasa Air")},{name:"SpiceJet", values:shareOf("SpiceJet")}], {fmt:1, w:620}), `Source: ${ext("https://www.dgca.gov.in/digigov-portal/","DGCA monthly domestic traffic reports")} <span class="tier tA">A</span>. Air India before 2025 = Air India + Vistara + AIX Connect.`)}</div>
+      <div>${exhibit("Exhibit E3", `${esc(canc[0]?.[1]||"")} cancelled ${nf(canc[0]?.[2],1)}% of flights in ${esc((A.cancel||[]).at(-1)?.[0]||"")}`, "Cancellation rate", "% of scheduled flights", barH(canc.map(r=>r[1]), canc.map(r=>r[2]), {fmt:2, suffix:"%", lab:150, w:600, hl:[canc[0]?.[1]]}), "Source: DGCA monthly report")}</div></div>
+      <div class="grid2"><div>${exhibit("Exhibit E4", `${esc(otpp.at(-1)?.[1]||"")} had the lowest on-time performance of ten metro airports`, "On-time performance", `% of flights, ${esc((A.otp_airport||[]).at(-1)?.[0]||"")}`, barH(otpp.map(r=>r[1]), otpp.map(r=>r[2]), {fmt:1, suffix:"%", lab:80, w:600, hl:[otpp.at(-1)?.[1]]}), "Source: DGCA monthly report")}</div>
+      <div>${exhibit("Exhibit E5", "InterGlobe (INDIGO) price against its domestic share", "INDIGO month-end close", "₹", lineChart((A.indigo_px||[]).map(r=>r[0].slice(2)), [{name:"INDIGO", values:(A.indigo_px||[]).map(r=>r[1])}], {fmt:0, w:600, zero:false}), "Source: NSE bhavcopy. Compare with Exhibit E2; no causal claim.")}</div></div>`:"")}
+    ${sec("Live airspace (OpenSky)", lastSnap?`<div class="grid2"><div>${exhibit("Exhibit E6", `${esc(O.by_airline[0]?.[0]||"")} had the most aircraft airborne in the latest snapshot`, "Airborne aircraft over India by operator", `count, ${esc((O.latest||"").slice(0,16))} UTC`, barH(O.by_airline.slice(0,10).map(r=>r[0]), O.by_airline.slice(0,10).map(r=>r[2]), {fmt:0, lab:170, w:600, hl:[O.by_airline[0]?.[0]]}), `Source: ${ext("https://opensky-network.org/","OpenSky Network")} <span class="tier tB">B</span> ADS-B state vectors; operator from ICAO callsign prefix (IGO, AIC, AXB, AKJ, SEJ…). Unmapped prefixes are foreign carriers.`)}</div>
+      <div>${sourcePanel([["Snapshots stored",nf(snaps.length,0)+" (history grows each time the job runs)"],["Latest",`${nf(lastSnap[1],0)} aircraft seen, ${nf(lastSnap[2],0)} airborne`],["Use","Schedule <code>scripts/events/fetch.py opensky</code> every 15-30 minutes to build an hourly flights-airborne index by airline (anonymous API: 400 credits a day)."],["Caveat","ADS-B coverage over India depends on volunteer receivers; use ratios across airlines and times, not absolute counts."]])}</div></div>`:"")}
+    ${sec("Natural hazards", `<div class="grid2"><div>${exhibit("Exhibit E7", (()=>{ const y=(X.events||[])[0]?.[0]?.slice(0,4), n=(X.events||[]).filter(r=>r[0].startsWith(y)&&r[3]==="Red").length, o=(X.events||[]).filter(r=>r[0].startsWith(y)&&r[3]==="Orange").length; return `GDACS raised ${n} red and ${o} orange alerts for India in ${y}`; })(), "GDACS alerts for India", "most recent first", table(["Start","Type","Event","Alert"], (X.events||[]).slice(0,10).map(r=>[r[0], esc(r[1]), ext(r[4]||"#", esc(r[2]||"")), esc(r[3]||"")])), `Source: ${ext(X.source||"#","GDACS (EU JRC, UN OCHA)")} <span class="tier tA">A</span>`)}</div>
+      <div>${exhibit("Exhibit E8", (()=>{ const a=(Q.annual||[]).slice().sort((x,y)=>y[2]-x[2])[0]||[]; return `${a[0]} had the most magnitude-5+ quakes since 2019, at ${a[2]}`; })(), "Earthquakes, magnitude 5 and above", "count per year, 6-37.5°N, 68-97.5°E", barV((Q.annual||[]).map(r=>String(r[0])), (Q.annual||[]).map(r=>r[2]), {fmt:0, w:600, h:240}), `Source: ${ext(Q.source||"#","USGS earthquake catalogue")} <span class="tier tA">A</span>. Box includes neighbouring countries.`)}</div></div>`)}
+    ${sec("NSE bulk and block deals", `<p class="lead-s">${nf(DL.n||0,0)} deals stored; the file covers the current session, so history accumulates daily.</p><div id="dealTable"></div>`)}
+    ${sec("Agmarknet mandi prices", `<p class="lead-s">${nf(M.n||0,0)} price records stored. The public sample key returns 10 records per call; set <code>DATA_GOV_IN_KEY</code> (free registration) for full daily pages.</p>${table(["Commodity","Records","Median modal price ₹/quintal","From","To"], (M.latest||[]).map(r=>[esc(r[0]), r[1], r[2], r[3], r[4]]), [1,2])}<p class="ex-src">Source: ${ext(M.source||"#","data.gov.in, Agmarknet daily prices")} <span class="tier tA">A</span></p>`)}
+    ${sec("Sources and refresh", sourcePanel([["GDELT","Machine-coded from global news; CAMEO event codes; every row keeps the article URL for verification (tier C)"],["DGCA","Monthly domestic traffic reports, parsed: share, passengers, cancellations, on-time performance (tier A)"],["OpenSky","Live ADS-B state vectors, anonymous API (tier B)"],["USGS · GDACS","Official hazard catalogues (tier A)"],["NSE","Bulk and block deal files (tier A)"],["Refresh","<code>.venv/bin/python scripts/events/fetch.py && .venv/bin/python scripts/events/derive.py</code>; GDELT and DGCA are incremental"],["Not scraped","Indian Railways NTES live status and FASTag/NPCI data sit behind captchas or bot protection; linked only"]]))}`;
+  if (F.rows) DT($("#featTable"), {cols:F.cols.map((c,i)=>({label:c, i, num:i>0, d:c.includes("ret")||c.includes("mean")?3:0})), rows:F.rows.slice().reverse(), pageSize:8, search:"Search date", searchIdx:[0]});
+  $("#featCsv")?.addEventListener("click", ()=>{ const csv=[F.cols.join(","), ...F.rows.map(r=>r.map(v=>v==null?"":v).join(","))].join("\n"); saveCSV("prism_events_daily.csv", csv, $("#featCsv")); });
+  if (DL.rows) DT($("#dealTable"), {cols:[{label:"Date",i:0},{label:"Kind",i:1},{label:"Symbol",i:2,fmt:v=>`<a href="#stock-${esc(v)}">${esc(v)}</a>`},{label:"Client",i:3},{label:"Side",i:4},{label:"Qty",i:5,num:true,d:0},{label:"Price ₹",i:6,num:true,d:2}], rows:DL.rows, search:"Search symbol or client", searchIdx:[2,3], pageSize:10});
+})(); }
 
 /* data library */
 const CATS = ["Consumer Spending","Media & Online Activity","Companies & Jobs","Financials & Economy","Healthcare","Industrial Activity","Supply Chain & Trade","People & Places"];
@@ -848,7 +1195,7 @@ async function alt2Block(container){
 }
 
 /* ---------------- router ---------------- */
-const VIEWS = {home:viewHome, research:viewResearch, markets:viewMarkets, derivs:viewDerivs, funds:viewFunds, sectors:viewSectors, macro:viewMacro, states:viewStates, monsoon:viewMonsoon, alt:viewAlt, warehouse:viewWarehouse, models:viewModels, fabmap:viewFab, data:viewData, method:viewMethod};
+const VIEWS = {home:viewHome, research:viewResearch, markets:viewMarkets, derivs:viewDerivs, funds:viewFunds, sectors:viewSectors, macro:viewMacro, states:viewStates, monsoon:viewMonsoon, alt:viewAlt, warehouse:viewWarehouse, models:viewModels, fabmap:viewFab, sat:viewSat, events:viewEvents, data:viewData, method:viewMethod};
 function go(h){ location.hash = h; }
 function route(){
   const h = location.hash.slice(1) || "home";

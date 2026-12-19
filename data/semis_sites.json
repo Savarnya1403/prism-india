@@ -1,0 +1,536 @@
+{
+ "method": "Built-up change around semiconductor project estates from ESA Sentinel-2 L2A (Earth Search, AWS Open Data).\n\nFor each analysis window and each dry season (1 Jan - 30 Apr, 2019-2026) the least-cloudy scene covering the window is used.\nroof_share   share of valid pixels with mean visible reflectance > 0.25 and NDVI < 0.15 (bright roofs, concrete, paved\n             yards; threshold checked visually against Dholera imagery). An indicator of new structures, not a land-use map.\nveg_share    share with NDVI > 0.3.\nWindows are analysis boxes chosen around each estate; they are NOT claimed plot boundaries.\n",
+ "windows": [
+  {
+   "id": "dholera",
+   "name": "Dholera SIR activation area (Gujarat)",
+   "lat": 22.2284,
+   "lon": 72.2019,
+   "km": 8,
+   "units": [
+    "Tata Electronics \u2013 PSMC",
+    "Crystal Matrix"
+   ],
+   "series": [
+    {
+     "year": 2019,
+     "scene": "S2A_43QBE_20190403_1_L2A",
+     "date": "2019-04-03",
+     "cloud": 0.01,
+     "roof_share": 0.102,
+     "roof_km2": 0.068,
+     "veg_share": 0.88,
+     "valid_share": 100.0,
+     "n_scenes": 3,
+     "roof_share_range": [
+      0.063,
+      0.109
+     ]
+    },
+    {
+     "year": 2020,
+     "scene": "S2B_43QBE_20200123_1_L2A",
+     "date": "2020-01-23",
+     "cloud": 0.0,
+     "roof_share": 0.074,
+     "roof_km2": 0.049,
+     "veg_share": 30.39,
+     "valid_share": 100.0,
+     "n_scenes": 3,
+     "roof_share_range": [
+      0.059,
+      0.478
+     ]
+    },
+    {
+     "year": 2021,
+     "scene": "S2A_43QBE_20210201_1_L2A",
+     "date": "2021-02-01",
+     "cloud": 0.0,
+     "roof_share": 0.134,
+     "roof_km2": 0.089,
+     "veg_share": 22.69,
+     "valid_share": 100.0,
+     "n_scenes": 3,
+     "roof_share_range": [
+      0.129,
+      0.24
+     ]
+    },
+    {
+     "year": 2022,
+     "scene": "S2B_43QBE_20220211_0_L2A",
+     "date": "2022-02-11",
+     "cloud": 0.01,
+     "roof_share": 0.098,
+     "roof_km2": 0.065,
+     "veg_share": 21.82,
+     "valid_share": 100.0,
+     "n_scenes": 3,
+     "roof_share_range": [
+      0.079,
+      0.139
+     ]
+    },
+    {
+     "year": 2023,
+     "scene": "S2A_43QBE_20230102_0_L2A",
+     "date": "2023-01-02",
+     "cloud": 0.0,
+     "roof_share": 0.372,
+     "roof_km2": 0.248,
+     "veg_share": 25.07,
+     "valid_share": 100.0,
+     "n_scenes": 2,
+     "roof_share_range": [
+      0.263,
+      0.372
+     ]
+    },
+    {
+     "year": 2024,
+     "scene": "S2B_43QBE_20240112_0_L2A",
+     "date": "2024-01-12",
+     "cloud": 0.0,
+     "roof_share": 0.214,
+     "roof_km2": 0.143,
+     "veg_share": 27.33,
+     "valid_share": 100.0,
+     "n_scenes": 2,
+     "roof_share_range": [
+      0.214,
+      0.214
+     ]
+    },
+    {
+     "year": 2025,
+     "scene": "S2B_43QBE_20250126_0_L2A",
+     "date": "2025-01-26",
+     "cloud": 0.0,
+     "roof_share": 0.422,
+     "roof_km2": 0.281,
+     "veg_share": 31.06,
+     "valid_share": 100.0,
+     "n_scenes": 3,
+     "roof_share_range": [
+      0.39,
+      0.616
+     ]
+    },
+    {
+     "year": 2026,
+     "scene": "S2B_43QBE_20260312_0_L2A",
+     "date": "2026-03-12",
+     "cloud": 0.0,
+     "roof_share": 0.695,
+     "roof_km2": 0.463,
+     "veg_share": 13.72,
+     "valid_share": 100.0,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.411,
+      0.718
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sanand",
+   "name": "Sanand GIDC estates (Gujarat)",
+   "lat": 22.9855,
+   "lon": 72.2697,
+   "km": 8,
+   "units": [
+    "Micron Technology",
+    "CG Power \u2013 Renesas \u2013 Stars (CG Semi)",
+    "Kaynes Semicon"
+   ],
+   "series": [
+    {
+     "year": 2019,
+     "scene": "S2A_43QBF_20190324_1_L2A",
+     "date": "2019-03-24",
+     "cloud": 0.0,
+     "roof_share": 3.32,
+     "roof_km2": 2.211,
+     "veg_share": 13.3,
+     "valid_share": 100.0,
+     "n_scenes": 2,
+     "roof_share_range": [
+      2.859,
+      3.32
+     ]
+    },
+    {
+     "year": 2020,
+     "scene": "S2A_43QBF_20200427_1_L2A",
+     "date": "2020-04-27",
+     "cloud": 0,
+     "roof_share": 4.284,
+     "roof_km2": 2.853,
+     "veg_share": 25.61,
+     "valid_share": 100.0,
+     "n_scenes": 1,
+     "roof_share_range": [
+      4.284,
+      4.284
+     ]
+    },
+    {
+     "year": 2021,
+     "scene": "S2A_43QBF_20210112_1_L2A",
+     "date": "2021-01-12",
+     "cloud": 0,
+     "roof_share": 1.831,
+     "roof_km2": 1.22,
+     "veg_share": 74.25,
+     "valid_share": 100.0,
+     "n_scenes": 1,
+     "roof_share_range": [
+      1.831,
+      1.831
+     ]
+    },
+    {
+     "year": 2022,
+     "scene": "S2A_43QBF_20220226_0_L2A",
+     "date": "2022-02-26",
+     "cloud": 0,
+     "roof_share": 2.671,
+     "roof_km2": 1.779,
+     "veg_share": 67.78,
+     "valid_share": 100.0,
+     "n_scenes": 3,
+     "roof_share_range": [
+      2.212,
+      3.005
+     ]
+    },
+    {
+     "year": 2023,
+     "scene": "S2B_43QBF_20230318_0_L2A",
+     "date": "2023-03-18",
+     "cloud": 0,
+     "roof_share": 2.255,
+     "roof_km2": 1.501,
+     "veg_share": 39.9,
+     "valid_share": 100.0,
+     "n_scenes": 2,
+     "roof_share_range": [
+      0.994,
+      2.255
+     ]
+    },
+    {
+     "year": 2024,
+     "scene": "S2B_43QBF_20240322_0_L2A",
+     "date": "2024-03-22",
+     "cloud": 0,
+     "roof_share": 3.476,
+     "roof_km2": 2.314,
+     "veg_share": 41.88,
+     "valid_share": 100.0,
+     "n_scenes": 2,
+     "roof_share_range": [
+      3.475,
+      3.476
+     ]
+    },
+    {
+     "year": 2025,
+     "scene": "S2C_43QBF_20250312_0_L2A",
+     "date": "2025-03-12",
+     "cloud": 0,
+     "roof_share": 2.879,
+     "roof_km2": 1.916,
+     "veg_share": 49.64,
+     "valid_share": 100.0,
+     "n_scenes": 2,
+     "roof_share_range": [
+      2.05,
+      2.879
+     ]
+    },
+    {
+     "year": 2026,
+     "scene": "S2C_43QBF_20260426_0_L2A",
+     "date": "2026-04-26",
+     "cloud": 0.0,
+     "roof_share": 7.246,
+     "roof_km2": 4.823,
+     "veg_share": 33.54,
+     "valid_share": 100.0,
+     "n_scenes": 2,
+     "roof_share_range": [
+      2.998,
+      7.246
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jagiroad",
+   "name": "Jagiroad, Morigaon (Assam)",
+   "lat": 26.124,
+   "lon": 92.222,
+   "km": 8,
+   "units": [
+    "Tata Semiconductor Assembly & Test (TSAT)"
+   ],
+   "series": [
+    {
+     "year": 2019,
+     "scene": "S2B_46RDP_20190107_0_L2A",
+     "date": "2019-01-07",
+     "cloud": 0.05,
+     "roof_share": 0.024,
+     "roof_km2": 0.014,
+     "veg_share": 76.42,
+     "valid_share": 91.2,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.007,
+      0.036
+     ]
+    },
+    {
+     "year": 2020,
+     "scene": "S2B_46RDP_20200401_0_L2A",
+     "date": "2020-04-01",
+     "cloud": 0.03,
+     "roof_share": 0.009,
+     "roof_km2": 0.006,
+     "veg_share": 73.87,
+     "valid_share": 98.4,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.0,
+      0.017
+     ]
+    },
+    {
+     "year": 2021,
+     "scene": "S2B_46RDP_20210106_1_L2A",
+     "date": "2021-01-06",
+     "cloud": 0.0,
+     "roof_share": 0.008,
+     "roof_km2": 0.005,
+     "veg_share": 69.72,
+     "valid_share": 99.2,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.0,
+      0.022
+     ]
+    },
+    {
+     "year": 2022,
+     "scene": "S2A_46RDP_20220317_0_L2A",
+     "date": "2022-03-17",
+     "cloud": 0.0,
+     "roof_share": 0.002,
+     "roof_km2": 0.001,
+     "veg_share": 75.73,
+     "valid_share": 99.8,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.001,
+      0.004
+     ]
+    },
+    {
+     "year": 2023,
+     "scene": "S2A_46RDP_20230121_0_L2A",
+     "date": "2023-01-21",
+     "cloud": 0.0,
+     "roof_share": 0.002,
+     "roof_km2": 0.001,
+     "veg_share": 60.49,
+     "valid_share": 100.0,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.0,
+      0.004
+     ]
+    },
+    {
+     "year": 2024,
+     "scene": "S2B_46RDP_20240311_0_L2A",
+     "date": "2024-03-11",
+     "cloud": 0.08,
+     "roof_share": 0.037,
+     "roof_km2": 0.023,
+     "veg_share": 63.4,
+     "valid_share": 96.3,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.018,
+      0.056
+     ]
+    },
+    {
+     "year": 2025,
+     "scene": "S2C_46RDP_20250209_0_L2A",
+     "date": "2025-02-09",
+     "cloud": 0.02,
+     "roof_share": 0.054,
+     "roof_km2": 0.035,
+     "veg_share": 50.4,
+     "valid_share": 100.0,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.01,
+      0.108
+     ]
+    },
+    {
+     "year": 2026,
+     "scene": "S2A_46RDP_20260209_1_L2A",
+     "date": "2026-02-09",
+     "cloud": 0.27,
+     "roof_share": 0.072,
+     "roof_km2": 0.047,
+     "veg_share": 55.07,
+     "valid_share": 100.0,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.042,
+      0.081
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jewar",
+   "name": "Jewar / YEIDA near Noida International Airport (UP)",
+   "lat": 28.195,
+   "lon": 77.6,
+   "km": 10,
+   "units": [
+    "HCL \u2013 Foxconn"
+   ],
+   "series": [
+    {
+     "year": 2019,
+     "scene": "S2B_43RGM_20190425_1_L2A",
+     "date": "2019-04-25",
+     "cloud": 0.0,
+     "roof_share": 0.003,
+     "roof_km2": 0.003,
+     "veg_share": 9.39,
+     "valid_share": 100.0,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.001,
+      0.026
+     ]
+    },
+    {
+     "year": 2020,
+     "scene": "S2B_43RGM_20200310_1_L2A",
+     "date": "2020-03-10",
+     "cloud": 0.0,
+     "roof_share": 0.021,
+     "roof_km2": 0.022,
+     "veg_share": 92.42,
+     "valid_share": 100.0,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.002,
+      0.037
+     ]
+    },
+    {
+     "year": 2021,
+     "scene": "S2A_43RGM_20210208_1_L2A",
+     "date": "2021-02-08",
+     "cloud": 0.0,
+     "roof_share": 0.004,
+     "roof_km2": 0.004,
+     "veg_share": 85.51,
+     "valid_share": 100.0,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.0,
+      0.032
+     ]
+    },
+    {
+     "year": 2022,
+     "scene": "S2A_43RGM_20220305_0_L2A",
+     "date": "2022-03-05",
+     "cloud": 0.0,
+     "roof_share": 0.037,
+     "roof_km2": 0.039,
+     "veg_share": 91.03,
+     "valid_share": 100.0,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.032,
+      0.357
+     ]
+    },
+    {
+     "year": 2023,
+     "scene": "S2A_43RGM_20230310_0_L2A",
+     "date": "2023-03-10",
+     "cloud": 0.0,
+     "roof_share": 0.248,
+     "roof_km2": 0.259,
+     "veg_share": 83.44,
+     "valid_share": 100.0,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.171,
+      0.357
+     ]
+    },
+    {
+     "year": 2024,
+     "scene": "S2A_43RGM_20240314_0_L2A",
+     "date": "2024-03-14",
+     "cloud": 0.22,
+     "roof_share": 0.4,
+     "roof_km2": 0.419,
+     "veg_share": 79.22,
+     "valid_share": 100.0,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.166,
+      0.672
+     ]
+    },
+    {
+     "year": 2025,
+     "scene": "S2B_43RGM_20250324_0_L2A",
+     "date": "2025-03-24",
+     "cloud": 0.0,
+     "roof_share": 0.994,
+     "roof_km2": 1.04,
+     "veg_share": 75.66,
+     "valid_share": 100.0,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.275,
+      2.535
+     ]
+    },
+    {
+     "year": 2026,
+     "scene": "S2A_43RGM_20260306_2_L2A",
+     "date": "2026-03-06",
+     "cloud": 0.0,
+     "roof_share": 1.072,
+     "roof_km2": 1.122,
+     "veg_share": 76.99,
+     "valid_share": 100.0,
+     "n_scenes": 4,
+     "roof_share_range": [
+      0.693,
+      1.075
+     ]
+    }
+   ]
+  }
+ ]
+}
