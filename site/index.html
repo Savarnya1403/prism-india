@@ -209,6 +209,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.pair figure{margin:0}.pair img{width:100%;display:block}.pair figcaption{font-size:12px;color:var(--muted)}
 .gaps{padding-left:18px}.gaps li{margin-bottom:8px;font-size:14px}
 @media (max-width:960px){.grid2.wide,.sites{grid-template-columns:1fr}}
+.method-pre{white-space:pre-wrap;font-family:var(--font);font-size:13px;color:var(--navy2);background:var(--panel);padding:16px;margin:0}
+.urban-pick{margin:8px 0 12px}
 </style>
 
 <header class="mast">
@@ -232,6 +234,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <a href="#fabmap" data-nav="fabmap">Fab Map</a>
       <a href="#sat" data-nav="sat">Satellite</a>
       <a href="#events" data-nav="events">Events</a>
+      <a href="#fund" data-nav="fund">Fundamentals</a>
+      <a href="#quant" data-nav="quant">Quant</a>
       <a href="#data" data-nav="data">Data Library</a>
       <a href="#warehouse" data-nav="warehouse">Warehouse</a>
       <a href="#method" data-nav="method">Method</a>
@@ -258,6 +262,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <section class="view" id="v-fabmap" hidden></section>
   <section class="view" id="v-sat" hidden></section>
   <section class="view" id="v-events" hidden></section>
+  <section class="view" id="v-fund" hidden></section>
+  <section class="view" id="v-quant" hidden></section>
   <section class="view" id="v-data" hidden></section>
   <section class="view" id="v-asset" hidden></section>
   <section class="view" id="v-method" hidden></section>
@@ -719,6 +725,9 @@ function viewSat(){ return (async()=>{
       <div class="kpi"><div class="v">${nf(C.n_bulletins||0,0)}</div><div class="u">CWC bulletins parsed · ${nf(C.n_rows||0,0)} reservoir-weeks</div></div></div>
     ${sec("Signals board", `<p class="lead-s">Latest clear observation per site against the same month in earlier years. Click a row to jump to its theme.</p><div id="satSig"></div>`)}
     ${sec("Site monitors", `<div class="chips" id="satTabs">${tabs}</div><p class="lead-s" id="satWhy"></p><div class="sites" id="satGrid"></div>`)}
+    ${S.urban?sec("Where India is building: 1-km growth grid for eight metros", `<p class="lead-s">New roof-like surface between the 2019 and ${esc(String(S.urban.metros[0]?.year_now||""))} dry seasons, from multi-scene Sentinel-2 composites. Red marks new large-footprint development (industrial parks, logistics, townships, airports); the table ranks the fastest-growing ~1 km cells with coordinates.</p>
+      <div class="chips urban-pick" id="urbTabs">${S.urban.metros.map((m,i)=>`<button class="chip" data-u="${esc(m.id)}" aria-pressed="${i===0}">${esc(m.name.split(" (")[0])}</button>`).join("")}</div><div id="urbOut"></div>
+      <p class="ex-src">ESA Copernicus Sentinel-2 L2A <span class="tier tA">A</span>. A pixel counts as built when roof-like in at least half of its clear scenes (up to 4 per period). Dark roofs and older dense cores under-register; read this as where new large structures appeared, not total urban area.</p>`):""}
     ${sec("Ground truth: satellite water area vs CWC live storage", best?`<div class="grid2"><div>${exhibit("Exhibit S1", `${best.name.split(",")[0]}: water area tracks CWC storage, r = ${nf(best.cwc.r,2)}`, "Open-water area vs CWC live storage", "km² (satellite) and % of live capacity (CWC)", scatter(best.cwc.pairs), `Source: ESA Sentinel-2; ${ext(C.source,"CWC weekly bulletins")} <span class="tier tA">A</span>. Scene and bulletin within 7 days.`)}</div>
       <div>${table(["Reservoir","CWC name","Pairs","Pearson r"], valid.map(s=>[esc(s.name), esc(s.cwc.name||"–"), s.cwc.pairs.length, s.cwc.r]), [2,3])}
       <p class="ex-src">A high r means the satellite measure is a usable weekly-to-monthly proxy between bulletins and for reservoirs CWC does not publish. Steep-sided gorge reservoirs change area little with volume, so r is lower there.</p></div></div>`:`<p class="muted">CWC pairs not available yet.</p>`)}
@@ -733,6 +742,10 @@ function viewSat(){ return (async()=>{
   const grid = th => { $("#satGrid").innerHTML = sites.filter(s=>s.theme===th).map(card).join(""); $("#satWhy").textContent = `${TH[th].label}: ${TH[th].why} Headline metric: ${TH[th].unit}.`;
     $("#satTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.th===th)); };
   $("#satTabs").addEventListener("click", e=>{ const b=e.target.closest("button[data-th]"); if (b) grid(b.dataset.th); }); grid("reservoir");
+  if (S.urban){ const urb = id => { const m=S.urban.metros.find(x=>x.id===id); $("#urbTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.u===id));
+      $("#urbOut").innerHTML = `<div class="grid2"><div><figure style="margin:0"><img src="sat/urban_${m.id}.jpg" alt="${esc(m.name)} new construction since 2019" style="width:100%;display:block"><figcaption class="small muted">${esc(m.name)}, ${m.km}×${m.km} km · new since 2019 in red · built ${nf(m.built_2019_ha,0)} → ${nf(m.built_now_ha,0)} ha, ${nf(m.new_ha,0)} ha new</figcaption></figure></div>
+        <div>${table(["Rank","Lat","Lon","New ha","Built 2019 ha","Built now ha"], m.top_cells.map((c,i)=>[i+1, c.cell_lat, c.cell_lon, c.new_ha, c.built_2019_ha, c.built_now_ha]), [0,1,2,3,4,5])}<p class="ex-src">Cell centres (~0.9 km cells). Open the coordinates in any map to see what is being built.</p></div></div>`; };
+    $("#urbTabs").addEventListener("click", e=>{ const b=e.target.closest("button[data-u]"); if (b) urb(b.dataset.u); }); urb(S.urban.metros[0].id); }
   DT($("#satSig"), {cols:[{label:"Site",i:0},{label:"Theme",i:1},{label:"Metric",i:2},{label:"Latest month",i:3},{label:"Latest",i:4,num:true,d:2},{label:"YoY %",i:5,num:true,sign:true},{label:"Seasonal z",i:6,num:true,sign:true,d:2},{label:"Change since first",i:7,num:true,sign:true,d:2},{label:"First month",i:8}],
     rows:sites.map(s=>[s.name, TH[s.theme].label, s.metric, s.sig?.month, s.sig?.latest, s.sig?.yoy_pct, s.sig?.z, s.sig?.since_first, s.sig?.first_month]), search:"Search sites", searchIdx:[0,1],
     filters:[{label:"Theme", options:Object.values(TH).map(t=>[t.label,t.label]), test:(r,v)=>r[1]===v}], sortBy:6, desc:true, pageSize:12, key:1, onRow:k=>{ const th=Object.keys(TH).find(x=>TH[x].label===k); grid(th); $("#satTabs").scrollIntoView({behavior:"smooth"}); }});
@@ -801,6 +814,86 @@ function viewEvents(){ return (async()=>{
   if (F.rows) DT($("#featTable"), {cols:F.cols.map((c,i)=>({label:c, i, num:i>0, d:c.includes("ret")||c.includes("mean")?3:0})), rows:F.rows.slice().reverse(), pageSize:8, search:"Search date", searchIdx:[0]});
   $("#featCsv")?.addEventListener("click", ()=>{ const csv=[F.cols.join(","), ...F.rows.map(r=>r.map(v=>v==null?"":v).join(","))].join("\n"); saveCSV("prism_events_daily.csv", csv, $("#featCsv")); });
   if (DL.rows) DT($("#dealTable"), {cols:[{label:"Date",i:0},{label:"Kind",i:1},{label:"Symbol",i:2,fmt:v=>`<a href="#stock-${esc(v)}">${esc(v)}</a>`},{label:"Client",i:3},{label:"Side",i:4},{label:"Qty",i:5,num:true,d:0},{label:"Price ₹",i:6,num:true,d:2}], rows:DL.rows, search:"Search symbol or client", searchIdx:[2,3], pageSize:10});
+})(); }
+
+/* ================= FUNDAMENTALS: fiscal & subsidies, pharma FDA, R&D trials, SEC cash flows, commodities, weather ================= */
+let FUND = null, QNT = null;
+const crL = v => v==null ? "–" : nf(v/1e5, 2) + "L cr";
+function viewFund(){ return (async()=>{
+  const el=$("#v-fund"); loading(el);
+  FUND ??= await (await fetch("db/fundamentals.json")).json();
+  const F=FUND, C=F.cga||{}, D=F.fda||{}, R=F.recalls||{}, TR=F.trials||{}, S=F.sec||{}, M=F.commodities||{}, W=F.weather||{};
+  const cur=Object.fromEntries((C.current||[]).map(r=>[r[0],r])), tms=cur["Total Major Subsidies"]||[], fd=cur["Fiscal Deficit"]||[], cx=cur["Capital Expenditure"]||[];
+  const subs=["Food Subsidy","Urea Subsidy","Nutrient Based Fertilizers Subsidy","Petroleum Subsidy"];
+  const fys=(C.fys||[]).filter(f=>(C.fy_table||[]).some(r=>r[0]===f && r[1]==="Food Subsidy"));
+  const fyv=(fy,line)=>{ const r=(C.fy_table||[]).find(x=>x[0]===fy&&x[1]===line); return r?r[3]:null; };
+  const l12=(D.last12||[]).filter(r=>r[1]>0).slice(0,15);
+  const yrs=[...new Set((D.by_year||[]).map(r=>r[1]))].sort();
+  const topFive=l12.slice(0,4).map(r=>r[0]);
+  const secCols=S.cols||[], secRows=S.rows||[];
+  const latestSec=Object.values(secRows.reduce((a,r)=>{ if(r[2]==="USD" && (!a[r[0]] || r[3]>a[r[0]][3])) a[r[0]]=r; return a; },{}));
+  const cm=(M.rows||[]).slice().sort((a,b)=>(b[4]??-999)-(a[4]??-999));
+  el.innerHTML = `<div class="pagehead"><span class="eyebrow">Fundamentals · policy, healthcare, R&D, company filings</span>
+    <h1>Subsidies, FDA approvals, clinical pipelines and cash flows, from the official filers</h1>
+    <p>Government accounts from the Controller General of Accounts; US FDA drug approvals and recalls for Indian pharma; ClinicalTrials.gov pipelines; SEC filings of India-headquartered companies; World Bank commodity prices; NASA temperature records. Every number links to its source.</p></div>
+    <div class="kpis"><div class="kpi"><div class="v">${tms[2]!=null?crL(tms[2]*1e5/1e5):"–"}</div><div class="u">major subsidies paid, FY to ${esc(C.last||"")}: ${nf(tms[3],0)}% of budget (last year ${nf(tms[5],0)}%)</div></div>
+      <div class="kpi"><div class="v">${nf(cx[3],0)}%</div><div class="u">of budgeted capex spent by ${esc(C.last||"")} (last year ${nf(cx[5],0)}%)</div></div>
+      <div class="kpi"><div class="v">${nf(l12.reduce((a,r)=>a+r[1],0),0)}</div><div class="u">final ANDA approvals to tracked Indian pharma, last 12 months (US FDA)</div></div>
+      <div class="kpi"><div class="v">${nf((R.by_symbol||[]).reduce((a,r)=>a+r[1],0),0)}</div><div class="u">FDA recall reports for the same firms, last 24 months</div></div></div>
+
+    ${sec("Government spending and subsidies (CGA monthly accounts)", `<div class="grid2"><div>${exhibit("Exhibit F1", `Food and urea made up most of FY${(fys.at(-2)||"").slice(-2)} major subsidies`, "Major subsidies, full-year actuals", "₹ lakh crore by fiscal year (latest year to date)",
+        stackBars(fys.map(f=>"FY"+f.slice(-2)), subs.map(s=>fys.map(f=>(fyv(f,s)||0)/1e5)), subs.map(s=>s.replace(" Subsidy","").replace("Nutrient Based Fertilizers","Nutrient-based fert.")), ["#051C2C","#2251FF","#00A9F4","#D9DDE2"]), `Source: ${ext(C.source||"https://cga.nic.in/","Controller General of Accounts")} <span class="tier tA">A</span>. FY = April to March; FY${esc((fys.at(-1)||"").slice(-2))} is year to date. Dec 2020 subsidy lines dropped (did not reconcile to the total).`)}</div>
+      <div>${table(["Line","Budget ₹ cr","Actual YTD ₹ cr","% of budget","Same month last year %"], (C.current||[]).map(r=>[esc(r[0]), r[1], r[2], r[3], r[5]]), [1,2,3,4])}<p class="ex-src">As of ${esc(C.last||"")}. Petroleum = LPG and kerosene subsidy.</p></div></div>`)}
+
+    ${sec("Pharma: US FDA approvals and recalls", `<div class="grid2"><div>${exhibit("Exhibit F2", `${esc(l12[0]?.[0]||"")} won the most final ANDA approvals in 12 months`, "Final ANDA approvals (original applications)", "count, last 12 months", barH(l12.map(r=>r[0]), l12.map(r=>r[1]), {fmt:0, lab:120, w:600, hl:[l12[0]?.[0]]}), `Source: ${ext(D.source||"#","US FDA openFDA drugs@FDA")} <span class="tier tA">A</span>. Sponsors mapped to NSE symbols by explicit name patterns (subsidiaries noted).`)}</div>
+      <div>${exhibit("Exhibit F3", "Approval counts by year for the four most active filers", "Final ANDA approvals", "count per year", lineChart(yrs.map(String), topFive.map(s=>({name:s, values:yrs.map(y=>{ const r=(D.by_year||[]).find(x=>x[0]===s&&x[1]===y); return r?r[2]:0; })})), {fmt:0, w:600}), "Source: US FDA openFDA. The current year is partial.")}</div></div>
+      <div class="grid2"><div id="fdaTable"></div><div><h3 class="h3s">Recalls, last 24 months (FDA enforcement reports)</h3>${table(["NSE","Reports","Class I","Class II","Latest"], (R.by_symbol||[]).filter(r=>r[1]>0).slice(0,12).map(r=>[`<a href="#stock-${r[0]}">${r[0]}</a>`, r[1], r[2], r[3], r[4]]), [1,2,3])}<p class="ex-src">Class I = reasonable probability of serious harm. Source: ${ext(R.source||"#","openFDA enforcement")} <span class="tier tA">A</span></p></div></div>`)}
+
+    ${sec("R&D pipelines (ClinicalTrials.gov)", `<div class="grid2"><div>${table(["NSE","Trials (all)","Started last 3 yrs","Phase 3","Active"], (TR.by_symbol||[]).slice(0,15).map(r=>[`<a href="#stock-${r[0]}">${r[0]}</a>`, r[1], r[2], r[3], r[4]]), [1,2,3,4])}<p class="ex-src">Trials where the company is lead sponsor. Source: ${ext(TR.source||"#","ClinicalTrials.gov API v2 (US NLM)")} <span class="tier tA">A</span></p></div>
+      <div>${(TR.india||[]).length?exhibit("Exhibit F4", "Trials with an Indian site, by start year", "Registered trials with a site in India", "count by start year", barV([...new Set(TR.india.map(r=>r[0]))].map(String), [...new Set(TR.india.map(r=>r[0]))].map(y=>TR.india.find(r=>r[0]===y&&r[1]==="ALL")?.[2]||0), {fmt:0, w:600, h:260}), "Source: ClinicalTrials.gov. Current year partial; India also registers trials with CTRI."):""}</div></div>`)}
+
+    ${sec("Company filings: cash flow, R&D, employee cost (SEC EDGAR)", `<p class="lead-s">India-headquartered companies that file with the US SEC report audited figures in machine-readable XBRL. Free cash flow = operating cash flow − purchase of property, plant and equipment. Headcount is not tagged in these filings; employee benefit expense is the hiring-cost proxy.</p>
+      <div id="secTable"></div><p class="ex-src">Source: ${ext(S.source||"#","SEC EDGAR XBRL company facts")} <span class="tier tA">A</span>. Values in the filing currency (USD for IFRS filers; INR rows where reported).</p>`)}
+
+    ${sec("Commodity prices and who they hit", `<div class="grid2"><div>${exhibit("Exhibit F5", `${esc(cm[0]?.[0]||"")} rose most year on year to ${esc(M.last||"")}`, "Price change", "% year on year", barH(cm.map(r=>r[0]), cm.map(r=>r[4]??0), {fmt:1, suffix:"%", lab:190, w:600, hl:[cm[0]?.[0]]}), `Source: ${ext(M.source||"#","World Bank Pink Sheet")} <span class="tier tA">A</span>`)}</div>
+      <div>${table(["Commodity","Price","Unit","YoY %","vs 5-yr avg %","Indian sectors exposed"], cm.map(r=>[esc(r[0]), r[2], esc(r[1]), r[4], r[5], `<span class="sub">${esc(r[6])}</span>`]), [1,3,4])}</div></div>`)}
+
+    ${sec("Heat (NASA POWER)", W.by_year?`<div class="grid2"><div>${exhibit("Exhibit F6", "Days at or above 40°C by city and year", "Days with maximum temperature ≥ 40°C", "count per year", heatTable([...new Set(W.by_year.map(r=>r[1]))].map(String), [...new Set(W.by_year.map(r=>r[0]))].map(c=>[c, ...[...new Set(W.by_year.map(r=>r[1]))].map(y=>W.by_year.find(r=>r[0]===c&&r[1]===y)?.[2]??null)])).replace("<th>State</th>","<th>City</th>"), `Source: ${ext(W.source||"#","NASA POWER daily, MERRA-2 based")} <span class="tier tA">A</span>. A 40°C day is not IMD's formal heatwave definition, which also needs a departure from normal.`)}</div>
+      <div>${table(["City","≥40°C days, last 30","Mean max °C, last 30","Rain mm, last 30"], (W.last30||[]).map(r=>[esc(r[0]), r[1], r[2], r[3]]), [1,2,3])}<p class="ex-src">Through ${esc(W.last||"")}. Heat drives power demand, cooling products, beverages and outdoor labour.</p></div></div>`:"")}`;
+  DT($("#fdaTable"), {cols:[{label:"Date",i:0},{label:"NSE",i:1,fmt:v=>`<a href="#stock-${esc(v)}">${esc(v)}</a>`},{label:"Application",i:2},{label:"Product",i:3},{label:"Status",i:4,fmt:v=>v==="AP"?"Approved":"Tentative"}], rows:D.recent||[], search:"Search product or symbol", searchIdx:[1,3], pageSize:10});
+  DT($("#secTable"), {cols:secCols.map((c,i)=>({label:c.replace(/_/g," "), i, num:i>=4, d:0, fmt:i>=4&&i<13?(v=>v==null?"–":nf(v/1e6,0)+"m"):undefined})), rows:secRows.slice().sort((a,b)=>b[3].localeCompare(a[3])), search:"Search ticker", searchIdx:[0,1],
+    filters:[{label:"Ticker", options:[...new Set(secRows.map(r=>r[0]))].map(t=>[t,t]), test:(r,v)=>r[0]===v}], pageSize:10});
+})(); }
+function stackBars(cats, parts, names, cols, {w=600, h=280}={}){
+  const pl=44, pb=30, top=24, tot=cats.map((_,i)=>parts.reduce((a,p)=>a+(p[i]||0),0));
+  const {lo,hi,ticks}=nice(0, Math.max(...tot)), y=v=>top+(hi-v)*(h-top-pb)/(hi-lo), slot=(w-pl-130)/cats.length, bw=slot*.6;
+  let g=ticks.map(t=>`<line x1="${pl}" x2="${w-130}" y1="${y(t)}" y2="${y(t)}" stroke="#D9DDE2"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end">${nf(t,1)}</text>`).join("");
+  cats.forEach((c,i)=>{ let acc=0; const cx=pl+slot*(i+.5); parts.forEach((p,k)=>{ const v=p[i]||0; if(!v) return; g+=`<rect x="${cx-bw/2}" y="${y(acc+v)}" width="${bw}" height="${Math.max(0.5,y(acc)-y(acc+v))}" fill="${cols[k]}"><title>${esc(names[k])} ${esc(c)}: ${nf(v,2)}</title></rect>`; acc+=v; });
+    g+=`<text x="${cx}" y="${y(acc)-4}" text-anchor="middle">${nf(acc,1)}</text><text x="${cx}" y="${h-8}" text-anchor="middle">${esc(c)}</text>`; });
+  names.forEach((n,k)=>{ g+=`<rect x="${w-120}" y="${top+k*20}" width="10" height="10" fill="${cols[k]}"/><text x="${w-104}" y="${top+k*20+9}">${esc(n)}</text>`; });
+  return `<svg viewBox="0 0 ${w} ${h}" role="img">${g}</svg>`;
+}
+
+/* ================= QUANT LAB ================= */
+function viewQuant(){ return (async()=>{
+  const el=$("#v-quant"); loading(el);
+  QNT ??= await (await fetch("db/quant.json")).json();
+  const Q=QNT, Fs=Q.factors, names={momentum:"Momentum (12-1)", low_vol:"Low volatility", reversal:"1-month reversal", universe_ew:"Universe, equal weight"};
+  const cum = s => { let e=100; return s.map(r=>{ e*=1+r[1]/100; return +e.toFixed(2); }); };
+  const months=Fs.momentum.series.map(r=>r[0]);
+  const align = k => { const m=Object.fromEntries(cum(Fs[k].series).map((v,i)=>[Fs[k].series[i][0],v])); return months.map(x=>m[x]??null); };
+  const st=k=>Fs[k].stats||{};
+  el.innerHTML = `<div class="pagehead"><span class="eyebrow">Quant lab · factor models on NSE data</span>
+    <h1>Momentum earned ${nf(st("momentum").cagr,1)}% a year long-short; low volatility did not pay</h1>
+    <p>Monthly-rebalanced quintile portfolios on the 500 most traded NSE stocks, 2016 onward, from exchange bhavcopies adjusted for splits and bonuses. Gross of costs, taxes and borrow; use as research, not as a ready strategy.</p></div>
+    <div class="kpis">${["momentum","low_vol","reversal","universe_ew"].map(k=>`<div class="kpi"><div class="v">${nf(st(k).sharpe,2)}</div><div class="u">Sharpe · ${esc(names[k])} · ${pct(st(k).cagr,1)}% a year, max drawdown ${nf(st(k).max_dd,0)}%</div></div>`).join("")}</div>
+    ${sec("Long-short factor returns", `<div class="grid2"><div>${exhibit("Exhibit Q1", `Momentum compounded to ${nf(align("momentum").filter(v=>v!=null).at(-1),0)} from 100`, "Cumulative long-short return", "index, start = 100", lineChart(months, [{name:"Momentum", values:align("momentum")},{name:"Low vol", values:align("low_vol")},{name:"Reversal", values:align("reversal")}], {fmt:0, w:620, zero:false}), "Source: NSE bhavcopy (warehouse); PRISM analysis")}</div>
+      <div>${table(["Factor","Months","CAGR %","Vol %","Sharpe","Max DD %","Hit rate %","t-stat"], Object.keys(names).map(k=>[esc(names[k]), st(k).months, st(k).cagr, st(k).vol, st(k).sharpe, st(k).max_dd, st(k).hit, st(k).t??"–"]), [1,2,3,4,5,6,7])}
+      <p class="ex-src">t-stat of the mean monthly long-short return. Momentum's t above 3 clears the bar most factor studies use; low volatility and reversal do not.</p></div></div>`)}
+    ${sec("Quintile spreads", `<div class="grid2">${["momentum","low_vol"].map(k=>`<div>${exhibit(k==="momentum"?"Exhibit Q2":"Exhibit Q3", k==="momentum"?"Returns rise steadily from losers to winners":"High-volatility stocks did not earn a premium", "Mean next-month return by quintile", "% per month, Q1 = lowest signal", barV(["Q1","Q2","Q3","Q4","Q5"], Fs[k].quintile_mean, {fmt:2, w:600, h:240}), k==="momentum"?"Q5 = highest 12-1 month return":"Q1 = lowest 3-month volatility")}</div>`).join("")}</div>`)}
+    ${sec(`Latest signals (formation month ${esc(Q.formation_month)})`, `<div class="grid2"><div>${sourcePanel([["Momentum leaders",Q.latest.momentum_top.map(s=>`<a href="#stock-${s}">${s}</a>`).join(", ")],["Momentum laggards",Q.latest.momentum_bottom.map(s=>`<a href="#stock-${s}">${s}</a>`).join(", ")],["Lowest volatility",Q.latest.low_vol.map(s=>`<a href="#stock-${s}">${s}</a>`).join(", ")]])}</div>
+      <div>${sourcePanel([["Universe",`${Q.latest.universe} stocks by 3-month average traded value`],["Formation month","The latest month may be partial (month to date)"],["Use","Combine with the event, satellite and fundamentals tables for multi-signal models: <code>warehouse/quant_signals_latest</code>, <code>quant_factor_returns</code>, <code>events_daily</code>, <code>sat_obs</code>"],["Not advice","Signals are mechanical outputs of public data, not recommendations"]])}</div></div>`)}
+    ${sec("Method", `<pre class="method-pre">${esc(Q.method)}</pre>`)}`;
 })(); }
 
 /* data library */
@@ -1195,7 +1288,7 @@ async function alt2Block(container){
 }
 
 /* ---------------- router ---------------- */
-const VIEWS = {home:viewHome, research:viewResearch, markets:viewMarkets, derivs:viewDerivs, funds:viewFunds, sectors:viewSectors, macro:viewMacro, states:viewStates, monsoon:viewMonsoon, alt:viewAlt, warehouse:viewWarehouse, models:viewModels, fabmap:viewFab, sat:viewSat, events:viewEvents, data:viewData, method:viewMethod};
+const VIEWS = {home:viewHome, research:viewResearch, markets:viewMarkets, derivs:viewDerivs, funds:viewFunds, sectors:viewSectors, macro:viewMacro, states:viewStates, monsoon:viewMonsoon, alt:viewAlt, warehouse:viewWarehouse, models:viewModels, fabmap:viewFab, sat:viewSat, events:viewEvents, fund:viewFund, quant:viewQuant, data:viewData, method:viewMethod};
 function go(h){ location.hash = h; }
 function route(){
   const h = location.hash.slice(1) || "home";

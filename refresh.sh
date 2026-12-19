@@ -25,6 +25,9 @@ if [ -z "${SKIP_SAT:-}" ]; then $PY scripts/sat/engine.py --workers=30; fi
 $PY scripts/sat/derive.py
 # --- events & mobility (incremental): OpenSky snapshot, NSE deals, mandi prices, USGS, GDACS, DGCA, GDELT daily files
 $PY scripts/events/fetch.py && $PY scripts/events/derive.py
+# --- fundamentals (CGA subsidies, FDA, ClinicalTrials.gov, SEC, Pink Sheet, NASA POWER), factor models, metro growth grid
+$PY scripts/alt2/fetch.py && $PY scripts/alt2/derive.py && $PY scripts/quant/factors.py
+if [ -z "${SKIP_SAT:-}" ]; then $PY scripts/sat/urban.py; $PY scripts/sat/derive.py; fi
 $PY scripts/build_research.py
 (cd research && ../$PY validate_layout.py india-*.html --json validation.json)
 $PY scripts/print_pdfs.py

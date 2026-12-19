@@ -1,0 +1,1285 @@
+{
+ "method": "Where is India building? 1-km growth grid for metro regions from Sentinel-2 (ESA Copernicus, Earth Search, keyless).\n\nFor each metro window (36 x 36 km, 30 m pixels) and each period (Jan-Apr 2019, Jan-Apr of the current year), up to four\nclear scenes are measured; a pixel is 'built' if it is roof-like (mean visible > 0.25, NDVI < 0.15) in at least half\nof its clear scenes. New built = built now and not built in 2019. Results per ~0.9 km cell go to\nwarehouse/sat_urban_cells/<metro>.parquet; an overlay image (new construction in red) to site/sat/urban_<metro>.jpg.\nBright roofs, concrete and paved yards register; dark roofs and dense older cores under-register, so this finds\nNEW large-footprint development (industrial parks, logistics, townships, airports), not total built-up area.\n",
+ "metros": [
+  {
+   "id": "mumbai",
+   "name": "Mumbai Metropolitan Region",
+   "lat": 19.1,
+   "lon": 73.0,
+   "km": 36,
+   "year_now": 2026,
+   "scenes_2019": [
+    "S2A_43QBB_20190403_0_L2A",
+    "S2B_43QBB_20190408_1_L2A",
+    "S2B_43QBB_20190408_0_L2A",
+    "S2B_43QBB_20190418_0_L2A"
+   ],
+   "scenes_now": [
+    "S2B_43QBB_20260322_0_L2A",
+    "S2C_43QBB_20260317_0_L2A",
+    "S2A_43QBB_20260319_0_L2A",
+    "S2B_43QBB_20260411_0_L2A"
+   ],
+   "built_2019_ha": 161,
+   "built_now_ha": 181,
+   "new_ha": 138,
+   "top_cells": [
+    {
+     "metro": "mumbai",
+     "cell_lat": 18.9901,
+     "cell_lon": 73.0471,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 2.25,
+     "new_ha": 2.25,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "mumbai",
+     "cell_lat": 18.9901,
+     "cell_lon": 73.0556,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 2.25,
+     "new_ha": 2.25,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "mumbai",
+     "cell_lat": 19.0715,
+     "cell_lon": 72.8588,
+     "built_2019_ha": 0.09,
+     "built_now_ha": 1.71,
+     "new_ha": 1.71,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "mumbai",
+     "cell_lat": 19.0145,
+     "cell_lon": 72.8588,
+     "built_2019_ha": 0.36,
+     "built_now_ha": 1.89,
+     "new_ha": 1.71,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "mumbai",
+     "cell_lat": 19.1203,
+     "cell_lon": 73.1069,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 1.62,
+     "new_ha": 1.62,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "mumbai",
+     "cell_lat": 19.1122,
+     "cell_lon": 72.8931,
+     "built_2019_ha": 0.72,
+     "built_now_ha": 1.98,
+     "new_ha": 1.53,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "mumbai",
+     "cell_lat": 19.0145,
+     "cell_lon": 72.9187,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 1.53,
+     "new_ha": 1.53,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "mumbai",
+     "cell_lat": 19.161,
+     "cell_lon": 72.9273,
+     "built_2019_ha": 0.09,
+     "built_now_ha": 1.44,
+     "new_ha": 1.44,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "mumbai",
+     "cell_lat": 19.0552,
+     "cell_lon": 72.9529,
+     "built_2019_ha": 2.43,
+     "built_now_ha": 3.51,
+     "new_ha": 1.44,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "mumbai",
+     "cell_lat": 19.1936,
+     "cell_lon": 72.8417,
+     "built_2019_ha": 0.18,
+     "built_now_ha": 1.44,
+     "new_ha": 1.35,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "mumbai",
+     "cell_lat": 19.1203,
+     "cell_lon": 72.8674,
+     "built_2019_ha": 1.08,
+     "built_now_ha": 1.8,
+     "new_ha": 1.35,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "mumbai",
+     "cell_lat": 19.1122,
+     "cell_lon": 72.8845,
+     "built_2019_ha": 0.9,
+     "built_now_ha": 2.07,
+     "new_ha": 1.35,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "mumbai",
+     "cell_lat": 19.0959,
+     "cell_lon": 72.8674,
+     "built_2019_ha": 1.8,
+     "built_now_ha": 1.44,
+     "new_ha": 1.35,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "mumbai",
+     "cell_lat": 19.0878,
+     "cell_lon": 72.8845,
+     "built_2019_ha": 0.54,
+     "built_now_ha": 1.35,
+     "new_ha": 1.35,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "mumbai",
+     "cell_lat": 19.0959,
+     "cell_lon": 72.8759,
+     "built_2019_ha": 7.47,
+     "built_now_ha": 6.12,
+     "new_ha": 1.26,
+     "valid_share": 1.0
+    }
+   ]
+  },
+  {
+   "id": "delhi_ncr",
+   "name": "Delhi NCR (Delhi-Noida-Gurugram east)",
+   "lat": 28.5,
+   "lon": 77.232,
+   "km": 36,
+   "year_now": 2026,
+   "scenes_2019": [
+    "S2B_43RGM_20190405_1_L2A",
+    "S2B_43RGM_20190425_1_L2A",
+    "S2A_43RGM_20190430_1_L2A",
+    "S2B_43RGM_20190306_1_L2A"
+   ],
+   "scenes_now": [
+    "S2A_43RGM_20260306_2_L2A",
+    "S2B_43RGM_20260217_1_L2A",
+    "S2A_43RGM_20260306_1_L2A",
+    "S2A_43RGM_20260217_0_L2A"
+   ],
+   "built_2019_ha": 327,
+   "built_now_ha": 595,
+   "new_ha": 461,
+   "top_cells": [
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.561,
+     "cell_lon": 77.117,
+     "built_2019_ha": 0.72,
+     "built_now_ha": 40.32,
+     "new_ha": 39.96,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.5692,
+     "cell_lon": 77.1078,
+     "built_2019_ha": 0.09,
+     "built_now_ha": 8.01,
+     "new_ha": 8.01,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.561,
+     "cell_lon": 77.1078,
+     "built_2019_ha": 0.09,
+     "built_now_ha": 6.93,
+     "new_ha": 6.93,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.561,
+     "cell_lon": 77.0894,
+     "built_2019_ha": 2.07,
+     "built_now_ha": 5.94,
+     "new_ha": 5.67,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.3901,
+     "cell_lon": 77.255,
+     "built_2019_ha": 2.61,
+     "built_now_ha": 5.76,
+     "new_ha": 5.13,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.4959,
+     "cell_lon": 77.071,
+     "built_2019_ha": 12.78,
+     "built_now_ha": 15.57,
+     "new_ha": 4.41,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.5448,
+     "cell_lon": 77.0986,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 4.32,
+     "new_ha": 4.32,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.5529,
+     "cell_lon": 77.0986,
+     "built_2019_ha": 2.7,
+     "built_now_ha": 6.03,
+     "new_ha": 4.05,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.5203,
+     "cell_lon": 77.3102,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 4.05,
+     "new_ha": 4.05,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.382,
+     "cell_lon": 77.255,
+     "built_2019_ha": 0.81,
+     "built_now_ha": 3.96,
+     "new_ha": 3.69,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.4878,
+     "cell_lon": 77.071,
+     "built_2019_ha": 8.1,
+     "built_now_ha": 10.98,
+     "new_ha": 3.6,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.618,
+     "cell_lon": 77.2366,
+     "built_2019_ha": 0.27,
+     "built_now_ha": 3.51,
+     "new_ha": 3.24,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.6017,
+     "cell_lon": 77.3838,
+     "built_2019_ha": 0.36,
+     "built_now_ha": 3.33,
+     "new_ha": 3.24,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.561,
+     "cell_lon": 77.393,
+     "built_2019_ha": 0.45,
+     "built_now_ha": 3.15,
+     "new_ha": 3.15,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "delhi_ncr",
+     "cell_lat": 28.6099,
+     "cell_lon": 77.2182,
+     "built_2019_ha": 0.18,
+     "built_now_ha": 3.15,
+     "new_ha": 3.06,
+     "valid_share": 1.0
+    }
+   ]
+  },
+  {
+   "id": "bengaluru",
+   "name": "Bengaluru",
+   "lat": 12.97,
+   "lon": 77.62,
+   "km": 36,
+   "year_now": 2026,
+   "scenes_2019": [
+    "S2B_43PGQ_20190330_1_L2A",
+    "S2A_43PGQ_20190325_1_L2A",
+    "S2B_43PGQ_20190330_0_L2A",
+    "S2A_43PGQ_20190325_0_L2A"
+   ],
+   "scenes_now": [
+    "S2B_43PGQ_20260201_0_L2A",
+    "S2C_43PGQ_20260206_0_L2A",
+    "S2B_43PGQ_20260122_0_L2A",
+    "S2B_43PGQ_20260211_0_L2A"
+   ],
+   "built_2019_ha": 915,
+   "built_now_ha": 1640,
+   "new_ha": 1399,
+   "top_cells": [
+    {
+     "metro": "bengaluru",
+     "cell_lat": 13.1043,
+     "cell_lon": 77.649,
+     "built_2019_ha": 6.12,
+     "built_now_ha": 14.67,
+     "new_ha": 12.33,
+     "valid_share": 0.982
+    },
+    {
+     "metro": "bengaluru",
+     "cell_lat": 12.9415,
+     "cell_lon": 77.6822,
+     "built_2019_ha": 2.97,
+     "built_now_ha": 12.78,
+     "new_ha": 11.88,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "bengaluru",
+     "cell_lat": 12.9903,
+     "cell_lon": 77.7735,
+     "built_2019_ha": 0.09,
+     "built_now_ha": 10.98,
+     "new_ha": 10.98,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "bengaluru",
+     "cell_lat": 13.0148,
+     "cell_lon": 77.7486,
+     "built_2019_ha": 0.18,
+     "built_now_ha": 9.45,
+     "new_ha": 9.36,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "bengaluru",
+     "cell_lat": 12.9334,
+     "cell_lon": 77.6988,
+     "built_2019_ha": 2.61,
+     "built_now_ha": 8.64,
+     "new_ha": 8.28,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "bengaluru",
+     "cell_lat": 13.1124,
+     "cell_lon": 77.649,
+     "built_2019_ha": 6.39,
+     "built_now_ha": 10.08,
+     "new_ha": 8.19,
+     "valid_share": 0.998
+    },
+    {
+     "metro": "bengaluru",
+     "cell_lat": 13.0799,
+     "cell_lon": 77.6905,
+     "built_2019_ha": 0.18,
+     "built_now_ha": 8.01,
+     "new_ha": 7.92,
+     "valid_share": 0.991
+    },
+    {
+     "metro": "bengaluru",
+     "cell_lat": 12.9252,
+     "cell_lon": 77.7071,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 6.66,
+     "new_ha": 6.66,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "bengaluru",
+     "cell_lat": 13.0148,
+     "cell_lon": 77.7569,
+     "built_2019_ha": 0.54,
+     "built_now_ha": 6.48,
+     "new_ha": 6.3,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "bengaluru",
+     "cell_lat": 12.8845,
+     "cell_lon": 77.7403,
+     "built_2019_ha": 1.62,
+     "built_now_ha": 6.66,
+     "new_ha": 6.3,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "bengaluru",
+     "cell_lat": 12.9252,
+     "cell_lon": 77.6988,
+     "built_2019_ha": 5.04,
+     "built_now_ha": 6.84,
+     "new_ha": 5.58,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "bengaluru",
+     "cell_lat": 13.0717,
+     "cell_lon": 77.6988,
+     "built_2019_ha": 0.27,
+     "built_now_ha": 5.22,
+     "new_ha": 5.22,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "bengaluru",
+     "cell_lat": 12.9985,
+     "cell_lon": 77.7071,
+     "built_2019_ha": 1.62,
+     "built_now_ha": 5.31,
+     "new_ha": 5.22,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "bengaluru",
+     "cell_lat": 12.9985,
+     "cell_lon": 77.6407,
+     "built_2019_ha": 1.17,
+     "built_now_ha": 5.49,
+     "new_ha": 5.04,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "bengaluru",
+     "cell_lat": 13.0473,
+     "cell_lon": 77.6822,
+     "built_2019_ha": 0.99,
+     "built_now_ha": 5.58,
+     "new_ha": 4.77,
+     "valid_share": 1.0
+    }
+   ]
+  },
+  {
+   "id": "hyderabad",
+   "name": "Hyderabad",
+   "lat": 17.42,
+   "lon": 78.4,
+   "km": 36,
+   "year_now": 2026,
+   "scenes_2019": [
+    "S2B_43QHV_20190330_1_L2A",
+    "S2B_44QKE_20190330_1_L2A",
+    "S2A_44QKE_20190325_1_L2A",
+    "S2A_43QHV_20190325_1_L2A"
+   ],
+   "scenes_now": [
+    "S2A_43QHV_20260429_0_L2A",
+    "S2A_44QKE_20260429_0_L2A",
+    "S2C_44QKE_20260427_0_L2A",
+    "S2A_43QHV_20260310_0_L2A"
+   ],
+   "built_2019_ha": 704,
+   "built_now_ha": 1978,
+   "new_ha": 1753,
+   "top_cells": [
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.3997,
+     "cell_lon": 78.3195,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 20.52,
+     "new_ha": 20.52,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.5787,
+     "cell_lon": 78.5059,
+     "built_2019_ha": 7.83,
+     "built_now_ha": 16.11,
+     "new_ha": 13.41,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.5787,
+     "cell_lon": 78.3364,
+     "built_2019_ha": 18.54,
+     "built_now_ha": 21.96,
+     "new_ha": 13.05,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.4078,
+     "cell_lon": 78.3619,
+     "built_2019_ha": 0.36,
+     "built_now_ha": 12.06,
+     "new_ha": 12.06,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.4078,
+     "cell_lon": 78.311,
+     "built_2019_ha": 3.78,
+     "built_now_ha": 13.5,
+     "new_ha": 11.97,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.5787,
+     "cell_lon": 78.328,
+     "built_2019_ha": 17.91,
+     "built_now_ha": 18.36,
+     "new_ha": 11.61,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.2776,
+     "cell_lon": 78.4042,
+     "built_2019_ha": 2.43,
+     "built_now_ha": 12.6,
+     "new_ha": 11.43,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.5706,
+     "cell_lon": 78.5059,
+     "built_2019_ha": 2.88,
+     "built_now_ha": 11.16,
+     "new_ha": 9.63,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.2613,
+     "cell_lon": 78.472,
+     "built_2019_ha": 0.63,
+     "built_now_ha": 9.09,
+     "new_ha": 8.55,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.3101,
+     "cell_lon": 78.3788,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 8.28,
+     "new_ha": 8.28,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.4566,
+     "cell_lon": 78.2941,
+     "built_2019_ha": 1.35,
+     "built_now_ha": 8.37,
+     "new_ha": 8.1,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.5462,
+     "cell_lon": 78.3534,
+     "built_2019_ha": 0.09,
+     "built_now_ha": 7.74,
+     "new_ha": 7.74,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.302,
+     "cell_lon": 78.4127,
+     "built_2019_ha": 0.63,
+     "built_now_ha": 7.74,
+     "new_ha": 7.74,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.5787,
+     "cell_lon": 78.5144,
+     "built_2019_ha": 5.49,
+     "built_now_ha": 10.44,
+     "new_ha": 7.65,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "hyderabad",
+     "cell_lat": 17.4648,
+     "cell_lon": 78.311,
+     "built_2019_ha": 2.16,
+     "built_now_ha": 7.92,
+     "new_ha": 7.65,
+     "valid_share": 1.0
+    }
+   ]
+  },
+  {
+   "id": "pune",
+   "name": "Pune",
+   "lat": 18.56,
+   "lon": 73.85,
+   "km": 36,
+   "year_now": 2026,
+   "scenes_2019": [
+    "S2A_43QCA_20190410_1_L2A",
+    "S2B_43QCA_20190125_1_L2A",
+    "S2B_43QCA_20190405_1_L2A",
+    "S2B_43QCA_20190326_3_L2A"
+   ],
+   "scenes_now": [
+    "S2C_43QCA_20260423_0_L2A",
+    "S2B_43QCA_20260118_0_L2A",
+    "S2C_43QCA_20260413_0_L2A",
+    "S2B_43QCA_20260309_0_L2A"
+   ],
+   "built_2019_ha": 184,
+   "built_now_ha": 1117,
+   "new_ha": 1029,
+   "top_cells": [
+    {
+     "metro": "pune",
+     "cell_lat": 18.7024,
+     "cell_lon": 73.8457,
+     "built_2019_ha": 0.54,
+     "built_now_ha": 13.95,
+     "new_ha": 13.5,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "pune",
+     "cell_lat": 18.6943,
+     "cell_lon": 73.8543,
+     "built_2019_ha": 1.08,
+     "built_now_ha": 12.87,
+     "new_ha": 11.79,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "pune",
+     "cell_lat": 18.6862,
+     "cell_lon": 73.7946,
+     "built_2019_ha": 0.27,
+     "built_now_ha": 10.62,
+     "new_ha": 10.62,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "pune",
+     "cell_lat": 18.678,
+     "cell_lon": 73.7946,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 10.08,
+     "new_ha": 10.08,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "pune",
+     "cell_lat": 18.6943,
+     "cell_lon": 73.7946,
+     "built_2019_ha": 0.09,
+     "built_now_ha": 9.99,
+     "new_ha": 9.9,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "pune",
+     "cell_lat": 18.7106,
+     "cell_lon": 73.8457,
+     "built_2019_ha": 2.07,
+     "built_now_ha": 10.8,
+     "new_ha": 9.09,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "pune",
+     "cell_lat": 18.7187,
+     "cell_lon": 73.8287,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 8.82,
+     "new_ha": 8.82,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "pune",
+     "cell_lat": 18.7187,
+     "cell_lon": 73.8031,
+     "built_2019_ha": 1.89,
+     "built_now_ha": 8.64,
+     "new_ha": 8.64,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "pune",
+     "cell_lat": 18.6943,
+     "cell_lon": 73.8031,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 8.28,
+     "new_ha": 8.28,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "pune",
+     "cell_lat": 18.6943,
+     "cell_lon": 73.8457,
+     "built_2019_ha": 0.18,
+     "built_now_ha": 8.01,
+     "new_ha": 7.83,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "pune",
+     "cell_lat": 18.7187,
+     "cell_lon": 73.8116,
+     "built_2019_ha": 2.7,
+     "built_now_ha": 10.08,
+     "new_ha": 7.74,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "pune",
+     "cell_lat": 18.6862,
+     "cell_lon": 73.8031,
+     "built_2019_ha": 0.09,
+     "built_now_ha": 7.74,
+     "new_ha": 7.74,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "pune",
+     "cell_lat": 18.4501,
+     "cell_lon": 73.9054,
+     "built_2019_ha": 0.99,
+     "built_now_ha": 8.55,
+     "new_ha": 7.74,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "pune",
+     "cell_lat": 18.7187,
+     "cell_lon": 73.8202,
+     "built_2019_ha": 0.09,
+     "built_now_ha": 7.74,
+     "new_ha": 7.65,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "pune",
+     "cell_lat": 18.6373,
+     "cell_lon": 73.8372,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 7.38,
+     "new_ha": 7.38,
+     "valid_share": 1.0
+    }
+   ]
+  },
+  {
+   "id": "chennai",
+   "name": "Chennai (south and OMR corridor)",
+   "lat": 12.92,
+   "lon": 80.242,
+   "km": 36,
+   "year_now": 2026,
+   "scenes_2019": [
+    "S2B_44PMV_20190215_0_L2A",
+    "S2A_44PMV_20190401_0_L2A",
+    "S2A_44PMV_20190401_1_L2A",
+    "S2B_44PMV_20190406_0_L2A"
+   ],
+   "scenes_now": [
+    "S2C_44PMV_20260305_0_L2A",
+    "S2A_44PMV_20260426_0_L2A",
+    "S2B_44PMV_20260419_0_L2A",
+    "S2B_44PMV_20260228_0_L2A"
+   ],
+   "built_2019_ha": 559,
+   "built_now_ha": 1485,
+   "new_ha": 1261,
+   "top_cells": [
+    {
+     "metro": "chennai",
+     "cell_lat": 12.8101,
+     "cell_lon": 80.1964,
+     "built_2019_ha": 1.08,
+     "built_now_ha": 9.18,
+     "new_ha": 8.73,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "chennai",
+     "cell_lat": 12.8671,
+     "cell_lon": 80.1964,
+     "built_2019_ha": 0.09,
+     "built_now_ha": 7.92,
+     "new_ha": 7.83,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "chennai",
+     "cell_lat": 12.981,
+     "cell_lon": 80.213,
+     "built_2019_ha": 0.63,
+     "built_now_ha": 8.01,
+     "new_ha": 7.65,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "chennai",
+     "cell_lat": 12.981,
+     "cell_lon": 80.1632,
+     "built_2019_ha": 5.4,
+     "built_now_ha": 11.88,
+     "new_ha": 6.57,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "chennai",
+     "cell_lat": 12.9729,
+     "cell_lon": 80.213,
+     "built_2019_ha": 0.81,
+     "built_now_ha": 7.2,
+     "new_ha": 6.57,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "chennai",
+     "cell_lat": 13.0787,
+     "cell_lon": 80.2959,
+     "built_2019_ha": 1.17,
+     "built_now_ha": 6.3,
+     "new_ha": 5.76,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "chennai",
+     "cell_lat": 13.0543,
+     "cell_lon": 80.1466,
+     "built_2019_ha": 0.9,
+     "built_now_ha": 6.39,
+     "new_ha": 5.76,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "chennai",
+     "cell_lat": 12.9485,
+     "cell_lon": 80.1715,
+     "built_2019_ha": 0.36,
+     "built_now_ha": 6.12,
+     "new_ha": 5.76,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "chennai",
+     "cell_lat": 13.0543,
+     "cell_lon": 80.1964,
+     "built_2019_ha": 0.09,
+     "built_now_ha": 5.58,
+     "new_ha": 5.58,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "chennai",
+     "cell_lat": 12.9566,
+     "cell_lon": 80.1715,
+     "built_2019_ha": 1.35,
+     "built_now_ha": 6.03,
+     "new_ha": 5.31,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "chennai",
+     "cell_lat": 12.9892,
+     "cell_lon": 80.1881,
+     "built_2019_ha": 1.17,
+     "built_now_ha": 5.49,
+     "new_ha": 4.95,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "chennai",
+     "cell_lat": 12.9159,
+     "cell_lon": 80.1549,
+     "built_2019_ha": 1.89,
+     "built_now_ha": 5.76,
+     "new_ha": 4.95,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "chennai",
+     "cell_lat": 12.9729,
+     "cell_lon": 80.1881,
+     "built_2019_ha": 0.27,
+     "built_now_ha": 4.95,
+     "new_ha": 4.86,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "chennai",
+     "cell_lat": 12.9729,
+     "cell_lon": 80.2047,
+     "built_2019_ha": 0.63,
+     "built_now_ha": 4.95,
+     "new_ha": 4.86,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "chennai",
+     "cell_lat": 12.9729,
+     "cell_lon": 80.2213,
+     "built_2019_ha": 0.99,
+     "built_now_ha": 5.49,
+     "new_ha": 4.86,
+     "valid_share": 1.0
+    }
+   ]
+  },
+  {
+   "id": "ahmedabad",
+   "name": "Ahmedabad-Gandhinagar",
+   "lat": 23.1,
+   "lon": 72.58,
+   "km": 36,
+   "year_now": 2026,
+   "scenes_2019": [
+    "S2B_43QBF_20190329_1_L2A",
+    "S2A_43QBF_20190324_1_L2A",
+    "S2A_42QZL_20190324_1_L2A",
+    "S2B_42QZL_20190329_1_L2A"
+   ],
+   "scenes_now": [
+    "S2B_43QBF_20260302_0_L2A",
+    "S2C_42QZL_20260426_0_L2A",
+    "S2C_43QBF_20260426_0_L2A",
+    "S2C_42QZL_20260327_0_L2A"
+   ],
+   "built_2019_ha": 3376,
+   "built_now_ha": 4274,
+   "new_ha": 2677,
+   "top_cells": [
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.0552,
+     "cell_lon": 72.6547,
+     "built_2019_ha": 21.96,
+     "built_now_ha": 29.61,
+     "new_ha": 14.04,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.0715,
+     "cell_lon": 72.6635,
+     "built_2019_ha": 23.58,
+     "built_now_ha": 28.08,
+     "new_ha": 12.78,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.0471,
+     "cell_lon": 72.6371,
+     "built_2019_ha": 28.53,
+     "built_now_ha": 32.04,
+     "new_ha": 12.06,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.0552,
+     "cell_lon": 72.6371,
+     "built_2019_ha": 8.64,
+     "built_now_ha": 18.27,
+     "new_ha": 11.52,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.0715,
+     "cell_lon": 72.6547,
+     "built_2019_ha": 13.41,
+     "built_now_ha": 21.78,
+     "new_ha": 11.16,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.1122,
+     "cell_lon": 72.5668,
+     "built_2019_ha": 18.0,
+     "built_now_ha": 21.78,
+     "new_ha": 9.63,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.0878,
+     "cell_lon": 72.6723,
+     "built_2019_ha": 4.23,
+     "built_now_ha": 11.34,
+     "new_ha": 9.09,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.0145,
+     "cell_lon": 72.6459,
+     "built_2019_ha": 11.07,
+     "built_now_ha": 17.01,
+     "new_ha": 9.09,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.1448,
+     "cell_lon": 72.6635,
+     "built_2019_ha": 0.27,
+     "built_now_ha": 9.0,
+     "new_ha": 8.91,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.0634,
+     "cell_lon": 72.5404,
+     "built_2019_ha": 20.97,
+     "built_now_ha": 19.71,
+     "new_ha": 8.91,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.2262,
+     "cell_lon": 72.4965,
+     "built_2019_ha": 18.81,
+     "built_now_ha": 22.5,
+     "new_ha": 8.82,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.0715,
+     "cell_lon": 72.5668,
+     "built_2019_ha": 7.2,
+     "built_now_ha": 13.32,
+     "new_ha": 8.82,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.0064,
+     "cell_lon": 72.6459,
+     "built_2019_ha": 18.72,
+     "built_now_ha": 21.42,
+     "new_ha": 8.73,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.039,
+     "cell_lon": 72.6459,
+     "built_2019_ha": 13.77,
+     "built_now_ha": 16.2,
+     "new_ha": 8.64,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "ahmedabad",
+     "cell_lat": 23.0227,
+     "cell_lon": 72.7514,
+     "built_2019_ha": 1.53,
+     "built_now_ha": 9.45,
+     "new_ha": 8.64,
+     "valid_share": 1.0
+    }
+   ]
+  },
+  {
+   "id": "kolkata",
+   "name": "Kolkata",
+   "lat": 22.672,
+   "lon": 88.4,
+   "km": 36,
+   "year_now": 2026,
+   "scenes_2019": [
+    "S2A_45QXF_20190105_1_L2A",
+    "S2A_45QXF_20190105_0_L2A",
+    "S2B_45QXF_20190321_0_L2A",
+    "S2A_45QXF_20190224_0_L2A"
+   ],
+   "scenes_now": [
+    "S2C_45QXF_20260128_0_L2A",
+    "S2C_45QXF_20260227_0_L2A",
+    "S2B_45QXF_20260304_0_L2A",
+    "S2C_45QXF_20260207_0_L2A"
+   ],
+   "built_2019_ha": 26,
+   "built_now_ha": 127,
+   "new_ha": 119,
+   "top_cells": [
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.7575,
+     "cell_lon": 88.2992,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 7.38,
+     "new_ha": 7.38,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.7656,
+     "cell_lon": 88.308,
+     "built_2019_ha": 0.09,
+     "built_now_ha": 7.2,
+     "new_ha": 7.11,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.7575,
+     "cell_lon": 88.308,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 6.48,
+     "new_ha": 6.48,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.733,
+     "cell_lon": 88.3168,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 6.03,
+     "new_ha": 6.03,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.7168,
+     "cell_lon": 88.308,
+     "built_2019_ha": 0.9,
+     "built_now_ha": 4.95,
+     "new_ha": 4.95,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.7493,
+     "cell_lon": 88.2817,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 4.86,
+     "new_ha": 4.86,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.7412,
+     "cell_lon": 88.2817,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 3.51,
+     "new_ha": 3.51,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.7086,
+     "cell_lon": 88.308,
+     "built_2019_ha": 0.45,
+     "built_now_ha": 3.15,
+     "new_ha": 2.88,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.7005,
+     "cell_lon": 88.2817,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 2.79,
+     "new_ha": 2.79,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.7249,
+     "cell_lon": 88.308,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 2.25,
+     "new_ha": 2.25,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.7168,
+     "cell_lon": 88.2817,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 2.25,
+     "new_ha": 2.25,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.6517,
+     "cell_lon": 88.4394,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 2.25,
+     "new_ha": 2.25,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.7493,
+     "cell_lon": 88.2905,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 1.89,
+     "new_ha": 1.89,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.7656,
+     "cell_lon": 88.3168,
+     "built_2019_ha": 0.0,
+     "built_now_ha": 1.71,
+     "new_ha": 1.71,
+     "valid_share": 1.0
+    },
+    {
+     "metro": "kolkata",
+     "cell_lat": 22.6435,
+     "cell_lon": 88.4394,
+     "built_2019_ha": 5.67,
+     "built_now_ha": 5.31,
+     "new_ha": 1.62,
+     "valid_share": 1.0
+    }
+   ]
+  }
+ ]
+}

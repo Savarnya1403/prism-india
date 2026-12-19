@@ -970,7 +970,92 @@ def sat_note():
     return rep
 
 
-REPORTS = [r for r in [events_note(), sat_note(), semis_chain_note(), longrun_note(), derivs_note(), monsoon_note(), cpi_items_note(), states_note(), markets_note(), funds_note(), autos_note(), grid_note(), trade_note(), alt_note(), semis(), power(), prices(), digital(), macro(), health()] if r]
+# =============================================================== Fundamentals, factors and growth grid
+def fundamentals_note():
+    fp, qp, sp = (os.path.join(ROOT, "site", "db", x) for x in ("fundamentals.json", "quant.json", "sat.json"))
+    if not all(os.path.exists(x) for x in (fp, qp, sp)):
+        return None
+    exn[0] = 0
+    F = json.load(open(fp)); Q = json.load(open(qp)); SA = json.load(open(sp))
+    C = F["cga"]; D = F["fda"]; R = F["recalls"]; fs = Q["factors"]
+    tms = [r for r in C["fy_table"] if r[1] == "Total Major Subsidies"]
+    full = [r for r in tms if r[4].endswith("-03")]
+    peak = max(full, key=lambda r: r[3])
+    cur = {r[0]: r for r in C["current"]}
+    l12 = [r for r in D["last12"] if r[1] > 0][:12]
+    rec = [r for r in R["by_symbol"] if r[1] > 0][:10]
+    mo, lv, rv = fs["momentum"]["stats"], fs["low_vol"]["stats"], fs["reversal"]["stats"]
+    def cum(series):
+        e, out = 100.0, {}
+        for r in series:
+            e *= 1 + r[1] / 100; out[r[0]] = round(e, 1)
+        return out
+    cm, cl = cum(fs["momentum"]["series"]), cum(fs["low_vol"]["series"])
+    months = [m for m in sorted(cm) if m.endswith(("-03", "-06", "-09", "-12"))]
+    urb = sorted(SA.get("urban", {}).get("metros", []), key=lambda m: -m["new_ha"])
+    rep = dict(slug="india-fundamentals-factors", short_title="Fundamentals and factors", section="Alternative data",
+               title="Official data point to momentum, pharma dispersion and western growth",
+               dek=f"CGA subsidies, {sum(r[1] for r in D['last12']):,} FDA approvals in 12 months, NSE factor models and a 1-km growth grid for eight metros.",
+               tags=["Alternative data", "Fiscal", "Pharma", "Factors", "Satellite"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle="Government accounts, US FDA records, factor portfolios on NSE data and satellite growth mapping, each from the original publisher.",
+                  byline=f"PRISM India Research · {TODAY} · Sources: CGA, US FDA, ClinicalTrials.gov, SEC, NSE, ESA Sentinel-2", section="Alternative data"))
+    P.append(dict(archetype="A2", section="Alternative data", title="Four official datasets each carry a usable, testable signal",
+                  answer=f"Momentum is the one factor with a robust long-short premium on NSE data (t = {mo['t']}); subsidies, FDA records and satellite growth sharpen sector and stock work.",
+                  points=[
+                      ("Subsidy spending is running slower", f"Major subsidies reached {cur['Total Major Subsidies'][3]}% of budget by {ml(C['last'] + '-01')}, against {cur['Total Major Subsidies'][5]}% a year earlier."),
+                      ("FDA approvals are concentrated", f"{l12[0][0]} and {l12[1][0]} won {l12[0][1] + l12[1][1]} of the {sum(r[1] for r in D['last12'])} final ANDA approvals to tracked Indian firms in 12 months."),
+                      ("Momentum pays; low volatility does not", f"Momentum long-short returned {mo['cagr']}% a year (Sharpe {mo['sharpe']}); low volatility {lv['cagr']}%, reversal {rv['cagr']}%, gross of costs."),
+                      ("Growth clusters in the west and south", f"{urb[0]['name'].split(' (')[0]} added {urb[0]['new_ha']:,} ha of new large structures since 2019, the most of eight metros."),
+                  ], source="Source: CGA; US FDA openFDA; NSE bhavcopy; ESA Sentinel-2; PRISM analysis"))
+    P.append(dict(archetype="A4", section="Alternative data", exhibit_number=ex_no(), title=f"Major subsidies peaked at ₹{peak[3] / 1e5:.1f} lakh crore in FY{peak[0][-2:]}",
+                  kicker="Major subsidies (food, fertiliser, petroleum), full-year actuals",
+                  exhibit=dict(type="bar-vertical", subtitle=dict(metric="Major subsidies", unit="₹ lakh crore, fiscal year"), categories=[f"FY{r[0][-2:]}" for r in full],
+                               series=[dict(name="Subsidies", values=[round(r[3] / 1e5, 2) for r in full])], value_format="0.0", highlight=f"FY{peak[0][-2:]}"),
+                  footnotes=["FY21 includes clearance of past Food Corporation of India dues brought onto the budget."],
+                  source="Source: Controller General of Accounts, monthly accounts (March of each year)"))
+    P.append(dict(archetype="A4", section="Alternative data", exhibit_number=ex_no(), title=f"{l12[0][0]} won the most final ANDA approvals in 12 months",
+                  kicker="Final ANDA approvals (original applications) to Indian pharma, last 12 months",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Final ANDA approvals", unit="count, last 12 months"), categories=[r[0] for r in l12],
+                               series=[dict(name="Approvals", values=[r[1] for r in l12])], value_format="0", highlight=[l12[0][0]], label_width=140),
+                  footnotes=["Sponsors mapped to NSE symbols by explicit name patterns; Eugia counted with Aurobindo."], source="Source: US FDA openFDA drugs@FDA; PRISM analysis"))
+    P.append(dict(archetype="A4", section="Alternative data", exhibit_number=ex_no(), title=f"{rec[0][0]} filed the most FDA recall reports in two years",
+                  kicker="FDA enforcement (recall) reports naming the company, last 24 months",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Recall reports", unit="count, last 24 months"), categories=[r[0] for r in rec],
+                               series=[dict(name="Recalls", values=[r[1] for r in rec])], value_format="0", highlight=[rec[0][0]], label_width=140),
+                  footnotes=["Most are Class II (temporary or reversible harm unlikely to be serious); one batch can generate many reports."], source="Source: US FDA openFDA enforcement reports"))
+    P.append(dict(archetype="A5", section="Alternative data", exhibit_number=ex_no(), title=f"Momentum compounded 100 into {list(cm.values())[-1]:.0f} long-short",
+                  kicker="Cumulative long-short return, top 500 NSE stocks by traded value, monthly",
+                  exhibit=dict(type="line", subtitle=dict(metric="Long-short index", unit="start = 100"), categories=[m[2:].replace("-", " ") for m in months],
+                               series=[dict(name="Momentum", values=[cm.get(m) for m in months], color=X.BLUE), dict(name="Low volatility", values=[cl.get(m) for m in months], color=X.NAVY)],
+                               value_format="0", zero=False),
+                  commentary=[f"Momentum: {mo['cagr']}% a year, volatility {mo['vol']}%, worst drawdown {mo['max_dd']}%.", f"Low volatility: {lv['cagr']}% a year with a {lv['max_dd']}% drawdown.",
+                              "Gross of costs: monthly quintile turnover is high, so net returns are lower."],
+                  source="Source: NSE bhavcopy, split- and bonus-adjusted; PRISM analysis"))
+    P.append(dict(archetype="A13", section="Alternative data", exhibit_number=ex_no(), title="Only momentum clears the t-stat bar of 3",
+                  kicker="Long-short factor statistics, monthly rebalanced quintiles",
+                  table=dict(columns=["Factor", "Months", "CAGR %", "Vol %", "Sharpe", "Max DD %", "t-stat"],
+                             rows=[[n, str(fs[k]["stats"]["months"]), f"{fs[k]['stats']['cagr']:.1f}", f"{fs[k]['stats']['vol']:.1f}", f"{fs[k]['stats']['sharpe']:.2f}", f"{fs[k]['stats']['max_dd']:.0f}", f"{fs[k]['stats']['t']:.2f}"]
+                                   for k, n in (("momentum", "Momentum 12-1"), ("low_vol", "Low volatility"), ("reversal", "1-month reversal"))],
+                             widths=[3, 1.2, 1.2, 1.2, 1.2, 1.4, 1.2], align=["left", "right", "right", "right", "right", "right", "right"]),
+                  source="Source: NSE bhavcopy; PRISM analysis"))
+    if urb:
+        P.append(dict(archetype="A4", section="Alternative data", exhibit_number=ex_no(), title=f"{urb[0]['name'].split(' (')[0]} added the most new large structures since 2019",
+                      kicker="New roof-like surface since the 2019 dry season, 36 km metro windows",
+                      exhibit=dict(type="bar-horizontal", subtitle=dict(metric="New built surface", unit="hectares since 2019"), categories=[m["name"].split(" (")[0][:26] for m in urb],
+                                   series=[dict(name="New", values=[m["new_ha"] for m in urb])], value_format="0", highlight=[urb[0]["name"].split(" (")[0][:26]], label_width=190),
+                      footnotes=["Bright roofs and paved yards register; sea, haze and dense older cores (Mumbai, Kolkata) depress counts."], source="Source: ESA Sentinel-2 composites; PRISM analysis"))
+    P.append(dict(archetype="A14", section="Alternative data", title="Sources and method",
+                  items=["Government accounts: Controller General of Accounts, monthly Union Government Accounts at a Glance; full-year values are March figures.",
+                         "Pharma: US FDA openFDA drugs@FDA (original ANDA/NDA approvals, approved and tentative) and enforcement reports, mapped to NSE symbols by name pattern.",
+                         "R&D: ClinicalTrials.gov API v2 (lead sponsor) and trials with an Indian site by start year. Company filings: SEC EDGAR XBRL company facts.",
+                         "Factors: top 500 NSE stocks by 3-month traded value, price at least Rs 10, equal-weight quintiles, monthly rebalance, gross of costs; no survivorship bias.",
+                         "Growth grid: Sentinel-2 composites, up to four clear scenes per period; a pixel is built if roof-like in at least half of them.",
+                         "Commodities: World Bank Pink Sheet; temperature: NASA POWER. Union Budget documents block scripts and are not used."]))
+    return rep
+
+
+REPORTS = [r for r in [fundamentals_note(), events_note(), sat_note(), semis_chain_note(), longrun_note(), derivs_note(), monsoon_note(), cpi_items_note(), states_note(), markets_note(), funds_note(), autos_note(), grid_note(), trade_note(), alt_note(), semis(), power(), prices(), digital(), macro(), health()] if r]
 os.makedirs(os.path.join(ROOT, "research"), exist_ok=True)
 for rep in REPORTS:
     check_titles(rep)

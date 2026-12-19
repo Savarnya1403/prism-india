@@ -107,6 +107,10 @@ def main():
     out = dict(as_of=dt.date.today().isoformat(), themes=THEMES, sites=sites, cwc=dict(national=national, latest=[[c["reservoir"], c["pct_live"], c["pct_live_last_year"], c["pct_live_normal"], c["live_bcm"], c["live_cap_bcm"]] for c in latest_cwc],
                date=cwc[-1]["date"] if cwc else None, n_rows=len(cwc), n_bulletins=len(national), source="https://rsms.cwc.gov.in/"),
                fires=fires, flat_cols=["site", "theme", "month", "date", "valid_share"] + MET, flat=flat, method=engine.__doc__)
+    up = os.path.join(ROOT, "data", "sat_urban.json")
+    if os.path.exists(up):
+        out["urban"] = json.load(open(up))
+        out["urban"]["metros"].sort(key=lambda m: -m["new_ha"])
     json.dump(out, open(os.path.join(ROOT, "site", "db", "sat.json"), "w"), separators=(",", ":"), default=str)
     print("sat.json", os.path.getsize(os.path.join(ROOT, "site", "db", "sat.json")) // 1024, "KB; obs", len(obs), "cwc", len(cwc), "fires", fires.get("n"))
 

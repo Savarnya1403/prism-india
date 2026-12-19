@@ -1,0 +1,187 @@
+sec INFY Infosys Ltd 166
+sec WIT WIPRO LTD 395
+sec RDY DR REDDYS LABORATORIES LTD 623
+sec HDB HDFC BANK LTD 991
+Traceback (most recent call last):
+  File "/Users/kanishksavarnya/IndiaDataAtlas/scripts/alt2/fetch.py", line 272, in <module>
+    JOBS[j]()
+    ~~~~~~~^^
+  File "/Users/kanishksavarnya/IndiaDataAtlas/scripts/alt2/fetch.py", line 192, in edgar
+    d = json.loads(curl(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c}.json", ua=UAe).stdout or "{}")
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/__init__.py", line 371, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 358, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 376, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+JOB FAILED edgar JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+DONE edgar
+weather Delhi 2906
+weather Mumbai 5812
+weather Kolkata 8718
+weather Chennai 11624
+weather Bengaluru 14530
+weather Hyderabad 17436
+weather Ahmedabad 20342
+weather Pune 23248
+weather Lucknow 26154
+weather Jaipur 29060
+weather Nagpur 31966
+weather Patna 34872
+DONE weather
+pinksheet rows 3648 last 2025-12
+DONE pinksheet
+fda SUNPHARMA SUN* 5435 152
+fda AUROPHARMA AUROBINDO* 8277 218
+fda AUROPHARMA EUGIA* 8743 236
+fda ZYDUSLIFE ZYDUS* 10289 332
+fda ZYDUSLIFE CADILA* 10289 332
+fda DRREDDY DR*REDDY* 12474 332
+fda LUPIN LUPIN* 13665 473
+fda CIPLA CIPLA* 14120 511
+fda GLENMARK GLENMARK* 14950 662
+fda ALKEM ALKEM* 15461 662
+fda TORNTPHARM TORRENT* 16076 747
+fda APLLTD ALEMBIC* 16702 756
+fda AJANTPHARM AJANTA* 16931 763
+fda NATCOPHARM NATCO* 17334 765
+fda GRANULES GRANULES* 17577 779
+fda BIOCON BIOCON* 17676 782
+fda GLAND GLAND* 18044 782
+fda IPCALAB IPCA* 18176 782
+fda LAURUSLABS LAURUS* 18241 782
+fda STAR STRIDES* 19872 798
+fda WOCKPHARMA WOCKHARDT* 20184 845
+fda JUBLPHARMA JUBILANT* 20555 880
+fda MARKSANS MARKSANS* 20632 889
+fda CAPLIPOINT CAPLIN* 20752 890
+fda SHILPAMED SHILPA* 20773 898
+fda MANKIND MANKIND* 20878 898
+fda EMCURE EMCURE* 20899 898
+fda UNICHEMLAB UNICHEM* 21150 911
+DONE fda
+trials SUNPHARMA 176
+trials AUROPHARMA 180
+trials ZYDUSLIFE 221
+trials DRREDDY 221
+trials LUPIN 243
+trials CIPLA 250
+trials GLENMARK 276
+trials ALKEM 276
+trials TORNTPHARM 348
+trials APLLTD 352
+trials AJANTPHARM 352
+trials NATCOPHARM 353
+trials GRANULES 353
+trials BIOCON 375
+trials GLAND 375
+trials IPCALAB 405
+trials LAURUSLABS 405
+trials STAR 405
+trials WOCKPHARMA 444
+trials JUBLPHARMA 451
+trials MARKSANS 451
+trials CAPLIPOINT 451
+trials SHILPAMED 454
+trials MANKIND 456
+trials EMCURE 456
+trials UNICHEMLAB 456
+trials rows 456 india-year rows 48
+DONE trials
+cga 2019 4 11
+cga 2019 5 11
+cga 2019 6 11
+cga 2019 7 11
+cga 2019 8 11
+cga 2019 9 13
+cga 2019 10 13
+cga 2019 11 13
+cga 2019 12 13
+cga 2020 1 13
+cga 2020 2 13
+cga 2020 3 13
+cga 2020 4 13
+cga 2020 5 13
+cga 2020 6 13
+cga 2020 7 13
+cga 2020 8 13
+cga 2020 9 13
+cga 2020 10 13
+cga 2020 11 13
+cga 2020 12 13
+cga 2021 1 13
+cga 2021 2 13
+cga 2021 3 13
+cga 2021 4 13
+cga 2021 5 13
+cga 2021 6 13
+cga 2021 7 13
+cga 2021 8 13
+cga 2021 9 13
+cga 2021 10 13
+cga 2021 11 13
+cga 2021 12 13
+cga 2022 1 13
+cga 2022 2 13
+cga 2022 3 13
+cga 2022 4 13
+cga 2022 5 13
+cga 2022 6 13
+cga 2022 7 13
+cga 2022 8 13
+cga 2022 9 13
+cga 2022 10 13
+cga 2022 11 13
+cga 2022 12 13
+cga 2023 1 13
+cga 2023 2 13
+cga 2023 3 13
+cga 2023 4 13
+cga 2023 5 13
+cga 2023 6 13
+cga 2023 7 13
+cga 2023 8 13
+cga 2023 9 13
+cga 2023 10 13
+cga 2023 11 13
+cga 2023 12 13
+cga 2024 1 13
+cga 2024 2 13
+cga 2024 3 13
+cga 2024 4 13
+cga 2024 5 13
+cga 2024 6 13
+cga 2024 7 13
+cga 2024 8 13
+cga 2024 9 13
+cga 2024 10 13
+cga 2024 11 13
+cga 2024 12 13
+cga 2025 1 13
+cga 2025 2 13
+cga 2025 3 13
+cga 2025 4 13
+cga 2025 5 13
+cga 2025 6 13
+cga 2025 7 13
+cga 2025 8 13
+cga 2025 9 13
+cga 2025 10 13
+cga 2025 11 13
+cga 2025 12 13
+cga 2026 1 13
+cga 2026 2 13
+cga 2026 3 13
+cga 2026 4 13
+cga 2026 5 13
+cga 2026 6 13
+cga 2026 7 13
+cga 2026 8 13
+cga 2026 9 13
+cga 2026 10 13
+cga 2026 11 0
+cga rows 1173
+DONE cga

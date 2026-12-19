@@ -5,6 +5,7 @@ THEMES = {
     "solar": dict(label="Solar parks", metric="panel_km2", unit="km² of panel-like surface (lower bound on desert sand)", why="Installed-capacity build-out ahead of commissioning reports. Dec-Feb only: monsoon vegetation and pre-monsoon dust break the panel signature.", months=[12, 1, 2]),
     "mine": dict(label="Mines & coalfields", metric="bare_km2", unit="km² of non-vegetated ground (pits, dumps, roads); low confidence", why="Mine footprint, Jan-Mar only. Low confidence: haze and soil moisture move single scenes a lot, so read multi-year direction, not monthly change.", months=[1, 2, 3]),
     "build": dict(label="Megaprojects", metric="roof_km2", unit="km² of roof-like surface", why="Construction progress at airports, refineries and industrial parks."),
+    "plant": dict(label="Company plants & infrastructure", metric="roof_km2", unit="km² of roof-like surface", why="Construction and expansion at named company plants."),
     "crop": dict(label="Crop belts", metric="ndvi_mean", unit="mean NDVI of clear land pixels", why="Crop vigour by season and year, ahead of official estimates."),
 }
 SITES = [
@@ -35,6 +36,10 @@ SITES = [
     ("jamnagar", "build", "Jamnagar refinery & giga complex (RIL)", 22.34, 69.90, 16),
     ("gift_city", "build", "GIFT City, Gandhinagar", 23.16, 72.68, 5),
     ("mundra", "build", "Mundra port & SEZ, Gujarat", 22.76, 69.70, 14),
+    # company plants (windows on the plant, checked against imagery). Steel plants (Kalinganagar, Dolvi), Vizhinjam port and
+    # Amaravati were tested and dropped: dark industrial roofs, sea glare and small noisy signals make the roof measure unreliable there.
+    ("maruti_kharkhoda", "plant", "Maruti Suzuki Kharkhoda plant (IMT Kharkhoda, Haryana)", 28.842, 76.940, 6),
+    ("ola_krishnagiri", "plant", "Industrial complex at Pochampalli, Krishnagiri (reported Ola Electric Futurefactory site; location-matched)", 12.300, 78.409, 5),
     # crop belts
     ("ludhiana", "crop", "Punjab wheat-rice belt (Ludhiana)", 30.85, 75.85, 20),
     ("karnal", "crop", "Haryana wheat-rice belt (Karnal)", 29.69, 76.98, 20),
