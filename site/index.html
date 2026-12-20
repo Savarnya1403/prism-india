@@ -243,6 +243,7 @@ ol.findings li{margin:0 0 7px;line-height:1.45;font-size:14px}
       <a href="#prox" data-nav="prox">Proxies</a>
       <a href="#oil" data-nav="oil">Oil &amp; Shipping</a>
       <a href="#corr" data-nav="corr">Correlations</a>
+      <a href="#exp" data-nav="exp">Expansion</a>
       <a href="#data" data-nav="data">Data Library</a>
       <a href="#warehouse" data-nav="warehouse">Warehouse</a>
       <a href="#method" data-nav="method">Method</a>
@@ -274,6 +275,7 @@ ol.findings li{margin:0 0 7px;line-height:1.45;font-size:14px}
   <section class="view" id="v-prox" hidden></section>
   <section class="view" id="v-oil" hidden></section>
   <section class="view" id="v-corr" hidden></section>
+  <section class="view" id="v-exp" hidden></section>
   <section class="view" id="v-data" hidden></section>
   <section class="view" id="v-asset" hidden></section>
   <section class="view" id="v-method" hidden></section>
@@ -1153,6 +1155,73 @@ function stockCorrPanel(sym, C){
     <div>${table(["Factor","Same week, % per 1 sd","t","Next week","t"], Object.entries(d.factors).map(([f,v])=>[esc(f), nf(v[0],f.startsWith("Brent")?3:2), tf(v[1]), v[2]==null?"–":nf(v[2],2), tf(v[3])]), [1,2,3,4])}
     ${sourcePanel([["Market", `beta ${nf(d.beta,2)}, R² ${nf(d.r2,0)}%, volatility ${nf(d.vol,1)}% a year, of which stock-specific ${nf(d.idio,1)}%`],["Cluster", d.cluster?`<a href="#corr">cluster ${d.cluster}</a>`:"not in a cluster"],["Reading","Sensitivities are beyond what the Nifty explains; |t| ≥ 3 is bold. Next-week columns test whether the factor leads the stock."]])}</div></div>`);
 }
+/* ================= EXPANSION: India's build-out themes, who is involved, and how stocks react ================= */
+let EXPD = null;
+const expLoad = async () => EXPD ??= await fetch("db/expansion.json").then(r=>r.ok?r.json():null).catch(()=>null);
+function viewExp(){ return (async()=>{
+  const el=$("#v-exp"); loading(el);
+  const X=await expLoad(); if(!X){ el.innerHTML=`<p class="empty">Expansion database not built yet.</p>`; return; }
+  const tf=t=>t==null?"–":`<span class="${Math.abs(t)>=3?"sig":Math.abs(t)>=2?"":"muted"}">${nf(t,2)}</span>`;
+  const sl=s=>`<a href="#stock-${esc(s)}">${esc(s)}</a>`;
+  const TH=X.themes, F=X.telecom.facts, C=X.capacity, B=X.baskets, ES=X.events;
+  const cl=C.at(-1), c0=C[0], cy=C.find(c=>c.month===String(+cl.month.slice(0,4)-1)+cl.month.slice(4));
+  const nonfossil = cl.total ? (cl.total-cl.thermal)/cl.total*100 : null;
+  const bts=F.bts.at(-1), all=ES.find(e=>e.theme==="all"), big=ES.find(e=>e.label.startsWith("Order >= 5%"));
+  const yrs=[...new Set(C.filter(c=>c.month.endsWith("-03")).map(c=>c.month))];
+  const fy=yrs.map(m=>C.find(c=>c.month===m));
+  const fyAdd=fy.slice(1).map((c,i)=>[`FY${c.month.slice(2,4)}`, (c.res-fy[i].res)/1000, (c.thermal-fy[i].thermal)/1000]);
+  const theme=k=>TH.find(t=>t.key===k);
+  const pickT=TH.filter(t=>t.filings>=20);
+  const tsel = location.hash.split("-")[1] || pickT[0].key;
+  const T0 = theme(tsel) || pickT[0];
+  const evOf=k=>ES.find(e=>e.theme===k);
+  const BK=Object.entries(B).sort((a,b)=>b[1].days-a[1].days);
+  const ck=X.corr? X.corr.keys.map((k,i)=>[k,i]).filter(([k,i])=>X.corr.m[i].some((v,j)=>j!==i&&v!=null)) : [];
+  const crossCorr = ck.length>1 ? ck.flatMap(([a,i])=>ck.filter(([b,j])=>j>i).map(([b,j])=>X.corr.m[i][j])).filter(v=>v!=null) : [];
+  el.innerHTML = `<div class="pagehead"><span class="eyebrow">Expansion · ${TH.length} build-out themes · ${X.n_classified.toLocaleString("en-IN")} order filings tagged</span>
+    <h1>What India is building, who wins the orders, and how their stocks react</h1>
+    <p>Official roll-out data (CEA power capacity, DoT/PIB 5G and 6G, spectrum auctions) joined to ${X.n_orders.toLocaleString("en-IN")} order-win filings on NSE since 2019. Each company link comes from the company's own exchange filing; order values are read only where the filing states a rupee amount (${X.n_value.toLocaleString("en-IN")} filings).</p></div>
+    <div class="kpis"><div class="kpi"><div class="v">${nf(cl.res/1000,1)} GW</div><div class="u">wind, solar and other renewables (excl. large hydro), ${esc(cl.month)}; ${nf(c0.res/1000,0)} GW in ${esc(c0.month)} (CEA)</div></div>
+      <div class="kpi"><div class="v">${nf(nonfossil,1)}%</div><div class="u">of installed power capacity is non-fossil (renewables, hydro, nuclear), ${esc(cl.month)}</div></div>
+      <div class="kpi"><div class="v">${nf(bts.lakh,2)} lakh</div><div class="u">5G base stations installed, ${esc(bts.date)} (DoT via PIB); ${nf(F.bts[0].lakh,2)} lakh on ${esc(F.bts[0].date)}</div></div>
+      <div class="kpi"><div class="v">${pct(big?.x20,1)}%</div><div class="u">days 2–20 after orders worth ≥ 5% of market cap (t ${nf(big?.x20_t,1)}), after a ${pct(big?.d0,1)}% day-0 jump</div></div></div>
+    ${sec("Where India is building: themes ranked by order filings", `${table(["Theme","Order filings","Companies","Disclosed value, Rs crore","Most active companies","How listed companies are exposed"], TH.map(t=>[`<a href="#exp-${t.key}">${esc(t.label)}</a>`, t.filings, t.companies, t.value_cr?Math.round(t.value_cr):"–", t.top.slice(0,5).map(c=>sl(c.symbol)).join(", "), esc(t.how)]), [1,2,3])}
+      <p class="ex-src">Source: NSE corporate announcements (order-win categories, plus press releases and updates whose text announces an order, letter of award or L1 position), 2019 onward; a filing can belong to several themes. Disclosed value sums only filings that state a rupee amount, so it understates the true order flow. The filer's own name is removed before keyword matching.</p>`)}
+    ${sec(`Theme detail: ${T0.label}`, `<p class="note">${esc(T0.what)} <b>${esc(T0.how)}</b> Pick another theme: ${pickT.map(t=>t.key===T0.key?`<b>${esc(t.label)}</b>`:`<a href="#exp-${t.key}">${esc(t.label)}</a>`).join(" · ")}</p>
+      <div class="grid2"><div>${table(["Company","Industry","Order filings","Disclosed Rs crore","First","Latest"], T0.top.map(c=>[sl(c.symbol)+`<br><span class="muted">${esc(c.company)}</span>`, esc(c.industry||"–"), c.n, c.value_cr?Math.round(c.value_cr):"–", esc(c.first), esc(c.last)]), [2,3])}
+        ${T0.by_year.length>1?exhibit("Exhibit X1", `${T0.label} order filings by year`, "Order filings", "count per calendar year", barV(T0.by_year.map(r=>String(r[0])), T0.by_year.map(r=>r[1]), {fmt:0, w:600, h:220}), "Source: NSE filings; PRISM classification. Recent years are fuller because filing summaries have become more descriptive."):""}</div>
+      <div>${(()=>{ const e=evOf(T0.key); const b=B[T0.key]; const cm=X.comovers[T0.key];
+        return sourcePanel([["Stock reaction", e?`${e.n} order wins by liquid stocks (Rs 1 crore+ a day): ${pct(e.d0,2)}% on the filing day, ${pct(e.d1,2)}% day 1, then ${pct(e.x20,2)}% over days 2–20 (t ${nf(e.x20_t,2)}) and ${pct(e.d60x,2)}% to day 60 (t ${nf(e.d60x_t,2)}). Abnormal return vs Nifty 50.`:"Fewer than 30 liquid order wins: not tested."],
+          ["Order-win basket", b?`Holding each winner for ${X.hold} trading days from the close after the filing: ${pct(b.ann_excess,1)}% a year vs the Nifty 50 (t ${nf(b.t,2)}, volatility ${nf(b.vol,0)}%, ${b.avg_names} names on average, ${esc(b.first)} to ${esc(b.last)}).`:"Too few overlapping winners for a basket."],
+          ["Moves with (no order win of its own)", cm?cm.slice(0,6).map(r=>`${sl(r[0])} ${nf(r[1],2)}`).join(", ")+`<br><span class="muted">correlation of daily market-adjusted returns with the basket, last 500 days: a shared trade, not a business link</span>`:"–"]]); })()}
+        ${table(["Date","Company","Rs crore","% of mcap","Filing"], T0.latest.map(o=>[esc(o.date), sl(o.symbol), o.value_cr??"–", o.pct_mcap==null?"–":nf(o.pct_mcap,2), esc(o.text)]), [2,3])}</div></div>`, "expdetail")}
+    ${sec("Power: the renewable build-out in CEA's own numbers", `<div class="grid2"><div>${exhibit("Exhibit X2", `Renewables reached ${nf(cl.res/1000,0)} GW, ${cy?nf((cl.res-cy.res)/1000,0)+" GW more than a year earlier":""}`, "Installed capacity", "GW, utilities, end of month", lineChart(C.map(c=>c.month.slice(2)), [{name:"Renewables (RES)", values:C.map(c=>c.res/1000)},{name:"Coal + lignite", values:C.map(c=>(c.coal+(c.lignite||0))/1000)},{name:"Large hydro", values:C.map(c=>c.hydro/1000)},{name:"Nuclear", values:C.map(c=>c.nuclear/1000)}], {fmt:0, w:620}), `Source: ${ext(X.sources.cea,"CEA installed capacity reports")} <span class="tier tA">A</span>, ${C.length} monthly reports. RES = wind, solar, biomass, waste-to-energy, small hydro (CEA/MNRE definition). Older reports include lignite in coal.`)}</div>
+      <div>${exhibit("Exhibit X3", (()=>{ const l=fyAdd.at(-1); return `Renewables added ${nf(l[1],1)} GW in ${l[0]}, against ${nf(l[2],1)} GW net thermal`; })(), "Net capacity added per financial year", "GW, March to March", barV(fyAdd.map(r=>r[0]), fyAdd.map(r=>r[1]), {fmt:1, w:600, h:240}), "Source: CEA March reports; renewables (RES) shown. Net thermal additions (coal, lignite, gas, diesel; gas capacity fell by about 4.4 GW in 2025 in CEA's reports): "+fyAdd.map(r=>`${r[0]} ${nf(r[2],1)}`).join(", ")+" GW.")}
+      ${cl.solar?sourcePanel([["Latest split", `${esc(cl.month)}: solar ${nf(cl.solar/1000,1)} GW, wind ${nf(cl.wind/1000,1)} GW, biomass ${nf(cl.bio/1000,1)} GW, small hydro ${nf(cl.small_hydro/1000,1)} GW, large hydro incl. pumped storage ${nf(cl.hydro/1000,1)} GW, coal ${nf(cl.coal/1000,1)} GW, total ${nf(cl.total/1000,1)} GW`],["Who is exposed", `Solar order winners: ${theme("solar")?.top.slice(0,6).map(c=>sl(c.symbol)).join(", ")||"–"}. Transmission: ${theme("transmission")?.top.slice(0,6).map(c=>sl(c.symbol)).join(", ")||"–"}. More renewable capacity needs evacuation lines and storage, which shows up as transmission and storage orders.`]]):""}</div></div>`)}
+    ${sec("5G and 6G: the roll-out, the spectrum, and who paid for it", `<div class="grid2"><div>${exhibit("Exhibit X4", `5G base stations reached ${nf(bts.lakh,2)} lakh`, "5G BTS installed", "lakh, cumulative", barV(F.bts.map(b=>b.date.slice(0,7)), F.bts.map(b=>b.lakh), {fmt:2, w:600, h:220}), F.bts.map(b=>ext(b.src, b.date)).join(" · ")+` (PIB). ${esc(F.bts_note)}`)}
+        ${F.bts_states?exhibit("Exhibit X5", `${F.bts_states.rows[0][0]} and ${F.bts_states.rows[1][0]} have the most 5G sites`, "5G BTS by state", `count, ${F.bts_states.date}`, barH(F.bts_states.rows.slice(0,12).map(r=>r[0]), F.bts_states.rows.slice(0,12).map(r=>r[1]), {fmt:0, w:600, lab:150}), `Source: ${ext(F.bts_states.src,"PIB, Rajya Sabha reply Annexure-I")}; ${F.bts_states.rows.length} states/UTs sum to ${F.bts_states.total.toLocaleString("en-IN")}.`):""}</div>
+      <div><h3 class="h3s">2022 5G auction: Rs ${F.auction2022.total_cr.toLocaleString("en-IN")} crore for ${nf(F.auction2022.sold_mhz,0)} MHz (${ext(F.auction2022.src,"PIB")})</h3>
+        ${table(["Bidder","Listed parent","MHz","Rs crore","Bands"], F.auction2022.rows.map(r=>[esc(r[0]), r[1]?sl(r[1]):"<span class='muted'>not stated in source</span>", r[2], r[3], esc(r[4])]), [2,3])}
+        <p class="ex-src">${esc(F.auction2022.note)}</p>
+        <h3 class="h3s">2024 auction: Rs ${nf(F.auction2024.total_cr,2)} crore for ${F.auction2024.sold_mhz} MHz (${ext(F.auction2024.src,"PIB")})</h3>
+        ${table(["Bidder","Listed parent","MHz","Rs crore","Bands"], F.auction2024.rows.map(r=>[esc(r[0]), sl(r[1]), r[2], r[3], esc(r[4])]), [2,3])}
+        ${X.telecom.share?`<h3 class="h3s">Wireless subscribers, ${esc(X.telecom.share.month)} (${ext(X.telecom.share.source,"TRAI")})</h3>${table(["Operator","Subscribers, crore","Share %"], Object.entries(X.telecom.share.subs).filter(([k])=>k!=="Total").sort((a,b)=>b[1]-a[1]).map(([k,v])=>[esc(k), v/1e7, v/X.telecom.share.subs.Total*100]), [1,2])}`:""}
+        <h3 class="h3s">6G and the fibre backbone</h3><ul class="findings">${F.sixg.map(f=>`<li>${esc(f.fact)} ${ext(f.src,"PIB")}</li>`).join("")}<li>${esc(F.fibre.fact)} ${ext(F.fibre.src,"PIB")}</li></ul></div></div>
+      <h3 class="h3s">Telecom stocks around the spectrum and launch dates (abnormal return vs Nifty 50, close before the date to five trading days after)</h3>
+      ${table(["Stock",...X.telecom.moves.dates.map(d=>`${d[1]} (${d[0]})`)], X.telecom.moves.rows.map(r=>[sl(r.symbol), ...r.moves.map(v=>v==null?"–":pct(v,1))]), X.telecom.moves.dates.map((_,i)=>i+1))}
+      <p class="ex-src">Single dates are illustrations, not tests. Who is exposed to 5G: operators (${sl("RELIANCE")} via Jio, ${sl("BHARTIARTL")}, ${sl("IDEA")}) spend the capex; ${sl("INDUSTOWER")} earns tower tenancies; equipment and fibre suppliers (${(theme("5g")?.top||[]).concat(theme("fibre")?.top||[]).slice(0,6).map(c=>sl(c.symbol)).join(", ")}) book orders. India's indigenous 4G/5G stack was built by C-DOT, ${sl("TEJASNET")} and ${sl("TCS")} (PIB).</p>`)}
+    ${sec("How stocks react to order wins", `${table(["Event","Events","Day 0 %","Day 1 %","Days 2–5 %","t","Days 2–20 %","t","Days 2–60 %","t"], ES.map(e=>[esc(e.label), e.n, e.d0, e.d1, e.x5, tf(e.x5_t), e.x20, tf(e.x20_t), e.d60x??"–", tf(e.d60x_t)]), [1,2,3,4,5,6,7,8,9])}
+        <div class="grid2"><div><p class="ex-src">Abnormal return = stock minus Nifty 50, dates clustered; liquid stocks only (Rs 1 crore average daily value, price ≥ Rs 20). Filing times are not archived, so tradable drift starts at the close of day +1. ${X.bh.m} tests in this module; ${X.bh.survive} survive Benjamini–Hochberg at 10%.</p></div>
+      <div>${all?exhibit("Exhibit X6", big&&big.x20<0?"Big orders jump on the day, then give part of it back":"Order wins: the move happens on the day", "Average cumulative abnormal return around order-win filings", "%, day −5 to +20", lineChart(all.path.map(p=>String(p[0])), [{name:"All order wins", values:all.path.map(p=>p[1])}, ...(big?[{name:"Order ≥ 5% of mcap", values:big.path.map(p=>p[1])}]:[])], {fmt:2, w:620}), "Source: NSE filings and prices (warehouse); PRISM analysis"):""}
+        ${sourcePanel([["Reading", `The market prices an order on the filing day (about ${pct(all?.d0,1)}% on average). Afterwards there is no reliable drift; the largest orders relative to size have tended to fade (${pct(big?.x20,1)}% over days 2–20, t ${nf(big?.x20_t,1)}), which is consistent with over-reaction in small companies. Nothing here survives the multiple-testing correction, so treat it as a caution against chasing order headlines rather than a strategy.`]])}</div></div>`)}
+    ${sec("Theme baskets: do order winners outperform, and do themes move together?", `<div class="grid2"><div>${table(["Theme","Days","Avg names","Excess % a year","t","Volatility %","Months up %"], BK.map(([k,b])=>[`<a href="#exp-${k}">${esc(theme(k)?.label||k)}</a>`, b.days, b.avg_names, b.ann_excess, tf(b.t), b.vol, b.hit_months]), [1,2,3,4,5,6])}
+        <p class="ex-src">Point-in-time: a stock enters at the close after its order filing and stays ${X.hold} trading days; the basket runs only on days with at least three holdings. Gross of costs. Short or sparse baskets (few days) are noisy; read the t-stat.</p>
+        ${Object.keys(X.flow).length?table(["Theme","Order-flow surprise → next-month basket (Spearman ρ)","t","Months"], Object.entries(X.flow).map(([k,v])=>[esc(theme(k)?.label||k), v.rho, tf(v.t), v.months]), [1,2,3]):""}</div>
+      <div>${BK.filter(([k,b])=>b.days>700).length?exhibit("Exhibit X7", "Order-winner baskets mostly track the market", "Cumulative excess log return vs Nifty 50", "%", lineChart(BK.filter(([k,b])=>b.days>700)[0][1].curve.map(r=>r[0].slice(2,7)), BK.filter(([k,b])=>b.days>700).slice(0,4).map(([k,b])=>({name:theme(k)?.label||k, values:(()=>{ const m=new Map(b.curve.map(r=>[r[0].slice(2,7),r[1]])); return BK.filter(([k2,b2])=>b2.days>700)[0][1].curve.map(r=>m.get(r[0].slice(2,7))??null); })()})), {fmt:0, w:620}), "Source: NSE filings and prices; PRISM analysis"):""}
+        ${ck.length>1?`<h3 class="h3s">Theme baskets move as one trade (monthly correlation, overlapping months)</h3>${table(["",...ck.map(([k])=>theme(k)?.label||k)], ck.map(([a,i])=>[esc(theme(a)?.label||a), ...ck.map(([b,j])=>i===j?"–":X.corr.m[i][j]==null?"–":nf(X.corr.m[i][j],2))]), ck.map((_,i)=>i+1))}<p class="ex-src">Average cross-theme correlation ${nf(crossCorr.reduce((a,b)=>a+b,0)/Math.max(1,crossCorr.length),2)}. The co-mover lists are dominated by state-owned capex names (IRFC, NBCC, RailTel, HUDCO): rail, roads, solar and metro trade as one government-capex factor, so holding several themes adds less diversification than the labels suggest.</p>`:""}</div></div>`)}
+    ${sec("Method and limits", `<ul class="findings"><li>Themes are keyword classes on filing summaries; summaries before about 2023 are often generic ("Bagging/Receiving of orders"), so early years undercount and only ${X.n_classified.toLocaleString("en-IN")} of ${X.n_orders.toLocaleString("en-IN")} order filings carry a theme.</li><li>Order values are taken only when written in rupees; foreign-currency orders are left blank, not converted.</li><li>Listed-parent links in the auction tables: Jio is a subsidiary of Reliance Industries (via Jio Platforms); the PIB release does not name Adani Data Networks' parent, so none is shown.</li><li>CEA changed its report format: older reports combine lignite with coal and give renewables as one RES total; solar and wind are shown separately only in newer reports. Two months are left out rather than patched: 2017-11 (the file CEA serves is not a readable PDF) and 2026-08 (fields could not be read completely). Every kept month passes a parts-sum-to-total check within 0.5%.</li><li>Co-movers and correlations are statistical, not evidence of business links. Returns are gross of costs, taxes and impact.</li></ul>`)}`;
+  if (location.hash.startsWith("#exp-")) setTimeout(()=>document.getElementById("expdetail")?.scrollIntoView(), 50);
+})(); }
 /* ================= OIL & SHIPPING: India's crude supply chain and what moves oil stocks ================= */
 let OILD = null;
 function chainDiagram(cols, links, {w=1160, h=420}={}){
@@ -1679,7 +1748,7 @@ async function alt2Block(container){
 }
 
 /* ---------------- router ---------------- */
-const VIEWS = {home:viewHome, research:viewResearch, markets:viewMarkets, derivs:viewDerivs, funds:viewFunds, sectors:viewSectors, macro:viewMacro, states:viewStates, monsoon:viewMonsoon, alt:viewAlt, warehouse:viewWarehouse, models:viewModels, fabmap:viewFab, sat:viewSat, events:viewEvents, fund:viewFund, quant:viewQuant, prox:viewProx, oil:viewOil, corr:viewCorr, data:viewData, method:viewMethod};
+const VIEWS = {home:viewHome, research:viewResearch, markets:viewMarkets, derivs:viewDerivs, funds:viewFunds, sectors:viewSectors, macro:viewMacro, states:viewStates, monsoon:viewMonsoon, alt:viewAlt, warehouse:viewWarehouse, models:viewModels, fabmap:viewFab, sat:viewSat, events:viewEvents, fund:viewFund, quant:viewQuant, prox:viewProx, oil:viewOil, corr:viewCorr, exp:viewExp, data:viewData, method:viewMethod};
 function go(h){ location.hash = h; }
 function route(){
   const h = location.hash.slice(1) || "home";
@@ -1688,6 +1757,7 @@ function route(){
   else if (h.startsWith("model-")) { v="model"; arg=h.slice(6); }
   else if (h.startsWith("asset-")) { v="asset"; arg=h.slice(6); }
   else if (h.startsWith("stock-")) { v="stock"; arg=h.slice(6); }
+  else if (h.startsWith("exp-")) v="exp";
   else if (!VIEWS[h]) v = "home";
   document.querySelectorAll(".view").forEach(s=>s.hidden = s.id !== "v-"+v);
   const nav = {note:"research", model:"models", asset:"data", stock:"markets"}[v] || v;

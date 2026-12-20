@@ -1,0 +1,1123 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Status of 5G Rollout" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=2202384" /><meta property="og:description" content="The Minister of State for Communications and Rural development Dr. Pemmasani Chandra Sekhar, replying to a question in the Rajya Sabha today, said that 5G services have been rolled out in all States/ " /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="zx7khdqxh5kkc2zic64q-f-057ba8b56-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":48,"ak.ipv":4,"ak.proto":"h2","ak.rid":"2234c226","ak.r":43830,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":60456,"ak.gh":"23.63.84.157","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1797789625","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==/i8+8gY+dZ5+f/6K+ZhjNHvUMbRS6E/tX7Kt+yQsvQRXRIloe0HfpOju/3pi1hfXd7EhIX5SkaAShRXrBai/NuAVWimhawgXrZKnH4UMjBWDwtvTeuT/XrT9Q76d2Q8FWfUHTR6fxjDHdEKZzW8jl6CprEX5tNIZ/mrbxdFEmNfVqreUKg465mPJmqx+b9MQrPN4YFDxrA2/5ucJ6Vpi7ANUIPWwaIvndC5F7PScGBTKFUhJJx27IDFngyQVBvCQZXltwuDPNuTj9ubtQGvNz8uzJIjBFX7kst/sW4HynBX9zJ4Wr0+v2Z/o9ob/sQjCC7sYj2HiFksa5xcA2RGi5tTHI7iK+GmsleazWLVMEvIdUquCAfSA8koVIZhKcSkHyrpdBlnV/mj9qFTFSZJNZy12fV8oQAxb9Mp/w202gwM=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=2202384&amp;reg=3&amp;lang=1" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639319728540000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="TTlOxdZKXSJ7ltczilAR0eGxT9n+jsUoPe/DRRB3hmWho3SicTY2c2uvld2W+XauP4odwbNQBe0RtuZ0JgkmFWQmXuA+2Gu8jjPylyd/rodndeW8Dkm/qlUMwC3+PBsinw698Hwq98IRAWIQMLVArLhQZfnoiZ80MMQK0LVlgL7eI8GuUlWEEMoyYBLFkU6EKOgVFZzo7331chrANasZ+e/BDF0JJGzgf9Y8LLqvWWP6EGUg34QbWXyaA5/leCEw4jwaXFoqQcNAXIgknp13VJPFZMc=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="2202384" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Ministry of Communications
+                </div>
+                <div id="lg_g"><div class='log_oo'>  <img src='https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9768_20260902_10000501.png' alt='azadi ka amrit mahotsav' /> </div></div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Status of 5G Rollout
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle"></span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              11 DEC 2025 4:53PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Minister of State for Communications and Rural development Dr. Pemmasani Chandra Sekhar, replying to a question in the Rajya Sabha today, said that 5G services have been rolled out in all States/ UTs across the country and presently it is available in 99.9% of the districts in the country. As on 31.10.2025, Telecom Service Providers (TSPs) have installed 5.08 Lakhs 5G Base Transceiver Stations (BTSs) across rural and urban area of the country.</span></span></p>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; To reduce call drops and improve internet connectivity in underserved areas, Government has taken several initiatives which, <em>inter-alia</em>, include the following:</span></span></p>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<ol style="list-style-type:lower-roman">
+	<li style="text-align: justify;"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">BharatNet project for providing broadband connectivity in Gram Panchayats (GPs) and villages.</span></span></li>
+	<li style="text-align: justify;"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Scheme for providing mobile services in Left Wing Extremism (LWE) affected areas and in Aspirational Districts.</span></span></li>
+	<li style="text-align: justify;"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">4G Saturation scheme to provide 4G mobile coverage in all uncovered villages.</span></span></li>
+	<li style="text-align: justify;"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Launch of GatiShakti Sanchar portal and RoW(Right of Way) Rules to streamline RoW permissions and clearance of installation of telecom infrastructure.</span></span></li>
+	<li style="text-align: justify;"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Time-bound permission for use of street furniture for installation of small cells and telecommunication line.</span></span></li>
+</ol>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">It is to mention that more than 31 Lakhs Base Transceiver Stations (BTSs) have been installed across the country. These telecom infrastructure are being deployed by private TSPs as well as State-led service providers. Further, telecom infrastructure are being shared by private and State-led service providers based on techno-commercial feasibility.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">*****</span></span></p>
+
+<p style="text-align:justify"><strong><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">MI/ARJ</span></span></strong></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 2202384)</span>
+                <span id="lblViews">Visitor Counter : 1855</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2202744' target="_blank">
+                            Urdu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2203414' target="_blank">
+                            हिन्दी </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2202603' target="_blank">
+                            Tamil </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2202781' target="_blank">
+                            Telugu </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2202384"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2202384"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2202384"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2202384"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2202384"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Ministry of Communications
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Status of 5G Rollout
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          11 DEC 2025 4:53PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Minister of State for Communications and Rural development Dr. Pemmasani Chandra Sekhar, replying to a question in the Rajya Sabha today, said that 5G services have been rolled out in all States/ UTs across the country and presently it is available in 99.9% of the districts in the country. As on 31.10.2025, Telecom Service Providers (TSPs) have installed 5.08 Lakhs 5G Base Transceiver Stations (BTSs) across rural and urban area of the country.</span></span></p>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; To reduce call drops and improve internet connectivity in underserved areas, Government has taken several initiatives which, <em>inter-alia</em>, include the following:</span></span></p>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<ol style="list-style-type:lower-roman">
+	<li style="text-align: justify;"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">BharatNet project for providing broadband connectivity in Gram Panchayats (GPs) and villages.</span></span></li>
+	<li style="text-align: justify;"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Scheme for providing mobile services in Left Wing Extremism (LWE) affected areas and in Aspirational Districts.</span></span></li>
+	<li style="text-align: justify;"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">4G Saturation scheme to provide 4G mobile coverage in all uncovered villages.</span></span></li>
+	<li style="text-align: justify;"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Launch of GatiShakti Sanchar portal and RoW(Right of Way) Rules to streamline RoW permissions and clearance of installation of telecom infrastructure.</span></span></li>
+	<li style="text-align: justify;"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Time-bound permission for use of street furniture for installation of small cells and telecommunication line.</span></span></li>
+</ol>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">It is to mention that more than 31 Lakhs Base Transceiver Stations (BTSs) have been installed across the country. These telecom infrastructure are being deployed by private TSPs as well as State-led service providers. Further, telecom infrastructure are being shared by private and State-led service providers based on techno-commercial feasibility.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">*****</span></span></p>
+
+<p style="text-align:justify"><strong><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">MI/ARJ</span></span></strong></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 2202384)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2202384' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2202384&text=Status of 5G Rollout' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2202384' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Status of 5G Rollout&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2202384&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2202384&title=Status of 5G Rollout&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2202384' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2202384&text=Status of 5G Rollout' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2202384' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Status of 5G Rollout&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2202384&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2202384&title=Status of 5G Rollout&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Status of 5G Rollout" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Minister of State for Communications and Rural development Dr. Pemmasani Chandra Sekhar, replying to a question in the Rajya Sabha today, said that 5G services have been rolled out in all States/ UTs across the country and presently it is available in 99.9% of the districts in the country. As on 31.10.2025, Telecom Service Providers (TSPs) have installed 5.08 Lakhs 5G Base Transceiver Stations (BTSs) across rural and urban area of the country.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; To reduce call drops and improve internet connectivity in underserved areas, Government has taken several initiatives which, &lt;em>inter-alia&lt;/em>, include the following:&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+
+	&lt;li style=&quot;text-align: justify;&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>BharatNet project for providing broadband connectivity in Gram Panchayats (GPs) and villages.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align: justify;&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Scheme for providing mobile services in Left Wing Extremism (LWE) affected areas and in Aspirational Districts.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align: justify;&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>4G Saturation scheme to provide 4G mobile coverage in all uncovered villages.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align: justify;&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Launch of GatiShakti Sanchar portal and RoW(Right of Way) Rules to streamline RoW permissions and clearance of installation of telecom infrastructure.&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align: justify;&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Time-bound permission for use of street furniture for installation of small cells and telecommunication line.&lt;/span>&lt;/span>&lt;/li>
+
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>It is to mention that more than 31 Lakhs Base Transceiver Stations (BTSs) have been installed across the country. These telecom infrastructure are being deployed by private TSPs as well as State-led service providers. Further, telecom infrastructure are being shared by private and State-led service providers based on techno-commercial feasibility.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>*****&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;strong>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>MI/ARJ&lt;/span>&lt;/span>&lt;/strong>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+<input type="hidden" name="__ncforminfo" value="IrV3MpLo7EwvxH_9QtgH6ujw6pOYoZEl9cKMoFrBLQuiDAue_BhoAnU55m-Vogve-gY0LGHHLjO74N-Mp8c6JYKM8BOACgIu"/></form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>

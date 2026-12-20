@@ -338,6 +338,8 @@ SOURCES = {
     "wiki_map": ("Company → Wikipedia article map verified via Wikidata identifiers + name check", "https://query.wikidata.org/"),
     "wiki_views": ("Daily Wikipedia page views for mapped companies", "https://wikimedia.org/api/rest_v1/"),
     "app_charts": ("Apple App Store India charts by genre (top free, top grossing)", "https://itunes.apple.com/in/rss/"),
+    "expansion_orders": ("NSE order-win filings 2019+, tagged to build-out themes (5G, fibre, power, rail, roads, defence...) with stated rupee value and % of market cap", "https://www.nseindia.com/companies-listing/corporate-filings-announcements"),
+    "cea_capacity_monthly": ("CEA all-India installed power capacity by source, monthly reports from 2014-03 (MW)", "https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10014&title=Installed%20Capacity&lang=en"),
 }
 
 

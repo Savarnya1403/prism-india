@@ -1483,7 +1483,90 @@ def proxies_note():
     return rep
 
 
-REPORTS = [r for r in [corr_note(), oil_note(), pead_note(), quant_tests_note(), proxies_note(), fundamentals_note(), events_note(), sat_note(), semis_chain_note(), longrun_note(), derivs_note(), monsoon_note(), cpi_items_note(), states_note(), markets_note(), funds_note(), autos_note(), grid_note(), trade_note(), alt_note(), semis(), power(), prices(), digital(), macro(), health()] if r]
+# =============================================================== Expansion themes
+def exp_note():
+    fp = os.path.join(ROOT, "site", "db", "expansion.json")
+    if not os.path.exists(fp):
+        return None
+    exn[0] = 0
+    E = json.load(open(fp)); TH = E["themes"]; F = E["telecom"]["facts"]; C = E["capacity"]; ES = E["events"]; B = E["baskets"]
+    cl, c0 = C[-1], C[0]
+    cy = next((c for c in C if c["month"] == str(int(cl["month"][:4]) - 1) + cl["month"][4:]), None)
+    fy = [c for c in C if c["month"].endswith("-03")]
+    fyadd = [(f"FY{b['month'][2:4]}", (b["res"] - a["res"]) / 1000) for a, b in zip(fy, fy[1:])]
+    allv = next(e for e in ES if e["theme"] == "all"); big = next(e for e in ES if e["label"].startswith("Order >= 5%"))
+    bts = F["bts"]; st = F["bts_states"]
+    rep = dict(slug="india-expansion-themes", short_title="Expansion themes", section="Quant",
+               title="India's build-out: who wins the orders and how stocks react",
+               dek=f"{len(TH)} expansion themes from 5G and 6G to power, rail and defence: official roll-out data joined to {E['n_orders']:,} NSE order filings.",
+               tags=["Quant", "Infrastructure", "Telecom", "Power"], date=TODAY, pages=[])
+    P_ = rep["pages"]
+    P_.append(dict(archetype="A1", title=rep["title"], subtitle="CEA power capacity, DoT 5G and 6G data, spectrum auctions and company order filings, tested against stock returns.",
+                   byline=f"PRISM India Research · {TODAY} · Sources: CEA, PIB (DoT), TRAI, NSE", section="Quant"))
+    gw = (cl["res"] - cy["res"]) / 1000 if cy else None
+    P_.append(dict(archetype="A2", section="Quant", title="Order headlines are priced on the day; themes trade as one bet",
+                   answer=f"Order wins lift stocks {allv['d0']:+.1f}% on the filing day with no reliable drift after; rail, road, solar and metro baskets correlate 0.5-0.7.",
+                   points=[
+                       ("Renewables lead the build-out", f"Renewable capacity reached {cl['res']/1000:.0f} GW in {cl['month']}, up {gw:.0f} GW in a year (CEA)." if gw else f"Renewable capacity reached {cl['res']/1000:.0f} GW (CEA)."),
+                       ("5G roll-out has slowed", f"5G base stations rose {bts[-1]['lakh'] - bts[0]['lakh']:.2f} lakh from {bts[0]['date']} to {bts[-1]['date']}, after 2.95 lakh in FY2024-25 alone (DoT via PIB)."),
+                       ("Big orders fade", f"Orders worth 5%+ of market cap jump {big['d0']:+.1f}% on day 0, then {big['x20']:+.1f}% over days 2-20 (t = {big['x20_t']:.1f})."),
+                       ("Nothing survives correction", f"{E['bh']['survive']} of {E['bh']['m']} tests survive Benjamini-Hochberg at 10%; treat order headlines as priced."),
+                   ], source="Source: CEA; PIB; NSE filings and prices; PRISM analysis"))
+    tt = TH[:12]
+    P_.append(dict(archetype="A13", section="Quant", exhibit_number=ex_no(), title=f"{tt[0]['label']}, {tt[1]['label'].lower()} and {tt[2]['label'].lower()} lead order filings",
+                   kicker="Order filings on NSE tagged to each expansion theme, 2019 onward",
+                   table=dict(columns=["Theme", "Filings", "Firms", "Rs crore stated", "Most active companies"],
+                              rows=[[t["label"][:26], str(t["filings"]), str(t["companies"]), f"{t['value_cr']:,.0f}" if t["value_cr"] else "-", ", ".join(c["symbol"] for c in t["top"][:4])[:44]] for t in tt],
+                              widths=[2.4, 0.9, 0.8, 1.4, 3.9], align=["left", "right", "right", "right", "left"]),
+                   footnotes=["Value sums only filings that state a rupee amount; a filing can sit in several themes."], source="Source: NSE corporate announcements; PRISM classification"))
+    P_.append(dict(archetype="A4", section="Quant", exhibit_number=ex_no(), title=f"Renewable additions reached {fyadd[-1][1]:.0f} GW in {fyadd[-1][0]}",
+                   kicker="Net renewable (RES) capacity added per financial year, March to March",
+                   exhibit=dict(type="bar-vertical", subtitle=dict(metric="Capacity added", unit="GW"), categories=[r[0] for r in fyadd],
+                                series=[dict(name="RES", values=[round(r[1], 1) for r in fyadd])], value_format="0.0", highlight=[fyadd[-1][0]]),
+                   source=f"Source: CEA monthly installed-capacity reports ({len(C)} months); RES = wind, solar, biomass, waste, small hydro"))
+    P_.append(dict(archetype="A4", section="Quant", exhibit_number=ex_no(), title=f"{st['rows'][0][0]} and {st['rows'][1][0]} host the most 5G sites",
+                   kicker=f"5G base stations by state, {st['date']}",
+                   exhibit=dict(type="bar-horizontal", subtitle=dict(metric="5G BTS", unit="count"), categories=[r[0][:24] for r in st["rows"][:12]],
+                                series=[dict(name="BTS", values=[r[1] for r in st["rows"][:12]])], value_format="#,##0", highlight=[st["rows"][0][0][:24]], label_width=170),
+                   source=f"Source: PIB release 2223772 (Rajya Sabha reply); {len(st['rows'])} states and UTs sum to {st['total']:,}"))
+    a2 = F["auction2022"]
+    P_.append(dict(archetype="A13", section="Quant", exhibit_number=ex_no(), title="Jio paid 59% of the Rs 1.5 lakh crore 5G auction",
+                   kicker="2022 and 2024 spectrum auctions by bidder (PIB)",
+                   table=dict(columns=["Auction", "Bidder", "Listed parent", "MHz", "Rs crore"],
+                              rows=[["2022", r[0], r[1] or "not stated", f"{r[2]:,.1f}", f"{r[3]:,.0f}"] for r in a2["rows"]] +
+                                   [["2024", r[0], r[1], f"{r[2]:,.1f}", f"{r[3]:,.2f}"] for r in F["auction2024"]["rows"]],
+                              widths=[0.9, 2.6, 1.8, 1.4, 1.5], align=["left", "left", "left", "right", "right"]),
+                   footnotes=["6G: Bharat 6G Vision (March 2023) targets 2030; 104 6G R&D projects worth Rs 275.88 crore approved by July 2025 (PIB)."],
+                   source="Source: PIB releases 1847279 (2 Aug 2022) and 2028885 (26 Jun 2024)"))
+    pth = allv["path"]
+    bp = dict((p[0], p[1]) for p in big["path"])
+    P_.append(dict(archetype="A5", section="Quant", exhibit_number=ex_no(), title="Big orders jump on the day, then give part back",
+                   kicker="Cumulative abnormal return vs Nifty 50 around order filings, days -5 to +20",
+                   exhibit=dict(type="line", subtitle=dict(metric="Cumulative abnormal return", unit="%"), categories=[str(p[0]) for p in pth],
+                                series=[dict(name="All orders", values=[p[1] for p in pth], color=X.BLUE), dict(name="Order 5%+ of mcap", values=[bp.get(p[0]) for p in pth])], value_format="0.0", zero=True),
+                   commentary=[f"{allv['n']:,} order wins by liquid stocks: {allv['d0']:+.2f}% on day 0, {allv['x20']:+.2f}% over days 2-20.",
+                               f"Orders worth 5%+ of market cap ({big['n']}): {big['d0']:+.2f}% on day 0, {big['x20']:+.2f}% after (t = {big['x20_t']:.1f}).",
+                               "No result survives the false-discovery correction."],
+                   source="Source: NSE filings and prices; PRISM analysis"))
+    bk = sorted([(k, v) for k, v in B.items() if v["days"] > 250], key=lambda x: -x[1]["days"])[:9]
+    lab = {t["key"]: t["label"] for t in TH}
+    P_.append(dict(archetype="A13", section="Quant", exhibit_number=ex_no(), title="Order-winner baskets show no reliable excess return",
+                   kicker=f"Each winner held {E['hold']} trading days after its filing; excess return vs Nifty 50",
+                   table=dict(columns=["Theme", "Days", "Names", "Excess % a year", "t", "Vol %"],
+                              rows=[[lab.get(k, k)[:26], str(v["days"]), f"{v['avg_names']:.1f}", f"{v['ann_excess']:+.1f}", f"{v['t']:.2f}", f"{v['vol']:.0f}"] for k, v in bk],
+                              widths=[2.8, 1, 1, 1.6, 0.9, 1], align=["left", "right", "right", "right", "right", "right"]),
+                   footnotes=["Co-movers of these baskets are state-owned capex names (IRFC, NBCC, RailTel, HUDCO): one government-capex factor."],
+                   source="Source: NSE filings and prices; PRISM analysis. Gross of costs."))
+    P_.append(dict(archetype="A14", section="Quant", title="Sources and method",
+                   items=["Orders: NSE announcements in order-win categories plus press releases and updates whose text announces an order, award or L1 position, 2019 onward; themes by keyword after removing the filer's name.",
+                          "Values: only rupee amounts (Rs, INR, rupee sign with crore, lakh, million or billion); foreign-currency amounts are not converted.",
+                          "Power: CEA monthly installed-capacity reports, 2014-03 onward; each month must sum to its stated total within 0.5%.",
+                          "Telecom: PIB releases of the Ministry of Communications for 5G BTS, state-wise BTS, auctions and 6G; TRAI for subscribers.",
+                          "Event study: abnormal return vs Nifty 50, liquid stocks (Rs 1 crore a day), drift from the close of day +1; Newey-West t-stats; Benjamini-Hochberg at 10%."]))
+    return rep
+
+
+REPORTS = [r for r in [exp_note(), corr_note(), oil_note(), pead_note(), quant_tests_note(), proxies_note(), fundamentals_note(), events_note(), sat_note(), semis_chain_note(), longrun_note(), derivs_note(), monsoon_note(), cpi_items_note(), states_note(), markets_note(), funds_note(), autos_note(), grid_note(), trade_note(), alt_note(), semis(), power(), prices(), digital(), macro(), health()] if r]
 os.makedirs(os.path.join(ROOT, "research"), exist_ok=True)
 for rep in REPORTS:
     check_titles(rep)

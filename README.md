@@ -59,6 +59,17 @@ Everything else is committed: the site and its data, the DuckDB/Parquet warehous
 source document as downloaded (`data/sources/`, ~2 GB, for audit) and build logs. The clone is about 2.7 GB.
 `./refresh.sh` fetches only what is new. Set `DATA_GOV_IN_KEY` to use your own data.gov.in key.
 
+## Expansion themes (scripts/quant/expansion.py, Expansion view)
+- 22 build-out themes (5G, 6G, fibre/BharatNet, data centres, semiconductors, solar, wind, storage, green hydrogen, transmission,
+  smart meters, nuclear, metro, rail, highways, airports, ports, defence, water, city gas, EV, buildings).
+- Company links come from each company's own NSE filing: order-win categories plus press releases/updates that announce an
+  order, award or L1 position (2019+); rupee order value and % of market cap where stated (`warehouse/expansion_orders`).
+- Official roll-out data: CEA monthly installed-capacity reports since 2014-03 (`warehouse/cea_capacity_monthly`, each month
+  checked parts = total); PIB (Ministry of Communications) for 5G BTS, state-wise BTS, the 2022 and 2024 spectrum auctions,
+  Bharat 6G Vision and 6G R&D grants, optical-fibre route-km; TRAI for operator subscribers.
+- Tests: order-win event studies by theme and by order size vs market cap, point-in-time order-winner baskets, order-flow
+  surprise vs next-month returns, co-movers, cross-theme correlations; Benjamini-Hochberg at 10%. Note: india-expansion-themes.
+
 ## Disclaimer
 All data comes from public official, exchange or institutional sources linked on each page. Not investment advice.
 
