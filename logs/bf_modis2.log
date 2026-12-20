@@ -1,0 +1,89 @@
+ndvi 2007 items 384
+ndvi 2007 0 0
+ndvi 2007 100 28799
+ndvi 2007 200 59306
+ndvi 2007 300 90552
+ndvi 2007 rows 115179
+ndvi 2008 exists
+ndvi 2009 exists
+ndvi 2010 exists
+ndvi 2011 exists
+ndvi 2012 exists
+ndvi 2013 exists
+ndvi 2014 exists
+ndvi 2015 exists
+ndvi 2016 exists
+ndvi 2017 exists
+ndvi 2018 exists
+ndvi 2019 exists
+ndvi 2020 exists
+ndvi 2021 exists
+ndvi 2022 items 333
+ndvi 2022 0 0
+ndvi 2022 100 29405
+ndvi 2022 200 60658
+ndvi 2022 300 91188
+ndvi 2022 rows 100788
+ndvi 2023 items 368
+ndvi 2023 0 0
+ndvi 2023 100 28798
+ndvi 2023 200 59307
+ndvi 2023 300 90558
+ndvi 2023 rows 110386
+ndvi 2024 items 368
+ndvi 2024 0 0
+ndvi 2024 100 28795
+ndvi 2024 200 59301
+ndvi 2024 300 90551
+ndvi 2024 rows 110384
+ndvi 2025 items 240
+ndvi 2025 0 0
+ndvi 2025 100 28741
+ndvi 2025 200 59244
+ndvi 2025 rows 71930
+ndvi 2026 items 352
+ndvi 2026 0 0
+ndvi 2026 100 28714
+ndvi 2026 200 59135
+ndvi 2026 300 90276
+ndvi 2026 rows 105258
+ndvi states written
+lst 2022 items 634
+lst 2022 0 0
+lst 2022 100 28334
+lst 2022 200 50364
+lst 2022 300 66730
+lst 2022 400 94217
+lst 2022 500 125120
+lst 2022 600 155023
+lst 2022 rows 164262
+lst 2023 items 704
+lst 2023 0 0
+lst 2023 100 27980
+lst 2023 200 57423
+lst 2023 300 81626
+read fail MOD11A2.A2023201.h24v06.061.2023215144802 Read failed. See previous exception for details.
+read fail MOD11A2.A2023193.h26v05.061.2023214105134 Read failed. See previous exception for details.
+lst 2023 400 96710
+lst 2023 500 124612
+lst 2023 600 154913
+lst 2023 700 186016
+lst 2023 rows 186647
+lst 2024 exists
+lst 2025 items 448
+lst 2025 0 0
+lst 2025 100 24189
+lst 2025 200 48270
+lst 2025 300 80358
+lst 2025 400 109519
+lst 2025 rows 123350
+lst 2026 items 665
+lst 2026 0 0
+lst 2026 100 28669
+lst 2026 200 55002
+lst 2026 300 69115
+lst 2026 400 94679
+lst 2026 500 125297
+lst 2026 600 155261
+lst 2026 rows 172850
+lst states written

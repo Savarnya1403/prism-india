@@ -1,0 +1,93 @@
+index series truncated at breaks: 67 [('Nifty PSU Bank', '2017-10-25'), ('NIFTY Smallcap 100', '2018-04-02'), ('Nifty Consumer Durables', '2020-01-27'), ('Nifty Oil & Gas', '2020-01-27'), ('Nifty Smallcap250 Momentum Quality 100', '2023-12-21'), ('NIFTY Midcap 100', '2018-04-02'), ('Nifty Midcap Select', '2021-09-15'), ('Nifty Smallcap250 Quality 50', '2023-03-16'), ('Nifty Midcap150 Momentum 50', '2022-08-17'), ('NIFTY Midcap150 Quality 50', '2020-08-10')]
+index renames mapped 39 large one-day moves: [('India VIX', datetime.date(2025, 4, 7), 65.6), ('India VIX', datetime.date(2015, 8, 24), 64.3), ('NIFTY Smallcap 100', datetime.date(2018, 4, 2), 62.3), ('NIFTY Midcap 100', datetime.date(2018, 4, 2), 49.8), ('India VIX', datetime.date(2024, 8, 5), 42.2), ('India VIX', datetime.date(2014, 5, 16), -33.9), ('India VIX', datetime.date(2016, 9, 29), 33.2), ('India VIX', datetime.date(2020, 2, 28), 30.8), ('India VIX', datetime.date(2020, 3, 12), 30.4), ('India VIX', datetime.date(2022, 2, 24), 30.3), ('India VIX', datetime.date(2019, 5, 23), -29.8), ('India VIX', datetime.date(2024, 6, 5), -29.4), ('India VIX', datetime.date(2020, 5, 4), 28.5), ('India VIX', datetime.date(2024, 6, 4), 27.7), ('India VIX', datetime.date(2026, 7, 8), 26.0)]
+panel rows 5594056
+event Order win 677 1.038 ('x5', 'x20') -0.634 -2.75 -1.067 -1.88
+event Acquisition 2284 0.166 ('x5', 'x20') 0.055 0.46 0.256 1.02
+event Credit rating (any) 3895 0.036 ('x5', 'x20') 0.009 0.09 -0.656 -2.7
+event Resignation (any) 2035 -0.352 ('x5', 'x20') -0.172 -1.15 -0.824 -2.81
+event Change in auditors 1046 -0.07 ('x5', 'x20') -0.329 -1.52 -0.693 -1.52
+skip Insolvency (CIRP) update 25
+event Dividend 3802 0.05 ('x5', 'x20') -0.524 -3.72 -0.373 -1.28
+event Investor presentation 10603 0.063 ('x5', 'x20') -0.188 -1.84 -0.209 -1.03
+event Analyst / investor meet 20159 0.077 ('x5', 'x20') 0.069 0.98 0.016 0.11
+event Allotment of securities 2638 0.091 ('x5', 'x20') -0.079 -0.64 -0.341 -1.33
+event Takeover-code disclosure 4297 0.123 ('x5', 'x20') -0.137 -0.8 -0.234 -0.57
+event Change in management 2861 -0.102 ('x5', 'x20') -0.103 -0.82 -0.318 -1.14
+event Regulatory action / order 753 -0.316 ('x5', 'x20') -0.039 -0.18 -0.284 -0.61
+event Exchange clarification sought 604 -0.043 ('x5', 'x20') 0.177 0.58 0.33 0.55
+event Press release 13292 0.287 ('x5', 'x20') -0.278 -3.52 -0.487 -2.96
+event ESOP grant 4199 -0.031 ('x5', 'x20') -0.001 -0.02 0.119 0.58
+event CFO resignation 439 -0.739 ('x5', 'x20') -0.204 -0.76 -0.744 -1.45
+event Auditor resignation 31 -0.459 ('x5', 'x20') -0.494 -0.59 -0.935 -0.38
+skip Credit rating upgrade 9
+skip Credit rating downgrade 7
+event Buyback start (first filing) 357 0.501 ('x5', 'x20') -0.378 -1.46 -0.894 -1.61
+event Bonus issue 58 0.634 ('x5', 'x20') -0.779 -0.7 -3.53 -1.62
+event Stock split 126 0.66 ('x5', 'x20') -1.666 -1.92 -1.627 -1.22
+event Fund raise (QIP / preferential) 597 0.306 ('x5', 'x20') -0.197 -0.74 0.26 0.46
+event Share pledge / encumbrance 233 -0.043 ('x5', 'x20') -0.701 -1.35 -3.228 -2.58
+event GST / tax demand order 293 -0.024 ('x5', 'x20') -0.01 -0.04 0.003 0.0
+event Default / delay in payment 40 -1.2 ('x5', 'x20') -0.105 -0.1 -7.083 -1.88
+event Upper circuit hit 3848 9.56 ('d5', 'd20') 0.506 2.13 -0.134 -0.35
+event Lower circuit hit 2752 -6.455 ('d5', 'd20') -3.409 -9.34 -4.672 -7.53
+event 52-week-high breakout 13881 4.973 ('d5', 'd20') 0.397 4.4 0.48 3.04
+event Volume shock, price up (>5x value, >+3%) 15532 7.945 ('d5', 'd20') -0.191 -1.97 -0.548 -3.28
+event Volume shock, price down (>5x value, <-3%) 3349 -8.006 ('d5', 'd20') -1.63 -10.3 -2.26 -8.25
+event Delivery spike, price up 3856 1.531 ('d5', 'd20') 0.478 3.59 0.29 1.36
+event Delivery spike, price down 4283 -1.781 ('d5', 'd20') 0.185 1.72 0.266 1.39
+event Wikipedia attention spike (>4x 60-day average) 327 0.512 ('x5', 'x20') -0.407 -0.89 -0.068 -0.09
+event Long buildup (price up >1%, futures OI up >5%) 11129 2.997 ('d5', 'd20') -0.281 -4.24 -0.456 -3.57
+event Short buildup (price down >1%, OI up >5%) 12349 -2.994 ('d5', 'd20') -0.302 -5.07 -0.687 -6.19
+event Short covering (price up >1%, OI down >5%) 9556 2.651 ('d5', 'd20') -0.058 -0.8 -0.495 -3.55
+event Long unwinding (price down >1%, OI down >5%) 7171 -2.418 ('d5', 'd20') -0.076 -0.82 -0.249 -1.47
+event Enters F&O ban (95% of market-wide limit) 47 -0.578 ('d5', 'd20') 0.582 0.62 0.706 0.56
+event 52-week-low breakdown 5381 -4.056 ('d5', 'd20') -1.149 -6.68 -2.418 -7.9
+event Second consecutive upper circuit 1592 5.546 ('d5', 'd20') 0.227 0.63 -0.888 -1.43
+event Second consecutive lower circuit 1241 -5.013 ('d5', 'd20') -4.016 -8.17 -6.757 -7.47
+pead {'events': 10972, 'quarters': 28, 'first': '2019Q1', 'last': '2026Q3', 'reaction': [np.float64(-8.67), np.float64(-3.37), np.float64(-0.88), np.float64(1.76), np.float64(7.94)], 'd20': [np.float64(-0.96), np.float64(-0.59), np.float64(0.11), np.float64(0.44), np.float64(1.37)], 'd60': [np.float64(-1.25), np.float64(-0.19), np.float64(0.29), np.float64(0.61), np.float64(1.97)], 'sp20': 2.33, 'sp20_t': 6.17, 'sp60': 3.22, 'sp60_t': 4.29}
+factor Momentum 12-1 0.0445 3.84 18.44 1.1
+factor Short-term reversal -0.0003 -0.03 -6.99 -0.42
+factor Low volatility 0.0607 4.55 4.2 0.31
+factor Size (small minus big) -0.0654 -2.19 -4.84 -0.15
+factor 52-week-high proximity 0.0551 4.03 13.35 0.72
+factor Delivery share (3m) 0.0524 4.75 5.5 0.43
+factor Delivery share change 0.034 5.45 6.19 0.69
+factor Turnover (liquidity) 0.0594 2.44 0.81 0.14
+factor Net circuit hits -0.0027 -0.75 -0.2 0.0
+factor Announcement intensity 0.0085 1.92 0.18 0.06
+factor Medium-term momentum 3m 0.019 1.82 13.12 0.81
+model {'months': 165, 'first': '2013-04', 'last': '2026-12', 'cost': 0.005, 'signals': ['Momentum 12-1', 'Low volatility', '52-week-high proximity', 'Delivery share (3m)', 'Delivery share change', 'Announcement intensity', 'Medium-term momentum 3m'], 'signals_all': ['Momentum 12-1', 'Short-term reversal', 'Low volatility', '52-week-high proximity', 'Delivery share (3m)', 'Delivery share change', 'Net circuit hits', 'Announcement intensity', 'Medium-term momentum 3m'], 'top_ann': np.float64(25.3), 'uni_ann': np.float64(15.3), 'bot_ann': np.float64(-3.7), 'ex_m': 0.62, 'ex_t': 2.64, 'ls_m': 1.9, 'ls_t': 3.73, 'net_m': 0.37, 'net_t': 1.58, 'ex_sharpe': 0.72, 'ls_sharpe': 1.01, 'ex_dd': -17.6, 'top_dd': -25.6, 'uni_dd': -53.9, 'turnover': 50.0, 'hit': 59.0, 'formation': '2026-12'}
+timing India VIX level 96.9 4.31 5.23
+timing India VIX 5-day change -6.0 -0.27 0.05
+timing Nifty past 20-day return -21.2 -0.74 -1.52
+timing Nifty past 5-day return 2.1 0.1 -0.73
+timing FII index-futures long share 41.3 0.98 -22.64
+timing FII index-futures long share, 5-day change 20.3 1.23 0.15
+timing Retail (client) index-futures long share -66.8 -1.45 -43.78
+timing Retail (client) index-futures long share, 5-day change -24.1 -1.21 0.19
+timing Proprietary index-futures long share 2.2 0.07 -2.19
+timing Proprietary index-futures long share, 5-day change -22.8 -1.61 0.44
+timing FII index-futures net buying, 5-day sum 26.3 1.53 -0.51
+timing Nifty put-call OI ratio 8.5 0.43 -0.82
+timing Advancers share (liquid stocks) 15.2 1.45 0.03
+timing Advancers share, 10-day mean 16.0 0.71 -0.39
+timing New 52-week highs (count) -11.9 -0.63 -0.7
+timing Share of stocks above 200-day average -22.6 -0.85 -0.74
+timing Market delivery share 5.1 0.18 -1.91
+timing Net circuit hits (upper minus lower) 25.0 0.81 -1.22
+timing Implied minus trailing realised vol (VIX - RV20) 0.1 0.01 -0.59
+timing Protests + strikes + blockades, 20-day mean -86.7 -1.01 -19.7
+timing News tone (GDELT India) -21.8 -0.49 -0.16
+timing Hormuz transits, 30-day mean 29.9 0.69 -12.13
+macro {'name': 'OECD India CLI, 3-month change', 'n': 179, 'first': '2011-12', 'last': '2026-10', 'b': -0.27, 't': -0.89, 'r2': 0.3, 'rho': 0.076}
+macro {'name': 'OECD US CLI, 3-month change', 'n': 179, 'first': '2011-12', 'last': '2026-10', 'b': -0.26, 't': -0.69, 'r2': 0.3, 'rho': -0.008}
+macro {'name': 'FAO food price index, YoY %', 'n': 179, 'first': '2011-12', 'last': '2026-10', 'b': 0.07, 't': 0.26, 'r2': 0.0, 'rho': 0.012}
+macro {'name': 'Brent crude, YoY %', 'n': 179, 'first': '2011-12', 'last': '2026-10', 'b': 0.07, 't': 0.26, 'r2': 0.0, 'rho': -0.022}
+overnight {'first': '2012-02-21', 'days': 3644, 'overnight': 22.26, 'overnight_t': 18.04, 'overnight_ann': 56.1, 'intraday': -19.55, 'intraday_t': -10.58, 'intraday_ann': -49.3, 'overnight_big': 16.32, 'overnight_big_t': 13.42, 'overnight_big_ann': 41.1, 'intraday_big': -14.28, 'intraday_big_t': -8.41, 'intraday_big_ann': -36.0}
+vrp {'first': '2014-05-14', 'days': 3077, 'mean_gap': 2.36, 't': 5.25, 'pos_share': 79.4, 'mean_vix': 16.46, 'mean_rv': 14.1, 'by_vix': [[11.6, 2.04, 82.0], [13.5, 0.93, 71.0], [15.2, 2.3, 81.0], [17.5, 2.2, 80.0], [24.5, 4.34, 82.0]], 'latest': ['2026-12-18', 13.39, 15.33]}
+sectors {'Sector momentum 12-1': {'months': 165, 'first': '2013-04', 'spread': 0.4, 't': 0.96, 'ic': 0.016, 'ic_t': 0.39, 'ann': np.float64(2.8), 'hit': 53.0}, 'Sector momentum 6-1': {'months': 171, 'first': '2012-10', 'spread': 0.52, 't': 1.51, 'ic': 0.011, 'ic_t': 0.31, 'ann': np.float64(4.8), 'hit': 56.0}, 'Sector 1-month reversal': {'months': 176, 'first': '2012-05', 'spread': -0.06, 't': -0.13, 'ic': -0.01, 'ic_t': -0.26, 'ann': np.float64(-2.4), 'hit': 51.0}}
+leadlag [{'index': 'Nifty Smallcap 250', 'first': '2016-04-04', 'n': 2642, 'slope': 0.115, 't': 3.56, 'rev_slope': -0.028, 'rev_t': -1.16, 'ac_small': 0.132, 'ac_nifty': -0.042}, {'index': 'NIFTY Smallcap 100', 'first': '2015-11-10', 'n': 2246, 'slope': 0.107, 't': 3.51, 'rev_slope': -0.016, 'rev_t': -0.88, 'ac_small': 0.096, 'ac_nifty': -0.036}, {'index': 'NIFTY Midcap 100', 'first': '2015-11-10', 'n': 2246, 'slope': 0.031, 't': 1.05, 'rev_slope': -0.018, 'rev_t': -0.73, 'ac_small': 0.034, 'ac_nifty': -0.036}, {'index': 'Nifty Midcap 150', 'first': '2016-04-04', 'n': 2642, 'slope': 0.045, 't': 1.26, 'rev_slope': -0.025, 'rev_t': -0.81, 'ac_small': 0.057, 'ac_nifty': -0.042}]
+monsoon {'lpa': 858.9, 'lpa_years': 50, 'tests': [{'index': 'Nifty 50', 'n': 14, 'first': 2012, 'rho': 0.354, 't': 1.31, 'points': [[2012, -2.6, 12.3], [2013, 8.7, 15.2], [2014, -10.0, 4.1], [2015, -10.7, -0.3], [2016, 0.7, -6.8], [2017, -0.8, 6.2], [2018, -6.6, -7.0], [2019, 12.8, 10.4], [2020, 12.5, 22.8], [2021, 1.6, 1.3], [2022, 8.1, 1.9], [2023, -5.0, 12.9], [2024, 10.8, -6.3], [2025, 8.0, 7.0]]}, {'index': 'Nifty FMCG', 'n': 14, 'first': 2012, 'rho': -0.837, 't': -5.31, 'points': [[2012, -2.6, -0.9], [2013, 8.7, -9.3], [2014, -10.0, 0.1], [2015, -10.7, 0.7], [2016, 0.7, -1.5], [2017, -0.8, -2.1], [2018, -6.6, -0.3], [2019, 12.8, -6.7], [2020, 12.5, -9.0], [2021, 1.6, -6.1], [2022, 8.1, -1.1], [2023, -5.0, -1.2], [2024, 10.8, -3.9], [2025, 8.0, -7.6]]}, {'index': 'Nifty Auto', 'n': 14, 'first': 2012, 'rho': 0.02, 't': 0.07, 'points': [[2012, -2.6, 10.6], [2013, 8.7, 5.6], [2014, -10.0, 3.5], [2015, -10.7, 4.2], [2016, 0.7, -0.9], [2017, -0.8, 6.6], [2018, -6.6, -9.8], [2019, 12.8, 6.6], [2020, 12.5, -4.5], [2021, 1.6, 7.6], [2022, 8.1, -6.4], [2023, -5.0, 5.3], [2024, 10.8, -6.9], [2025, 8.0, 5.6]]}, {'index': 'Nifty India Consumption', 'n': 14, 'first': 2012, 'rho': -0.64, 't': -2.88, 'points': [[2012, -2.6, 8.1], [2013, 8.7, -3.1], [2014, -10.0, 2.7], [2015, -10.7, 5.6], [2016, 0.7, -4.6], [2017, -0.8, 6.5], [2018, -6.6, -0.3], [2019, 12.8, -3.9], [2020, 12.5, -4.7], [2021, 1.6, 0.8], [2022, 8.1, -6.8], [2023, -5.0, 2.3], [2024, 10.8, 0.4], [2025, 8.0, -4.7]]}, {'index': 'Nifty Metal', 'n': 14, 'first': 2012, 'rho': 0.556, 't': 2.32, 'points': [[2012, -2.6, 1.1], [2013, 8.7, 11.7], [2014, -10.0, -17.0], [2015, -10.7, -0.0], [2016, 0.7, 10.9], [2017, -0.8, 6.8], [2018, -6.6, -6.9], [2019, 12.8, 10.8], [2020, 12.5, 9.5], [2021, 1.6, -4.6], [2022, 8.1, 11.1], [2023, -5.0, 6.1], [2024, 10.8, -1.8], [2025, 8.0, 14.0]]}, {'index': 'Nifty Realty', 'n': 14, 'first': 2012, 'rho': -0.015, 't': -0.05, 'points': [[2012, -2.6, 25.9], [2013, 8.7, 7.1], [2014, -10.0, -11.5], [2015, -10.7, 7.3], [2016, 0.7, -13.7], [2017, -0.8, 16.5], [2018, -6.6, -9.4], [2019, 12.8, 1.2], [2020, 12.5, 14.8], [2021, 1.6, 23.6], [2022, 8.1, -8.6], [2023, -5.0, 24.2], [2024, 10.8, 6.6], [2025, 8.0, -5.7]]}, {'index': 'Nifty Bank', 'n': 14, 'first': 2012, 'rho': 0.191, 't': 0.67, 'points': [[2012, -2.6, 11.2], [2013, 8.7, 9.2], [2014, -10.0, 14.3], [2015, -10.7, -1.0], [2016, 0.7, -1.4], [2017, -0.8, -1.1], [2018, -6.6, 4.1], [2019, 12.8, 6.2], [2020, 12.5, 7.2], [2021, 1.6, -3.8], [2022, 8.1, 6.6], [2023, -5.0, -2.7], [2024, 10.8, 5.7], [2025, 8.0, 3.8]]}]}
+funds {'months': 143, 'first': '2014-01', 'last': '2025-11', 'funds': 457, 'rho': 0.061, 't': 1.43, 'stay_top': 29.3, 'by_cat': [['Small Cap Fund', 0.215, 143], ['Mid Cap Fund', 0.163, 143], ['Flexi Cap Fund', 0.153, 143], ['Large & Mid Cap Fund', 0.122, 143], ['Thematic Fund', 0.08, 143], ['Focused Fund', 0.048, 143], ['Large Cap Fund', 0.037, 143], ['ELSS', 0.035, 143], ['ELSS- Tax Saver Fund', 0.035, 143], ['Multi Cap Fund', 0.007, 43], ['Value Fund', -0.0, 143], ['Sectoral/ Thematic', -0.035, 143], ['Sectoral Fund', -0.337, 25]]}
+us_overnight [{'name': 'US VIX daily change', 'target': 'gap', 'n': 3567, 'b_bp': -24.0, 't': -14.36, 'r2': 15.2, 'rho': -0.431}, {'name': 'US VIX daily change', 'target': 'day', 'n': 3567, 'b_bp': -21.2, 't': -8.92, 'r2': 4.4, 'rho': -0.225}, {'name': 'US OVX daily change', 'target': 'gap', 'n': 3530, 'b_bp': -13.5, 't': -7.07, 'r2': 4.8, 'rho': -0.207}, {'name': 'US OVX daily change', 'target': 'day', 'n': 3530, 'b_bp': -13.2, 't': -5.08, 'r2': 1.7, 'rho': -0.121}, {'name': 'US VXEEM daily change', 'target': 'gap', 'n': 3529, 'b_bp': -16.7, 't': -6.89, 'r2': 7.3, 'rho': -0.333}, {'name': 'US VXEEM daily change', 'target': 'day', 'n': 3529, 'b_bp': -16.9, 't': -6.2, 'r2': 2.8, 'rho': -0.199}, {'name': 'US GVZ daily change', 'target': 'gap', 'n': 3530, 'b_bp': -10.5, 't': -6.56, 'r2': 2.9, 'rho': -0.167}, {'name': 'US GVZ daily change', 'target': 'day', 'n': 3530, 'b_bp': -11.2, 't': -4.5, 'r2': 1.2, 'rho': -0.109}, {'name': 'US 10-year yield change (bp)', 'target': 'gap', 'n': 3507, 'b_bp': 0.1, 't': 0.03, 'r2': 0.0, 'rho': 0.017}, {'name': 'US 10-year yield change (bp)', 'target': 'day', 'n': 3507, 'b_bp': -2.6, 't': -1.03, 'r2': 0.1, 'rho': -0.033}, {'name': 'USD/INR change (ECB cross)', 'target': 'gap', 'n': 3606, 'b_bp': -4.7, 't': -3.92, 'r2': 0.6, 'rho': -0.081}, {'name': 'USD/INR change (ECB cross)', 'target': 'day', 'n': 3606, 'b_bp': -2.9, 't': -1.51, 'r2': 0.1, 'rho': -0.06}]
+tests 504 survive BH 94

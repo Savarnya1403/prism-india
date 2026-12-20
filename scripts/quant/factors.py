@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Equity factor models on NSE bhavcopy data (warehouse/nse_equity), 2016 onward.
 
-Universe each month-end: EQ-series stocks in the top 500 by average daily traded value over the prior three months,
+Universe each month-end: EQ-series company shares (INE ISINs; ETFs and fund units excluded) in the top 500 by average daily traded value over the prior three months,
 price >= Rs 10. Prices are backward-adjusted for the splits/bonuses in warehouse/nse_ca_inferred. Because the universe is
 rebuilt from each month's actual bhavcopy, delisted stocks are included while they traded (no survivorship bias); a stock
 that stops trading drops out with its last available month.
@@ -21,8 +21,8 @@ con.execute("set threads=8")
 
 
 def build_panel():
-    con.execute(f"""create or replace temp table px as select date, symbol, close, value from read_parquet('{WH}/nse_equity/*.parquet')
-                    where series='EQ' and close > 0""")
+    con.execute(f"""create or replace temp table px as select date, symbol, close, value from read_parquet('{WH}/nse_equity/*.parquet', union_by_name=true)
+                    where series='EQ' and close > 0 and isin like 'INE%'""")   # company equity only; ETFs / fund units (INF ISINs) excluded
     con.execute(f"create or replace temp table ca as select symbol, date, ratio from read_parquet('{WH}/nse_ca_inferred/*.parquet')")
     # backward adjustment factor: product of ratios of events after each date
     con.execute("""create or replace temp table adj as

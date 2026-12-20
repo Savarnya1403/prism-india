@@ -19,7 +19,7 @@ def fetch(url, path, pause=0.3, timeout=120, min_bytes=50):
         r = subprocess.run(["curl", "-sS", "-L", "-m", str(timeout), "-A", UA, "-o", tmp, "-w", "%{http_code}", url], capture_output=True, text=True)
         time.sleep(pause)
         code = r.stdout.strip()
-        if code == "200" and os.path.exists(tmp) and os.path.getsize(tmp) >= min_bytes:
+        if r.returncode == 0 and code == "200" and os.path.exists(tmp) and os.path.getsize(tmp) >= min_bytes:   # returncode != 0: timed out / cut off mid-transfer
             os.replace(tmp, path)
             return path
         if code in ("404", "403"):

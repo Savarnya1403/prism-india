@@ -1,0 +1,16 @@
+portwatch objectids {'a': 1, 'b': 6010042, 'n': 6010042}
+portwatch pages 500 / 6011
+portwatch pages 1000 / 6011
+portwatch pages 1500 / 6011
+portwatch pages 2000 / 6011
+portwatch pages 2500 / 6011
+portwatch pages 3000 / 6011
+portwatch pages 3500 / 6011
+portwatch pages 4000 / 6011
+portwatch pages 4500 / 6011
+portwatch pages 5000 / 6011
+portwatch pages 5500 / 6011
+portwatch pages 6000 / 6011
+portwatch_global rows 6010042 expected 6010042
+port meta 2071 ['portid', 'portname', 'country', 'ISO3', 'continent', 'fullname', 'lat', 'lon', 'vessel_count_total', 'vessel_count_container', 'vessel_count_dry_bulk', 'vessel_count_general_cargo', 'vessel_count_RoRo', 'vessel_count_tanker', 'industry_top1', 'industry_top2', 'industry_top3', 'share_country_maritime_import', 'share_country_maritime_export', 'LOCODE']
+DONE ports

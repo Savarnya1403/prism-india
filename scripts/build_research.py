@@ -732,7 +732,7 @@ def longrun_note():
     med = sorted(x["cagr10"] for x in n50)[len(n50) // 2]
     rep = dict(slug="india-long-run-returns", short_title="Ten-year returns", section="Markets",
                title=f"{top[0]['symbol']} compounded {top[0]['cagr10']:.0f}% a year over ten years among NIFTY 50 stocks",
-               dek=f"Split- and bonus-adjusted NSE prices since 2016 for {len(R):,} stocks; NIFTY 50 median 10-year price CAGR {med:.1f}%.",
+               dek=f"Split- and bonus-adjusted NSE prices since 2005 for {len(R):,} stocks; NIFTY 50 median 10-year price CAGR {med:.1f}%.",
                tags=["Equities", "Long-run", "Returns"], date=TODAY, pages=[])
     P = rep["pages"]
     P.append(dict(archetype="A1", title=rep["title"], subtitle="Ten years of NSE bhavcopies, adjusted for splits and bonuses inferred from price discontinuities at standard ratios (every event listed in the warehouse).",
@@ -1055,7 +1055,367 @@ def fundamentals_note():
     return rep
 
 
-REPORTS = [r for r in [fundamentals_note(), events_note(), sat_note(), semis_chain_note(), longrun_note(), derivs_note(), monsoon_note(), cpi_items_note(), states_note(), markets_note(), funds_note(), autos_note(), grid_note(), trade_note(), alt_note(), semis(), power(), prices(), digital(), macro(), health()] if r]
+def quant_tests_note():
+    qp = os.path.join(ROOT, "site", "db", "quant_tests.json")
+    if not os.path.exists(qp):
+        return None
+    exn[0] = 0
+    J = json.load(open(qp))
+    E, Xf, M, C = J["events"], J["factors"], J["timing"], J["calendar"]
+    tr = lambda e: (e[e["tradable"][1]], e[e["tradable"][1] + "_t"])
+    evs = sorted(E, key=lambda e: -abs(tr(e)[1] or 0))[:10]
+    lc = next(e for e in E if e["name"] == "Lower circuit hit")
+    vd = next(e for e in E if e["name"].startswith("Volume shock, price down"))
+    bk = next(e for e in E if e["name"] == "52-week-high breakout")
+    fx = sorted(Xf, key=lambda x: -abs(x["ic_t"]))
+    f0 = fx[0]
+    vix = next(m for m in M if m["name"] == "India VIX level")
+    tm = sorted(M, key=lambda m: -abs(m.get("t20") or 0))[:8]
+    short = lambda n: n.replace(" (>5x value, <-3%)", "").replace(" (>5x value, >+3%)", "")
+    rep = dict(slug="india-quant-tests", short_title="Quant test battery", section="Quant",
+               title=f"{J['survivors']} of {J['tests']} quant tests survive a false-discovery check",
+               dek="Event studies, factor scorecards, market-timing and calendar tests on the full PRISM warehouse, with multiple-testing control.",
+               tags=["Quant", "Event studies", "Factors", "Market timing"], date=TODAY, pages=[])
+    P = rep["pages"]
+    P.append(dict(archetype="A1", title=rep["title"], subtitle=f"What NSE prices, filings, positioning and alternative data have said about future returns, {J['overnight']['first'][:4]} to {J['as_of'][:4]}.",
+                  byline=f"PRISM India Research · {TODAY} · Sources: NSE archives, GDELT, IMF PortWatch, OECD, FAO, Tranco, Landsat", section="Quant"))
+    P.append(dict(archetype="A2", section="Quant", title="Selloffs persist, delivery and momentum rank stocks, timing is hard",
+                  answer=f"Of {J['tests']} tests, {J['survivors']} survive Benjamini-Hochberg at 10%: post-selloff drift, delivery and momentum factors, and India VIX are the robust ones.",
+                  points=[
+                      ("Forced selling keeps going", f"After a lower-circuit hit, liquid stocks lost a further {abs(lc['d20']):.1f}% versus the Nifty over 20 days (t = {lc['d20_t']:.1f}, {lc['n']:,} events)."),
+                      ("Delivery is a stock-ranking signal", f"{f0['name']} has the most reliable rank IC ({f0['ic']:.3f}, t = {f0['ic_t']:.1f}), positive in {f0['ic_pos']:.0f}% of {f0['months']} months."),
+                      ("Breakouts drift up, modestly", f"52-week-high breakouts added {bk['d5']:.2f}% in five days (t = {bk['d5_t']:.1f}) and {bk['d20']:.2f}% in 20."),
+                      ("Fear has paid", f"A one-sd higher India VIX has meant {vix['b20'] / 100:.2f}% more Nifty return over 20 days (t = {vix['t20']:.1f}); out-of-sample R² {vix['oos20']:.1f}%."),
+                  ], source="Source: NSE archives and PRISM warehouse; PRISM analysis. Gross of costs."))
+    P.append(dict(archetype="A4", section="Quant", exhibit_number=ex_no(), title="Selloff events carry the strongest drift after the event",
+                  kicker="Ten event types with the largest tradable 20-day drift t-stats",
+                  exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Return vs Nifty, tradable window", unit="%, ~20 trading days"),
+                               categories=[short(e["name"])[:30] for e in evs], series=[dict(name="Drift", values=[round(tr(e)[0], 2) for e in evs])],
+                               value_format="0.0", highlight=[short(evs[0]["name"])[:30]], label_width=210),
+                  footnotes=["Price events from day 0's close; announcements from day +1's close, as filing times are not archived.", "Dates weighted equally; liquid stocks only."],
+                  source="Source: NSE bhavcopy, PR bundle and announcements; PRISM analysis"))
+    offs = [r[0] for r in lc["path"]]
+    path = lambda e: [dict(e["path"]).get(o) for o in offs]
+    P.append(dict(archetype="A5", section="Quant", exhibit_number=ex_no(), title="Lower-circuit stocks keep sliding for a month",
+                  kicker="Average cumulative return versus the Nifty, five days before to 20 after",
+                  exhibit=dict(type="line", subtitle=dict(metric="Cumulative abnormal return", unit="%, day 0 = event"), categories=[str(o) for o in offs],
+                               series=[dict(name="Lower circuit", values=path(lc), color=X.BLUE), dict(name="Volume shock, down", values=path(vd), color=X.NAVY)], value_format="0", zero=True),
+                  commentary=[f"Day 0 moves: {lc['d0']:.1f}% for lower circuits and {vd['d0']:.1f}% for high-volume drops.",
+                              f"Days 1-20 add {lc['d20']:.1f}% and {vd['d20']:.1f}%; only {lc['d20_hit']:.0f}% of lower-circuit stocks beat the Nifty.",
+                              "Overnight cash shorts are not allowed; act through stock futures or by exiting longs."],
+                  source="Source: NSE bhavcopy and PR bundle; PRISM analysis"))
+    P.append(dict(archetype="A13", section="Quant", exhibit_number=ex_no(), title=f"{f0['name']} and momentum lead the factor scorecard",
+                  kicker="Monthly rank IC against next-month return, 500 most liquid NSE stocks",
+                  table=dict(columns=["Factor", "Months", "Rank IC", "IC t", "IC > 0 %", "Q5-Q1 % a year", "Sharpe"],
+                             rows=[[x["name"], str(x["months"]), f"{x['ic']:.3f}", f"{x['ic_t']:.2f}", f"{x['ic_pos']:.0f}", f"{x['spread_ann']:.1f}", f"{x['sharpe']:.2f}"] for x in fx[:9]],
+                             widths=[3, 1, 1.1, 1, 1.1, 1.5, 1], align=["left"] + ["right"] * 6),
+                  footnotes=["Newey-West t-stats (3 lags). Size and turnover start 2024-03, when market-cap files begin."],
+                  source="Source: NSE bhavcopy, delivery and market-cap files; PRISM analysis"))
+    P.append(dict(archetype="A4", section="Quant", exhibit_number=ex_no(),
+                  title=("The highest-VIX fifth of days led the best 20-day returns" if vix["q20"][4] == max(vix["q20"]) else "India VIX quintiles and next 20-day returns"),
+                  kicker=f"Mean next-20-day Nifty 50 return by India VIX quintile, daily since {vix['first'][:4]}",
+                  exhibit=dict(type="bar-vertical", subtitle=dict(metric="Next 20-day Nifty return", unit="%"), categories=["Q1 calm", "Q2", "Q3", "Q4", "Q5 fear"],
+                               series=[dict(name="Return", values=vix["q20"])], value_format="0.0", highlight="Q5 fear"),
+                  footnotes=[f"t excluding Feb-Jun 2020: {vix['t20_xcovid']}; first half {vix['t20_h1']}, second half {vix['t20_h2']}: weaker recently."],
+                  source="Source: NSE indices; PRISM analysis"))
+    P.append(dict(archetype="A13", section="Quant", exhibit_number=ex_no(), title="Positioning and breadth barely forecast the Nifty out of sample",
+                  kicker="Predictors of the next 20-day Nifty return, strongest in-sample first",
+                  table=dict(columns=["Predictor", "bp per sd", "t", "t ex-COVID", "OOS R² %"],
+                             rows=[[m["name"][:44], f"{m['b20']:.0f}", f"{m['t20']:.2f}", f"{m['t20_xcovid']:.2f}" if m.get("t20_xcovid") is not None else "–", f"{m['oos20']:.1f}" if m.get("oos20") is not None else "–"] for m in tm],
+                             widths=[4, 1.2, 1, 1.2, 1.2], align=["left"] + ["right"] * 4),
+                  footnotes=["OOS R² below zero means the historical average forecast better (Campbell-Thompson)."],
+                  source="Source: NSE archives, GDELT, IMF PortWatch; PRISM analysis"))
+    mo = C["month"]
+    top = sorted(mo, key=lambda r: -r[1])[0]
+    P.append(dict(archetype="A4", section="Quant", exhibit_number=ex_no(), title=f"{top[0]} has been the Nifty's strongest month since {C['first'][:4]}",
+                  kicker="Average Nifty 50 return by calendar month",
+                  exhibit=dict(type="bar-vertical", subtitle=dict(metric="Average monthly return", unit="bp"), categories=[r[0] for r in mo],
+                               series=[dict(name="Return", values=[r[1] for r in mo])], value_format="0", highlight=top[0]),
+                  footnotes=["About ten observations per month: weak evidence even where t exceeds 2."],
+                  source="Source: NSE indices; PRISM analysis"))
+    PE, MD, ON, VR = J.get("pead"), J.get("model"), J.get("overnight"), J.get("vrp")
+    if PE:
+        P.append(dict(archetype="A5", section="Quant", exhibit_number=ex_no(), title=f"Results-day winners beat losers by {PE['sp60']:.1f}% over 60 days",
+                      kicker="Return versus the Nifty after results, days 2-60, by reaction quintile",
+                      exhibit=dict(type="bar-vertical", subtitle=dict(metric="Drift after results", unit="%, days 2-60"), categories=["Q1 worst", "Q2", "Q3", "Q4", "Q5 best"],
+                                   series=[dict(name="Drift", values=PE["d60"])], value_format="0.0", highlight="Q5 best"),
+                      commentary=[f"Reaction quintiles average {PE['reaction'][0]:.1f}% to +{PE['reaction'][4]:.1f}% over the filing day and the next.",
+                                  f"Q5 minus Q1: +{PE['sp20']:.1f}% by day 20 (t = {PE['sp20_t']:.1f}), +{PE['sp60']:.1f}% by day 60 (t = {PE['sp60_t']:.1f}).",
+                                  f"{PE['quarters']} quarters, {PE['events']:,} results; quintiles formed within each quarter."],
+                      source="Source: NSE announcements and bhavcopy; PRISM analysis"))
+    if MD:
+        cm = [r for r in MD["cum"] if r[0].endswith(("-03", "-09"))]
+        P.append(dict(archetype="A5", section="Quant", exhibit_number=ex_no(), title=f"A seven-signal composite's top decile earned {MD['top_ann']:.0f}% a year",
+                      kicker="Composite of positive-IC signals, chosen each month with past data only",
+                      exhibit=dict(type="line", subtitle=dict(metric="Growth of 1", unit="equal weight, monthly"), categories=[r[0][2:].replace("-", " ") for r in cm],
+                                   series=[dict(name="Top decile", values=[r[1] for r in cm], color=X.BLUE), dict(name="Universe", values=[r[2] for r in cm], color=X.NAVY)],
+                                   value_format="0.0", zero=False),
+                      commentary=[f"Top decile {MD['top_ann']:.1f}% a year vs universe {MD['uni_ann']:.1f}% and bottom decile {MD['bot_ann']:.1f}%.",
+                                  f"Excess over universe +{MD['ex_m']:.2f}% a month (t = {MD['ex_t']:.1f}); top minus bottom +{MD['ls_m']:.2f}% (t = {MD['ls_t']:.1f}).",
+                                  f"After an assumed {MD['cost'] * 100:.1f}% round trip on {MD['turnover']:.0f}% monthly turnover, excess falls to +{MD['net_m']:.2f}% a month."],
+                      source="Source: NSE bhavcopy and delivery files; PRISM analysis"))
+    if ON:
+        oc = ON["cum"][::max(1, len(ON["cum"]) // 40)]
+        P.append(dict(archetype="A5", section="Quant", exhibit_number=ex_no(), title="Indian stocks gained overnight and lost during trading hours",
+                      kicker="Cumulative log return of liquid stocks, overnight vs intraday, equal weight",
+                      exhibit=dict(type="line", subtitle=dict(metric="Cumulative log return", unit="%"), categories=[r[0][2:7].replace("-", " ") for r in oc],
+                                   series=[dict(name="Overnight", values=[r[1] for r in oc], color=X.BLUE), dict(name="Intraday", values=[r[2] for r in oc], color=X.NAVY)],
+                                   value_format="0", zero=True),
+                      commentary=[f"Overnight +{ON['overnight']:.1f} bp a day (t = {ON['overnight_t']:.1f}); intraday {ON['intraday']:.1f} bp (t = {ON['intraday_t']:.1f}).",
+                                  f"In the most liquid names (Rs 100 crore a day): +{ON['overnight_big']:.1f} vs {ON['intraday_big']:.1f} bp.",
+                                  "Capturing it needs two trades a day; costs absorb most of the gap."],
+                      source="Source: NSE bhavcopy (open, close, previous close); PRISM analysis"))
+    if VR:
+        P.append(dict(archetype="A4", section="Quant", exhibit_number=ex_no(), title=f"India VIX overstated the volatility that followed on {VR['pos_share']:.0f}% of days",
+                      kicker="India VIX minus realised Nifty volatility over the next 21 days, by VIX level",
+                      exhibit=dict(type="bar-vertical", subtitle=dict(metric="Implied minus realised", unit="vol points"), categories=["Q1", "Q2", "Q3", "Q4", "Q5"],
+                                   series=[dict(name="Premium", values=[r[1] for r in VR["by_vix"]])], value_format="0.0", highlight="Q5"),
+                      footnotes=[f"Average premium {VR['mean_gap']:.1f} points (Newey-West t = {VR['t']:.1f}); sellers bear crash losses such as March 2020."],
+                      source="Source: NSE indices; PRISM analysis"))
+    oi = [e for e in E if e["kind"] == "derivatives" and "OI" in e["name"]]
+    if oi:
+        P.append(dict(archetype="A13", section="Quant", exhibit_number=ex_no(), title="Short buildup in stock futures has preceded further underperformance",
+                      kicker="Stock-futures open-interest classes and the following return versus the Nifty",
+                      table=dict(columns=["Class", "Events", "Day 0 %", "Days 1-5 %", "t", "Days 1-20 %", "t"],
+                                 rows=[[e["name"].split(" (")[0], f"{e['n']:,}", f"{e['d0']:.2f}", f"{e['d5']:.2f}", f"{e['d5_t']:.2f}", f"{e['d20']:.2f}", f"{e['d20_t']:.2f}"] for e in oi],
+                                 widths=[3, 1.2, 1.1, 1.2, 0.9, 1.2, 0.9], align=["left"] + ["right"] * 6),
+                      footnotes=["Price move above 1% and total futures OI change above 5%; expiry and rollover days excluded."],
+                      source="Source: NSE F&O bhavcopy and bhavcopy; PRISM analysis"))
+    P.append(dict(archetype="A14", section="Quant", title="Sources and method",
+                  items=[f"Prices: NSE bhavcopy {J['overnight']['first'][:4]} onward (company shares only), adjusted for inferred splits and bonuses; abnormal return = stock minus Nifty 50, capped at 50%.",
+                         "Events: NSE PR-bundle announcements and circuit hits, delivery (MTO) files, Wikipedia page views; repeat events within 20 days dropped; liquid stocks only.",
+                         "Factors: Spearman rank IC versus next-month return; quintile spreads; Newey-West t-stats; VIX-regime splits.",
+                         "Timing: Nifty forward log returns on standardised predictors; Newey-West t; expanding-window out-of-sample R².",
+                         "Macro: OECD CLI, FAO, Brent and AMFI, lagged two months to avoid look-ahead.",
+                         f"Multiple testing: Benjamini-Hochberg at q = 10% over all {J['tests']} p-values. Gross of costs, impact and taxes."]))
+    return rep
+
+
+def pead_note():
+    fp = os.path.join(ROOT, "site", "db", "pead.json")
+    if not os.path.exists(fp):
+        return None
+    exn[0] = 0
+    J = json.load(open(fp)); H = J["horizons"]; Q = J["quintiles"]; S = J["strategy"]; P = J["paths"]
+    rep = dict(slug="india-pead", short_title="Post-earnings drift", section="Quant",
+               title=f"Results winners beat losers by {H['Days 2-60']['spread']:.1f}% over the next 60 days",
+               dek=f"{J['events']:,} NSE results across {J['quarters']} quarters: drift paths, where it is strongest, and whether it survives costs.",
+               tags=["Quant", "Earnings", "Event studies"], date=TODAY, pages=[])
+    P_ = rep["pages"]
+    P_.append(dict(archetype="A1", title=rep["title"], subtitle="Post-earnings-announcement drift on NSE stocks, measured from the close of the day after results.",
+                   byline=f"PRISM India Research · {TODAY} · Sources: NSE corporate announcements and bhavcopy archives", section="Quant"))
+    sz = {g["label"]: g for g in J["groups"] if g["family"] == "Size"}
+    small, large = sz.get("Smallest third (by traded value)"), sz.get("Largest third")
+    P_.append(dict(archetype="A2", section="Quant", title="The drift is real, persistent and concentrated in smaller stocks",
+                   answer=f"Top-quintile reactions beat bottom-quintile ones by {H['Days 2-20']['spread']:.1f}% by day 20 and {H['Days 2-120']['spread']:.1f}% by day 120; after costs the trade is marginal.",
+                   points=[
+                       ("Drift builds for months", f"Q5 minus Q1: {H['Days 2-5']['spread']:.1f}% by day 5 (t = {H['Days 2-5']['t']:.1f}), {H['Days 2-60']['spread']:.1f}% by day 60, {H['Days 2-120']['spread']:.1f}% by day 120."),
+                       ("Smaller stocks drift more", f"Smallest third: {small['spread']:.1f}% (t = {small['t']:.1f}); largest third: {large['spread']:.1f}% (t = {large['t']:.1f})." if small and large else "Size split unavailable."),
+                       ("Stocks run up before results", f"Average excess return in the five days before results is {J['pre5']['mean']:.2f}% (t = {J['pre5']['t']:.1f})."),
+                       ("Costs eat most of it", f"A tradable long book earned {S['long']['ann_gross']:.1f}% a year over the Nifty gross and {S['long']['ann_net']:.1f}% after an assumed {S['cost'] * 100:.1f}% round trip."),
+                   ], source="Source: NSE archives; PRISM analysis"))
+    offs = [o for o, _ in P["1"] if o % 5 == 0]
+    get = lambda k: [dict(P[k]).get(o) for o in offs]
+    P_.append(dict(archetype="A5", section="Quant", exhibit_number=ex_no(), title="Winners keep rising and losers keep falling after results",
+                   kicker="Average cumulative return versus the Nifty, by results-reaction quintile",
+                   exhibit=dict(type="line", subtitle=dict(metric="Cumulative abnormal return", unit="%, day 0 = results"), categories=[str(o) for o in offs],
+                                series=[dict(name="Q5 best", values=get("5"), color=X.BLUE), dict(name="Q1 worst", values=get("1"), color=X.NAVY)], value_format="0", zero=True),
+                   commentary=[f"Average 2-day results move: {J['abs_reaction']:.1f}% in absolute terms, vs {J['typical_2day']:.1f}% on an ordinary 2-day window.",
+                               "Quintiles are formed within each quarter, so a strong or weak season cannot drive the result.",
+                               "Results filings are inferred from board-meeting outcomes inside SEBI's results windows."],
+                   source="Source: NSE announcements and bhavcopy; PRISM analysis"))
+    P_.append(dict(archetype="A13", section="Quant", exhibit_number=ex_no(), title="Each step up in reaction quintile adds to later drift",
+                   kicker="Average returns versus the Nifty by results-reaction quintile",
+                   table=dict(columns=["Quintile", "Events", "Reaction %", "Days 2-20 %", "Days 2-60 %", "Days 2-120 %", "Beat Nifty by day 60 %"],
+                              rows=[["Q5 best" if q["q"] == 5 else "Q1 worst" if q["q"] == 1 else f"Q{q['q']}", f"{q['n']:,}", f"{q['reaction']:.2f}", f"{q['d20']:.2f}", f"{q['d60']:.2f}", f"{q['d120']:.2f}", f"{q['hit60']:.0f}"] for q in Q],
+                              widths=[1.6, 1.2, 1.3, 1.4, 1.4, 1.5, 1.8], align=["left"] + ["right"] * 6),
+                   source="Source: NSE archives; PRISM analysis"))
+    gl = [g for g in J["groups"] if g["family"] in ("Size", "Reaction-day volume", "Reporting timing", "Day-0 shape", "Pre-results 20-day run-up")]
+    gl = sorted(gl, key=lambda g: -g["spread"])[:10]
+    lab = lambda g: (g["family"].replace("Reaction-day volume", "Volume").replace("Pre-results 20-day run-up", "Run-up").replace("Reporting timing", "Timing").replace("Day-0 shape", "Day 0") + ": " + g["label"].replace(" (by traded value)", "").replace(" (intraday same sign as gap)", "").replace(" (intraday reverses gap)", ""))[:34]
+    P_.append(dict(archetype="A4", section="Quant", exhibit_number=ex_no(), title="Drift is strongest in small stocks and mid-volume reactions",
+                   kicker="Q5 minus Q1 drift, days 2-60, within subgroups (terciles within each quarter)",
+                   exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Q5 minus Q1", unit="%, days 2-60"), categories=[lab(g) for g in gl],
+                                series=[dict(name="Spread", values=[g["spread"] for g in gl])], value_format="0.0", highlight=[lab(gl[0])], label_width=240),
+                   source="Source: NSE archives; PRISM analysis"))
+    ind = [r for r in J["industries"] if abs(r["t"]) >= 1][:10]
+    if ind:
+        P_.append(dict(archetype="A4", section="Quant", exhibit_number=ex_no(), title=f"{ind[0]['industry']} shows the largest results drift",
+                       kicker="Q5 minus Q1 drift, days 2-60, by NSE industry (|t| of at least 1)",
+                       exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Q5 minus Q1", unit="%, days 2-60, pooled"), categories=[r["industry"][:30] for r in ind],
+                                    series=[dict(name="Spread", values=[r["spread"] for r in ind])], value_format="0.0", highlight=[ind[0]["industry"][:30]], label_width=220),
+                       footnotes=["Pooled across quarters; industries with few results have wide error bands."], source="Source: NSE archives and NSE index constituent files; PRISM analysis"))
+    cv = S["curve"][::max(1, len(S["curve"]) // 40)]
+    P_.append(dict(archetype="A5", section="Quant", exhibit_number=ex_no(), title=f"A tradable version earned {S['long']['ann_net']:.1f}% a year after costs",
+                   kicker=f"Top-quintile reactions bought at day +1's close, held {S['hold']} days, vs Nifty",
+                   exhibit=dict(type="line", subtitle=dict(metric="Growth of 1", unit="gross, excess over the Nifty"), categories=[r[0][2:7].replace("-", " ") for r in cv],
+                                series=[dict(name="Long", values=[r[1] for r in cv], color=X.BLUE), dict(name="Long-short", values=[r[2] for r in cv], color=X.NAVY)], value_format="0.00", zero=False),
+                   commentary=[f"Long: {S['long']['ann_gross']:.1f}% gross, {S['long']['ann_net']:.1f}% net a year; Sharpe {S['long']['sharpe']:.2f} gross (t = {S['long']['t']:.1f}).",
+                               f"Long-short (F&O shorts): {S['long_short']['ann_gross']:.1f}% gross, {S['long_short']['ann_net']:.1f}% net." if S.get("long_short") else "Long-short unavailable.",
+                               "Thresholds use only the prior 365 days of reactions: no look-ahead."],
+                   source="Source: NSE archives; PRISM analysis"))
+    P_.append(dict(archetype="A14", section="Quant", title="Sources and method",
+                   items=["Results: NSE announcements (PR bundle), board-meeting outcomes in SEBI's results windows or filings naming results; one per stock per 45 days.",
+                          "Prices: NSE bhavcopy, company shares only, split- and bonus-adjusted; liquid stocks (Rs 5 crore a day, price of at least Rs 20).",
+                          "Reaction: abnormal return on the filing day and the next; drift from the close of day +1 (filing times are not archived).",
+                          "Statistics: quintiles within quarter; Q5 minus Q1 per quarter, Newey-West t across quarters.",
+                          f"Strategy: calendar-time portfolios, {S['hold']}-day hold, assumed {S['cost'] * 100:.1f}% round-trip cost; shorts only in F&O stocks."]))
+    return rep
+
+
+def oil_note():
+    fp = os.path.join(ROOT, "site", "db", "oil.json")
+    if not os.path.exists(fp):
+        return None
+    exn[0] = 0
+    O = json.load(open(fp)); R = O["refineries"]; ST = O["stocks"]
+    capT = R["total_capacity"]; thr = sum(c["thr_12m"] for c in R["companies"])
+    comp = R["companies"][:8]
+    rep = dict(slug="india-oil-chain", short_title="India's oil chain", section="Energy",
+               title=f"India processed {thr / 1000:.0f} Mt of crude in 12 months, {thr / capT * 100:.0f}% of capacity",
+               dek="Refineries, crude origins, sea lanes and the factors that move each listed oil company, from PPAC, Comtrade, IMF PortWatch and NSE.",
+               tags=["Energy", "Oil", "Shipping", "Factors"], date=TODAY, pages=[])
+    P_ = rep["pages"]
+    P_.append(dict(archetype="A1", title=rep["title"], subtitle="India's crude oil supply chain and what moves Indian oil stocks, from official data.",
+                   byline=f"PRISM India Research · {TODAY} · Sources: PPAC, UN Comtrade, IMF PortWatch, World Bank, Cboe, ECB, NSE", section="Energy"))
+    br = sorted([r for r in ST if r.get("brent_beta") is not None], key=lambda r: r["brent_beta"])
+    hz = O.get("hormuz_shock")
+    P_.append(dict(archetype="A2", section="Energy", title="Crude price helps producers and hurts refiners and users",
+                   answer=f"{comp[0]['operator']} and {comp[1]['operator']} run {comp[0]['share'] + comp[1]['share']:.0f}% of India's crude; Brent lifts ONGC-type producers and weighs on OMCs, paints and airlines.",
+                   points=[
+                       ("Capacity is fully used", f"PPAC capacity is {capT / 1000:.1f} Mt a year; refiners processed {thr / 1000:.1f} Mt in 12 months ({thr / capT * 100:.0f}%)."),
+                       ("Producers gain from Brent", f"{br[-1]['symbol']} has the highest monthly beta to Brent ({br[-1]['brent_beta']:.2f}, t = {br[-1]['brent_t']:.1f})."),
+                       ("Users and OMCs lose", f"{br[0]['symbol']} has the most negative beta ({br[0]['brent_beta']:.2f}, t = {br[0]['brent_t']:.1f})."),
+                       ("Hormuz shock winners", f"After the week of {hz['week']}, {hz['rows'][0][0]} led oil-linked names, +{hz['rows'][0][4]:.0f}% vs the Nifty in 20 days." if hz else "No Hormuz shock in data."),
+                   ], source="Source: PPAC; World Bank Pink Sheet; NSE; IMF PortWatch; PRISM analysis"))
+    P_.append(dict(archetype="A4", section="Energy", exhibit_number=ex_no(), title=f"{comp[0]['operator']} processes the most crude",
+                   kicker=f"Crude processed in the last 12 months, by operator ({R['months'][0][:7]} to {R['months'][1][:7]})",
+                   exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Crude processed", unit="million tonnes, 12 months"), categories=[c["operator"].replace(" (unlisted)", "*").replace(" (JV, unlisted)", "*")[:30] for c in comp],
+                                series=[dict(name="Mt", values=[round(c["thr_12m"] / 1000, 1) for c in comp])], value_format="0.0", highlight=[comp[0]["operator"][:30]], label_width=230),
+                   footnotes=["* unlisted. HMEL and HRRL are HPCL joint ventures; Numaligarh is majority-owned by Oil India."], source="Source: PPAC monthly crude processing"))
+    rr = R["rows"][:12]
+    P_.append(dict(archetype="A13", section="Energy", exhibit_number=ex_no(), title="Jamnagar's two refineries dwarf every other site",
+                   kicker="Largest refineries: capacity, crude processed and capacity use",
+                   table=dict(columns=["Refinery", "Operator", "Capacity Mt", "Processed Mt", "Use %", "Coast"],
+                              rows=[[r["refinery"], r["operator"].replace(" (unlisted)", "*")[:26], f"{(r['capacity_tmt'] or 0) / 1000:.1f}", f"{r['thr_12m'] / 1000:.1f}", f"{r['util'] or 0:.0f}", r["port"] or "-"] for r in rr],
+                              widths=[2.2, 2.6, 1.2, 1.3, 0.9, 1.6], align=["left", "left", "right", "right", "right", "left"]),
+                   source="Source: PPAC installed capacity (1 Apr 2026) and monthly crude processing"))
+    if O.get("origins"):
+        OR = O["origins"]; tp = OR["top"][:10]
+        P_.append(dict(archetype="A4", section="Energy", exhibit_number=ex_no(), title=f"{tp[0][0]} was India's largest crude supplier over 12 months",
+                       kicker="Share of India's crude imports by origin, last 12 months reported",
+                       exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Share of crude imports", unit="% of tonnes"), categories=[r[0][:26] for r in tp],
+                                    series=[dict(name="Share", values=[r[2] for r in tp])], value_format="0.0", highlight=[tp[0][0][:26]], label_width=190),
+                       source="Source: UN Comtrade, India-reported imports of HS 2709"))
+    ch = O["shipping"].get("choke", {})
+    if "Strait of Hormuz" in ch:
+        hzs = ch["Strait of Hormuz"][-104:]; cp = {w: n for w, n, _ in ch.get("Cape of Good Hope", [])}
+        sm = hzs[::4]
+        P_.append(dict(archetype="A5", section="Energy", exhibit_number=ex_no(), title="Hormuz tanker traffic collapsed while the Cape route held",
+                       kicker="Tanker transits per day, weekly average, last two years",
+                       exhibit=dict(type="line", subtitle=dict(metric="Tanker transits", unit="per day"), categories=[w[2:7].replace("-", " ") for w, _, _ in sm],
+                                    series=[dict(name="Hormuz", values=[n for _, n, _ in sm], color=X.BLUE), dict(name="Cape of Good Hope", values=[cp.get(w) for w, _, _ in sm], color=X.NAVY)], value_format="0", zero=True),
+                       commentary=["Iraq, Kuwait, Qatar, Iran and Bahrain can only export by sea through Hormuz.", "Saudi Arabia (Red Sea ports) and the UAE (Fujairah) have partial bypasses.",
+                                   "Individual tanker tracks are not openly published; PortWatch counts transits from AIS."],
+                       source="Source: IMF PortWatch (IMF and University of Oxford)"))
+    bb = br[:5] + br[-5:]
+    P_.append(dict(archetype="A4", section="Energy", exhibit_number=ex_no(), title="Upstream gains and refiners lose when Brent rises",
+                   kicker="Monthly return beyond the Nifty per 1% Brent move, oil-linked stocks",
+                   exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Beta to Brent", unit="% per 1% Brent move"), categories=[r["symbol"] for r in bb],
+                                series=[dict(name="Beta", values=[r["brent_beta"] for r in bb])], value_format="0.00", highlight=[bb[-1]["symbol"]], label_width=120),
+                   footnotes=["Monthly excess return regressed on Brent's monthly % change; Newey-West t-stats on the Oil & Shipping page."], source="Source: World Bank Pink Sheet; NSE bhavcopy; PRISM analysis"))
+    if hz:
+        rows = [r for r in hz["rows"] if r[4] is not None][:6] + [r for r in hz["rows"] if r[4] is not None][-6:]
+        P_.append(dict(archetype="A13", section="Energy", exhibit_number=ex_no(), title="Shippers and upstream gained most in the Hormuz shock",
+                       kicker=f"Return relative to the Nifty after the week of {hz['week']}",
+                       table=dict(columns=["Stock", "Group", "5 days %", "20 days %", "60 days %"],
+                                  rows=[[r[0], (r[2] or "")[:28], f"{r[3]:.1f}" if r[3] is not None else "-", f"{r[4]:.1f}", f"{r[5]:.1f}" if r[5] is not None else "-"] for r in rows],
+                                  widths=[1.6, 3, 1.1, 1.2, 1.2], align=["left", "left", "right", "right", "right"]),
+                       source="Source: IMF PortWatch (shock date); NSE bhavcopy; PRISM analysis"))
+    P_.append(dict(archetype="A14", section="Energy", title="Sources and method",
+                   items=["Refineries: PPAC installed capacity (1 April 2026) and monthly crude processing by refinery.",
+                          "Origins: UN Comtrade, India-reported HS 2709 imports by partner (net weight). Upstream and products: PPAC.",
+                          "Shipping: IMF PortWatch chokepoint and port data from AIS; coasts grouped where terminals are adjacent.",
+                          "Prices: World Bank Pink Sheet (Brent, Dubai), PPAC Indian basket, Cboe OVX, ECB USD/INR cross.",
+                          "Ownership: MoPNG, Oil India and HPCL disclosures. Stock tests: Newey-West t, Benjamini-Hochberg at 10%."]))
+    return rep
+
+
+# =============================================================== Trading proxies and MODIS grids
+def proxies_note():
+    pp, mp = os.path.join(ROOT, "site", "db", "proxies.json"), os.path.join(ROOT, "site", "db", "modis.json")
+    if not (os.path.exists(pp) and os.path.exists(mp)):
+        return None
+    exn[0] = 0
+    P = json.load(open(pp)); M = json.load(open(mp))
+    F, R, D, TR, W = P.get("fii_positioning"), P.get("pcr"), P.get("delivery"), P.get("trade"), P.get("tranco")
+    N, L = M.get("ndvi"), M.get("lst")
+    if not all((F, R, D, TR, N, L)):
+        return None
+    fs = F["series"]; fq = F["study"]["quintiles"] if F.get("study") else None
+    us = sorted([r for r in TR["rows"] if r[0] == "US imports from India" and r[5] is not None], key=lambda r: -r[5])[:12]
+    ns = [r for r in N["states"] if r[4] is not None]; ls = sorted([r for r in L["states"] if r[4] is not None], key=lambda r: -r[3])
+    mon = {}
+    for d, v in D["market"]:
+        mon.setdefault(d[:7], []).append(v)
+    mk = sorted(mon)[-36:]
+    rep = dict(slug="india-trading-proxies", short_title="Trading proxies", section="Alternative data",
+               title="Positioning, delivery and crop data give early, testable trading signals",
+               dek=f"NSE positioning since 2019, delivery since 2016, US demand for Indian goods and NASA crop and heat grids over {len(N['cells']):,} cells.",
+               tags=["Alternative data", "Positioning", "Satellite", "Trade"], date=TODAY, pages=[])
+    P_ = rep["pages"]
+    P_.append(dict(archetype="A1", title=rep["title"], subtitle="Exchange archives, UN Comtrade mirror data and NASA MODIS grids, each tested against what followed.",
+                   byline=f"PRISM India Research · {TODAY} · Sources: NSE, UN Comtrade, NASA MODIS, Tranco, BIS, AMFI", section="Alternative data"))
+    hi, lo = (fq[-1], fq[0]) if fq else (None, None)
+    P_.append(dict(archetype="A2", section="Alternative data", title="Each proxy is public, daily or monthly, and measured the same way",
+                   answer=f"FIIs held {fs[-1][1]:.0f}% of index-futures OI long on {fs[-1][0]}; crop vigour is weakest against its normal in {ns[0][0]}.",
+                   points=[
+                       ("FII positioning has a track record", f"In the top quintile of FII long share, the next 20 days' Nifty return averaged {hi['mean_fwd_pct']:+.2f}%, against {lo['mean_fwd_pct']:+.2f}% in the bottom quintile." if fq else "Positioning history starts in 2019."),
+                       ("Delivery shows conviction", f"Market-wide delivery was {D['market'][-1][1]:.1f}% of traded quantity on {D['last']}; screens rank stocks by spikes against their 20-day average."),
+                       ("US demand is measurable monthly", f"US-reported imports from India grew fastest in {us[0][2].lower()} ({us[0][5]:+.0f}% over three months versus a year earlier)."),
+                       ("Satellites cover every district", f"NASA MODIS vegetation and temperature are sampled at {len(N['cells']):,} grid cells every 8-16 days since {M['ndvi_coverage']['base_from']}."),
+                   ], source="Source: NSE archives; UN Comtrade; NASA MODIS via Planetary Computer; PRISM analysis"))
+    sfs = fs[::max(1, len(fs) // 60)]
+    P_.append(dict(archetype="A4", section="Alternative data", exhibit_number=ex_no(), title=f"FIIs held {fs[-1][1]:.0f}% of index-futures OI long on {fs[-1][0]}",
+                   kicker="FII long contracts as a share of their index-futures open interest, daily",
+                   exhibit=dict(type="line", subtitle=dict(metric="FII long share", unit="% of index-futures OI"), categories=[r[0][2:7] for r in sfs],
+                                series=[dict(name="FII long %", values=[r[1] for r in sfs], color=X.BLUE)], value_format="0", zero=False),
+                   source="Source: NSE participant-wise open interest; PRISM analysis"))
+    if fq:
+        P_.append(dict(archetype="A13", section="Alternative data", exhibit_number=ex_no(), title=f"High FII long share preceded {'stronger' if hi['mean_fwd_pct'] > lo['mean_fwd_pct'] else 'weaker'} Nifty returns",
+                       kicker="FII long-share quintiles vs next 20 days' Nifty 50 return, since 2019",
+                       table=dict(columns=["Quintile", "FII long % range", "Mean next-20-day return %", "Days"],
+                                  rows=[[str(q["quintile"]), f"{q['signal_lo']:.1f} to {q['signal_hi']:.1f}", f"{q['mean_fwd_pct']:+.2f}", str(q["n"])] for q in fq],
+                                  widths=[1.5, 3, 3, 1.5], align=["left", "left", "right", "right"]),
+                       source=f"Source: NSE; PRISM analysis. Overlapping windows; correlation {F['study']['corr']}."))
+    P_.append(dict(archetype="A4", section="Alternative data", exhibit_number=ex_no(), title=f"US demand for Indian {us[0][2].lower()} grew fastest",
+                   kicker="US imports from India, latest 3 months vs a year earlier, by chapter",
+                   exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Change in US imports from India", unit="%"), categories=[r[2][:28] for r in us],
+                                series=[dict(name="YoY", values=[r[5] for r in us])], value_format="0.0", suffix="%", highlight=[us[0][2][:28]], label_width=210),
+                   source=f"Source: UN Comtrade, reporter USA, partner India, to {us[0][3]}"))
+    nsel = ns[:6] + ns[-6:]
+    P_.append(dict(archetype="A4", section="Alternative data", exhibit_number=ex_no(), title=f"{ns[0][0]} is the least green against its normal for this fortnight",
+                   kicker=f"NDVI vs normal by state, MODIS composite of {N['last']}",
+                   exhibit=dict(type="bar-horizontal", subtitle=dict(metric="NDVI difference from normal", unit="index points"), categories=[r[0][:28] for r in nsel],
+                                series=[dict(name="Anomaly", values=[r[3] for r in nsel])], value_format="0.000", highlight=[ns[0][0][:28]], label_width=200),
+                   footnotes=["Six least and six most green-vs-normal states; forests and deserts included."], source="Source: NASA MODIS MOD13A1 via Planetary Computer; PRISM analysis"))
+    lsel = ls[:10]
+    P_.append(dict(archetype="A4", section="Alternative data", exhibit_number=ex_no(), title=(f"{ls[0][0]} ran {ls[0][3]:.1f}°C above its normal surface temperature" if ls[0][3] > 0 else f"Every state ran cooler than normal; {ls[0][0]} least so"),
+                   kicker=f"Daytime surface temperature vs normal, composite of {L['last']}",
+                   exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Difference from normal", unit="°C"), categories=[r[0][:28] for r in lsel],
+                                series=[dict(name="Anomaly", values=[r[3] for r in lsel])], value_format="0.0", highlight=[ls[0][0][:28]], label_width=200),
+                   source="Source: NASA MODIS MOD11A2 via Planetary Computer; PRISM analysis"))
+    P_.append(dict(archetype="A14", section="Alternative data", title="Sources and method",
+                   items=["Positioning: NSE participant-wise open interest (FII, DII, Pro, Client) and FII derivative statistics, daily since 2019, from nsearchives.",
+                          "Options: NIFTY put-call OI ratio from F&O bhavcopies, old and UDiFF formats, 2019 onward. Delivery: NSE security-wise delivery position (MTO files) since 2016.",
+                          "Trade: UN Comtrade monthly, HS chapters; US imports from India are US-reported (mirror) data.",
+                          "Satellite: NASA MODIS MOD13A1 (16-day NDVI, 500 m) and MOD11A2 (8-day land-surface temperature, 1 km) via Microsoft Planetary Computer, sampled at IMD's 0.25-degree land grid.",
+                          "Quintile tests use overlapping 20-day windows and are descriptive; no transaction costs.",
+                          "Also in the warehouse: AMFI category flows, BIS macro-financial series, Tranco web-rank history for listed companies' domains."]))
+    return rep
+
+
+REPORTS = [r for r in [oil_note(), pead_note(), quant_tests_note(), proxies_note(), fundamentals_note(), events_note(), sat_note(), semis_chain_note(), longrun_note(), derivs_note(), monsoon_note(), cpi_items_note(), states_note(), markets_note(), funds_note(), autos_note(), grid_note(), trade_note(), alt_note(), semis(), power(), prices(), digital(), macro(), health()] if r]
 os.makedirs(os.path.join(ROOT, "research"), exist_ok=True)
 for rep in REPORTS:
     check_titles(rep)

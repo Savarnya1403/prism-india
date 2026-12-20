@@ -31,7 +31,7 @@ def main():
     # ---------------- GDELT
     if ex("gdelt_in"):
         G = T("gdelt_in")
-        con.execute(f"create or replace temp table g as select * from {G} where date >= current_date - 366")  # GDELT dates events by occurrence; keep the fetched window
+        con.execute(f"create or replace temp table g as select * from {G} where date >= (select min(date) + 3 from (select distinct date from {G} order by date desc limit 2600))")  # fetched window only (GDELT also dates old events that articles mention)
         span = con.execute("select min(date), max(date), count(*), count(distinct date) from g").fetchone()
         daily = con.execute(f"""select date,
             count(*) filter (where root='14') protests, count(*) filter (where code like '141%') demonstrations,

@@ -39,7 +39,7 @@ def main():
         if os.path.exists(os.path.join(WH, "imd_rain_grid", f"{y}.parquet")) and os.path.exists(os.path.join(WH, "imd_rain_state", f"{y}.parquet")):
             t = pq.read_table(os.path.join(WH, "imd_rain_india_parts", f"{y}.parquet")) if os.path.exists(os.path.join(WH, "imd_rain_india_parts", f"{y}.parquet")) else None
             continue
-        p = fetch(f"https://imdpune.gov.in/cmpg/Griddata/RF25.php?RF25={y}", os.path.join(R, f"RF25_{y}.nc"), timeout=900, min_bytes=1_000_000, pause=2)
+        p = fetch(f"https://imdpune.gov.in/cmpg/Griddata/RF25.php?RF25={y}", os.path.join(R, f"RF25_{y}.nc"), timeout=900, min_bytes=20_000_000, pause=2)
         if not p:
             print("missing", y, flush=True); continue
         d = nc.Dataset(p)
@@ -48,6 +48,12 @@ def main():
         rain[rain < 0] = np.nan
         days = [dt.date(y, 1, 1) + dt.timedelta(int(k)) for k in range(rain.shape[0])]
         land = ~np.isnan(rain).all(axis=0)
+        # integrity check: a complete IMD file has exactly 4,964 land cells, every one valid every day, and an
+        # all-India annual total in a plausible band. Truncated downloads fail this and are deleted, never written.
+        tot = float(np.nansum(rain[:, land], axis=0).mean()) if land.any() else 0
+        if land.sum() != 4964 or np.isnan(rain[:, land]).mean() > 0.001 or not (600 < tot < 1800):
+            print("REJECT", y, "cells", int(land.sum()), "annual_mm", round(tot), flush=True)
+            d.close(); os.remove(p); continue
         ii, jj = np.where(land)
         if smap is None:
             smap = states_map(lats, lons)

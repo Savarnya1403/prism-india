@@ -1,0 +1,12 @@
+Daily_Ports_Data 20000
+Daily_Ports_Data 40000
+Daily_Ports_Data 60000
+Daily_Ports_Data 80000
+Daily_Ports_Data 100000
+portwatch ports rows 107374
+Daily_Chokepoints_Data 20000
+Daily_Chokepoints_Data 40000
+Daily_Chokepoints_Data 60000
+Daily_Chokepoints_Data 80000
+portwatch chokepoints rows 81312 ['date', 'portid', 'portname', 'n_container', 'n_dry_bulk', 'n_general_cargo', 'n_roro', 'n_tanker', 'n_cargo', 'n_total', 'capacity_container', 'capacity_dry_bulk']
+DONE portwatch

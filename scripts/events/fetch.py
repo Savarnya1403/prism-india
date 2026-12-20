@@ -75,10 +75,13 @@ def gdelt_day(d):
 
 
 def gdelt(days=int(os.environ.get("GDELT_DAYS", "365"))):
-    have = set()
+    # a day counts as fetched only if its own daily file was read: GDELT rows carry the event date, and articles
+    # often mention past dates, so a few rows on a date do not mean that day's file was downloaded (>= 1,000 rows does)
+    from collections import Counter
+    cnt = Counter()
     for f in os.listdir(os.path.join(WH, "gdelt_in")) if os.path.exists(os.path.join(WH, "gdelt_in")) else []:
-        for r in pq.read_table(os.path.join(WH, "gdelt_in", f), columns=["date"]).column("date").to_pylist():
-            have.add(r)
+        cnt.update(pq.read_table(os.path.join(WH, "gdelt_in", f), columns=["date"]).column("date").to_pylist())
+    have = {d for d, n in cnt.items() if n >= 1000}
     todo = [TODAY - dt.timedelta(k) for k in range(1, days + 1)]
     todo = [d for d in todo if d not in have]
     print("gdelt days to fetch", len(todo), flush=True)
