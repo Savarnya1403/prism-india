@@ -39,6 +39,7 @@ $PY scripts/wh/normalize.py
 $PY scripts/quant/tests.py            # quant test battery -> site/db/quant_tests.json, warehouse/quant_tests
 $PY scripts/quant/pead.py             # post-earnings drift deep dive -> site/db/pead.json
 $PY scripts/quant/oil.py              # oil supply chain and factor tests -> site/db/oil.json
+$PY scripts/quant/corr.py             # betas, peers, clusters, sensitivities, regimes, pairs -> site/db/corr.json
 $PY scripts/build_research.py
 (cd research && ../$PY validate_layout.py india-*.html --json validation.json)
 $PY scripts/print_pdfs.py

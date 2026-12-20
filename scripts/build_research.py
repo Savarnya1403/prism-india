@@ -1341,6 +1341,74 @@ def oil_note():
     return rep
 
 
+def corr_note():
+    fp = os.path.join(ROOT, "site", "db", "corr.json")
+    if not os.path.exists(fp):
+        return None
+    exn[0] = 0
+    C = json.load(open(fp)); RG = C["regime"]; PP = C["pairs"]; CL = C["clusters"]
+    cross = [c for c in CL if c["cross"]]
+    rep = dict(slug="india-stock-correlations", short_title="Stock correlations", section="Quant",
+               title=f"{len(CL)} hidden clusters drive Indian stocks beyond the market",
+               dek=f"Betas, peers, clusters and sensitivities for the {C['universe']} most traded NSE stocks, with false-discovery control.",
+               tags=["Quant", "Correlations", "Risk"], date=TODAY, pages=[])
+    P_ = rep["pages"]
+    P_.append(dict(archetype="A1", title=rep["title"], subtitle="How NSE stocks move with the market, with each other, and with the rupee, oil and global fear.",
+                   byline=f"PRISM India Research · {TODAY} · Sources: NSE, ECB, Cboe, US Treasury, World Bank", section="Quant"))
+    P_.append(dict(archetype="A2", section="Quant", title="Business groups and state themes trade as single bets",
+                   answer=f"{len(cross)} of {len(CL)} co-movement clusters cross NSE industries; {C['sens']['survivors']} of {C['sens']['tests']:,} factor sensitivities survive false-discovery control.",
+                   points=[
+                       ("Clusters cross industries", f"The tightest cross-industry cluster: {', '.join(cross[0]['members'][:5])} (average residual correlation {cross[0]['avg_corr']:.2f})." if cross else "No cross-industry clusters."),
+                       ("Tightest pair", f"{C['top_pairs'][0][0]} and {C['top_pairs'][0][1]} share a market-adjusted correlation of {C['top_pairs'][0][2]:.2f}."),
+                       ("Correlation regime", f"Average correlation of the 100 most traded stocks is {RG['latest']:.2f}, the {RG['pct']:.0f}th percentile since 2016."),
+                       ("Pairs trading is thin", f"Same-industry pairs earned {PP['ann_gross']:.1f}% a year gross and {PP['ann_net']:.1f}% after assumed costs." if PP else "Pairs test unavailable."),
+                   ], source="Source: NSE bhavcopy; PRISM analysis"))
+    top = CL[:10]
+    P_.append(dict(archetype="A13", section="Quant", exhibit_number=ex_no(), title="Ten clusters with the tightest co-movement",
+                   kicker="Average-linkage clusters of market-adjusted weekly returns, last three years",
+                   table=dict(columns=["#", "Members (most traded first)", "Avg ρ", "Industries"],
+                              rows=[[str(i + 1), ", ".join(c["members"][:6])[:62], f"{c['avg_corr']:.2f}", ", ".join(x[0] for x in c["industries"])[:40]] for i, c in enumerate(top)],
+                              widths=[0.4, 5, 0.8, 3.2], align=["right", "left", "right", "left"]),
+                   source="Source: NSE bhavcopy; PRISM analysis"))
+    tp = C["top_pairs"][:10]
+    P_.append(dict(archetype="A4", section="Quant", exhibit_number=ex_no(), title=f"{tp[0][0]} and {tp[0][1]} move most alike after removing the market",
+                   kicker="Highest market-adjusted correlations of weekly returns, last three years",
+                   exhibit=dict(type="bar-horizontal", subtitle=dict(metric="Residual correlation", unit="weekly returns"), categories=[f"{a} / {b}" for a, b, *_ in tp],
+                                series=[dict(name="ρ", values=[r[2] for r in tp])], value_format="0.00", highlight=[f"{tp[0][0]} / {tp[0][1]}"], label_width=210),
+                   source="Source: NSE bhavcopy; PRISM analysis"))
+    sv = C["sens"]["top"][:12]
+    P_.append(dict(archetype="A13", section="Quant", exhibit_number=ex_no(), title="Brent, India VIX and FII flows explain the most stock moves",
+                   kicker="Sensitivities that survive Benjamini-Hochberg at 10%, strongest first",
+                   table=dict(columns=["Stock", "Factor", "Timing", "Estimate", "t"],
+                              rows=[[r["symbol"], r["factor"].replace(" (monthly beta)", "")[:28], r["timing"], f"{r['b']:.2f}", f"{r['t']:.2f}"] for r in sv],
+                              widths=[1.6, 3.2, 1.4, 1.2, 1], align=["left", "left", "left", "right", "right"]),
+                   footnotes=["Weekly factors: % beyond the Nifty per 1 sd move; Brent: monthly beta of excess return."], source="Source: NSE, ECB, Cboe, US Treasury, World Bank; PRISM analysis"))
+    rs = RG["series"][::4]
+    P_.append(dict(archetype="A5", section="Quant", exhibit_number=ex_no(), title=f"Stocks are {'unusually tightly' if RG['pct'] >= 80 else 'unusually loosely' if RG['pct'] <= 20 else 'about normally'} correlated now",
+                   kicker="Average pairwise correlation of the 100 most traded stocks, rolling 26 weeks",
+                   exhibit=dict(type="line", subtitle=dict(metric="Average correlation", unit="weekly returns"), categories=[r[0][2:7].replace("-", " ") for r in rs],
+                                series=[dict(name="Correlation", values=[r[1] for r in rs], color=X.BLUE)], value_format="0.00", zero=False),
+                   commentary=[f"Latest {RG['latest']:.2f}, {RG['pct']:.0f}th percentile since 2016.", f"1 sd higher correlation has meant {RG['b13']:+.2f}% on the Nifty over 13 weeks (t = {RG['t13']:.1f}).",
+                               "High correlation shrinks diversification and favours index over stock-picking."],
+                   source="Source: NSE bhavcopy; PRISM analysis"))
+    if PP:
+        cv = PP["curve"][::max(1, len(PP["curve"]) // 40)]
+        P_.append(dict(archetype="A5", section="Quant", exhibit_number=ex_no(), title="Same-industry pairs trading barely beats its costs",
+                       kicker="Distance-method pairs, F&O stocks only, committed capital, gross of costs",
+                       exhibit=dict(type="line", subtitle=dict(metric="Growth of 1", unit="gross"), categories=[r[0][2:7].replace("-", " ") for r in cv],
+                                    series=[dict(name="Pairs", values=[r[1] for r in cv], color=X.BLUE)], value_format="0.00", zero=False),
+                       commentary=[f"{PP['trades']} trades; {PP['win']:.0f}% winners; {PP['converged']:.0f}% converged; {PP['avg_days']:.0f} days held.",
+                                   f"{PP['ann_gross']:.1f}% a year gross, {PP['ann_net']:.1f}% net (t = {PP['t']:.1f}).", "Assumed cost: 1% per pair round trip."],
+                       source="Source: NSE bhavcopy and F&O bhavcopy; PRISM analysis"))
+    P_.append(dict(archetype="A14", section="Quant", title="Sources and method",
+                   items=["Universe: 500 most traded NSE company shares over the last year; split- and bonus-adjusted weekly closes.",
+                          "Peers and clusters: residuals after the Nifty 50, last three years; average-linkage clustering stopped at 0.30.",
+                          "Sensitivities: ECB USD/INR, Cboe VIX and OVX, US Treasury 10-year, NSE India VIX and FII statistics, World Bank Brent.",
+                          "Statistics: Newey-West t-stats; Benjamini-Hochberg at 10% over all stock x factor tests.",
+                          "Pairs: Gatev-Goetzmann-Rouwenhorst distance method, 250-day formation, 125-day trading, 2 sd entry."]))
+    return rep
+
+
 # =============================================================== Trading proxies and MODIS grids
 def proxies_note():
     pp, mp = os.path.join(ROOT, "site", "db", "proxies.json"), os.path.join(ROOT, "site", "db", "modis.json")
@@ -1415,7 +1483,7 @@ def proxies_note():
     return rep
 
 
-REPORTS = [r for r in [oil_note(), pead_note(), quant_tests_note(), proxies_note(), fundamentals_note(), events_note(), sat_note(), semis_chain_note(), longrun_note(), derivs_note(), monsoon_note(), cpi_items_note(), states_note(), markets_note(), funds_note(), autos_note(), grid_note(), trade_note(), alt_note(), semis(), power(), prices(), digital(), macro(), health()] if r]
+REPORTS = [r for r in [corr_note(), oil_note(), pead_note(), quant_tests_note(), proxies_note(), fundamentals_note(), events_note(), sat_note(), semis_chain_note(), longrun_note(), derivs_note(), monsoon_note(), cpi_items_note(), states_note(), markets_note(), funds_note(), autos_note(), grid_note(), trade_note(), alt_note(), semis(), power(), prices(), digital(), macro(), health()] if r]
 os.makedirs(os.path.join(ROOT, "research"), exist_ok=True)
 for rep in REPORTS:
     check_titles(rep)
