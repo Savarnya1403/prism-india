@@ -5,7 +5,3 @@ __pycache__/
 .DS_Store
 .env
 data/raw_tmp/
-# Raw IMD rainfall netCDF for 1901-1990 (~2 GB): every value is in warehouse/imd_rain_grid; re-download with
-# IMD_Y0=1901 IMD_Y1=1990 python scripts/wh/imd_rain.py
-data/sources/imd/RF25_19[0-8]?.nc
-data/sources/imd/RF25_1990.nc
